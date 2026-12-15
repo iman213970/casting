@@ -1505,6 +1505,46 @@ html:not(.cs-old) .hf .tcg{box-shadow:0 0 0 1.6cqi color-mix(in srgb,var(--fr) 7
 html:not(.cs-old) .kb{background:radial-gradient(120% 70% at 30% 0%,color-mix(in srgb,var(--rc) 24%,transparent),transparent 60%),#14131a}
 /* iPhone : pas de zoom quand on touche un champ (Kyara 2.3) */
 @media (max-width:899px){input,textarea,select{font-size:16px!important}}
+/* ---------- amis + profil d'un joueur (d'après /amis et /profil de Kyara) ---------- */
+.avatar{position:relative}.avatar .bdg{position:absolute;top:-4px;right:-4px;background:var(--acc);color:#fff;font:800 10px 'JetBrains Mono',monospace;border-radius:99px;min-width:17px;height:17px;display:grid;place-items:center;padding:0 4px;border:2px solid var(--bg)}
+.pd-it .pdb{margin-left:auto;background:var(--acc);color:#fff;font:800 11px 'JetBrains Mono',monospace;border-radius:99px;min-width:19px;height:19px;display:grid;place-items:center;padding:0 5px}
+.amh{padding:28px 0 14px}.amh .eyebrow{color:var(--acc);margin-bottom:4px}.amh h1{font-size:30px;font-weight:800}
+.amsr{display:flex;align-items:center;gap:8px;height:48px;padding:0 14px;border-radius:12px;background:var(--panel);border:1px solid var(--line);color:var(--mut);margin:6px 0 10px}
+.amsr input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--fg);font:inherit;font-size:15px;padding:0;margin:0}
+.amsec{margin:22px 0 8px;display:flex;align-items:baseline;gap:10px}.amsec h3{font:800 15px Unbounded,'Zen Kaku Gothic New',sans-serif}.amsec span{font:700 11px 'JetBrains Mono',monospace;color:var(--mut)}
+.pll{display:grid;gap:8px}
+.plr{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:var(--panel);border:1px solid var(--line);text-align:left;width:100%}
+.plr .pav{width:40px;height:40px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;font:800 16px Unbounded,sans-serif;color:var(--acc);border:2px solid var(--acc);background:var(--bg)}
+.plr .pnm{flex:1;min-width:0;cursor:pointer}.plr .pnm b{display:block;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.plr .pnm small{font:600 11px 'JetBrains Mono',monospace;color:var(--mut)}
+.plr .pbt{display:flex;gap:6px;flex:0 0 auto}
+.sbtn{height:34px;padding:0 14px;border-radius:99px;font:700 13px 'Zen Kaku Gothic New',sans-serif;background:var(--panel2);border:1px solid var(--line);white-space:nowrap}
+.sbtn.a{background:var(--acc);border-color:var(--acc);color:#fff}.sbtn.ok{color:var(--grn);border-color:#3ddc8455}.sbtn[disabled]{opacity:.55;cursor:default}
+.amempty{padding:14px;border-radius:14px;border:1px dashed var(--line);color:var(--mut);font-size:14px}
+.prh{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:28px 0 16px}
+.prh .bav{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font:900 32px Unbounded,sans-serif;color:var(--acc);border:3px solid var(--acc);background:var(--panel);box-shadow:0 0 0 6px #ff4b2b14}
+.prh .pid{flex:1;min-width:180px}.prh .eyebrow{color:var(--acc);margin-bottom:4px}.prh h1{font-size:30px;font-weight:800;overflow-wrap:anywhere}.prh .pid small{font:600 12px 'JetBrains Mono',monospace;color:var(--mut)}
+.prh .pact{display:flex;gap:8px;flex-wrap:wrap}
+.pst{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.pst>div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.pst b{display:block;font:800 20px Unbounded,sans-serif}.pst small{font:700 10px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.prr{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.prr span{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 4px;border-radius:99px;background:var(--panel);border:1px solid var(--line);font:700 12px 'JetBrains Mono',monospace}
+.prr i{width:20px;height:20px;border-radius:50%;background:var(--c);color:#14101a;font:800 10px/20px 'JetBrains Mono',monospace;text-align:center;font-style:normal}
+.vit{display:grid;grid-auto-flow:column;grid-auto-columns:128px;gap:12px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}.vit::-webkit-scrollbar{display:none}.vit>*{min-width:0}
+.ptabs{display:flex;gap:4px;padding:3px;border-radius:99px;background:var(--panel);border:1px solid var(--line);width:max-content;max-width:100%;overflow-x:auto;margin:26px 0 14px}
+.ptabs button{height:36px;padding:0 16px;border-radius:99px;font-weight:700;font-size:13px;color:var(--mut);white-space:nowrap}.ptabs button.on{background:var(--fg);color:#111}
+.ptb{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}.ptb .csr{flex:1 1 220px}.ptb .sel{width:auto;margin:0;height:44px;padding:0 12px}
+.pps{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:8px;min-height:22px}
+.pp{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:99px;font:700 11px 'Zen Kaku Gothic New',sans-serif;white-space:nowrap}
+.pp.has{background:#3ddc841f;color:var(--grn);border:1px solid #3ddc8455}.pp.dup{background:#f7c61b1f;color:var(--yel);border:1px solid #f7c61b55}
+.pp.wsh{background:#ff5c8a1f;color:#ff5c8a;border:1px solid #ff5c8a55}.pp.no{color:var(--mut);border:1px dashed var(--line)}
+.colle{display:grid;gap:8px;margin:0 0 16px}
+.colle>div{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--panel);border:1px solid var(--line);font-size:14px}
+.colle b{font:800 22px Unbounded,sans-serif;min-width:42px;text-align:center}.colle small{display:block;color:var(--mut);font-size:12px}
+.ptrd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+.plock{padding:26px 18px;border-radius:16px;border:1px dashed var(--line);text-align:center;color:var(--mut);margin-top:22px}.plock b{display:block;color:var(--fg);font:800 16px Unbounded,sans-serif;margin-bottom:6px}
+@media (min-width:600px){.pst{grid-template-columns:repeat(4,1fr)}.colle{grid-template-columns:1fr 1fr}}
+@media (min-width:900px){.amh h1,.prh h1{font-size:40px}.vit{grid-auto-flow:row;grid-template-columns:repeat(8,minmax(0,1fr));grid-auto-columns:auto;overflow:visible}.amw{max-width:720px}}
 </style></head><body>
 <div id="app"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -1622,7 +1662,9 @@ async function init(){
  await refresh();render()}
 let WISH=new Set();
 let FREEC=0;
-async function refresh(){const {data:{session}}=await sb.auth.getSession();ST=session?await rpc('my_state'):null;
+let ME=null;
+async function refresh(){const {data:{session}}=await sb.auth.getSession();ST=session?await rpc('my_state'):null;ME=session?session.user.id:null;
+ if(ST)loadFriends().then(()=>{const a=$('#av');if(a&&frIn()&&!a.querySelector('.bdg'))a.insertAdjacentHTML('beforeend',`<span class="bdg">${frIn()}</span>`)});
  if(ST)rpc('my_free_coffret').then(n=>{const was=FREEC;FREEC=+n||0;if(FREEC!=was&&$('#bside'))drawSide()}).catch(()=>{});
  if(ST)await rpc('my_wishes').then(a=>{WISH=new Set(a||[])}).catch(()=>{})}
 /* envies (comme Kyara) : aucune chance en plus, juste une liste ; une envie obtenue sort de la liste */
@@ -1652,7 +1694,7 @@ function render(){
  const dn=(k,l,b)=>`<button class="${view==k||(k=='home'&&view=='boost')?'on':''}" data-v="${k}">${l}${b?`<span class="bdg">${b}</span>`:''}</button>`;
  $('#app').innerHTML=`<div class="top"><div class="wrap"><button class="logo" id="lg" aria-label="Casting, accueil"><span class="lseal" aria-hidden="true">C</span><span class="lword">CASTING</span></button><div class="dnav">${dn('home','Boosters',nb)}${dn('coll','Collection')}${dn('mkt','Marché')}${dn('jouer','Jouer')}${dn('more','Plus')}</div><div class="sp"></div>
  <div class="wal" title="Boosters gratuits et Popcorns"><span class="wf"><b class="mono" id="fs">${ST.free}/${ST.free_max}${bonusN()?`<em>+${bonusN()}</em>`:''}</b><span class="bar"><i style="width:${ST.free/ST.free_max*100}%"></i></span></span><span class="wp mono">🍿 ${ST.popcorns>=1e4?Math.floor(ST.popcorns/1e3)+' k':ST.popcorns.toLocaleString('fr')}</span></div>
- <button class="rnd mbtn ${view=='miss'?'on':''}" id="msb" aria-label="Missions">🎯<span class="ml">Missions</span>${qc?`<span class="bdg">${qc}</span>`:''}</button><button class="avatar" id="av">${esc(ST.name[0].toUpperCase())}</button></div></div>
+ <button class="rnd mbtn ${view=='miss'?'on':''}" id="msb" aria-label="Missions">🎯<span class="ml">Missions</span>${qc?`<span class="bdg">${qc}</span>`:''}</button><button class="avatar" id="av" aria-label="Ton compte">${esc(ST.name[0].toUpperCase())}${frIn()?`<span class="bdg">${frIn()}</span>`:''}</button></div></div>
  <div class="wrap" id="v"></div>
  <footer class="sfoot"><div class="wrap"><div class="sf-l"><div class="sf-b"><span class="lseal" aria-hidden="true">C</span><b>CASTING</b></div><p>Jeu de cartes de séries entre nous. Projet fan non officiel.</p><p class="sf-tm">This product uses the TMDB API but is not endorsed or certified by TMDB.</p></div>
  <div class="sf-r"><div><h4>Le jeu</h4>${[['raretes','Raretés'],['regles','Règles'],['wiki','Wiki']].map(([v,l])=>`<button data-iv="${v}">${l}</button>`).join('')}</div><div><h4>Infos</h4>${[['infos','Infos'],['nouv','Nouveautés'],['avis','Avis et bugs']].map(([v,l])=>`<button data-iv="${v}">${l}</button>`).join('')}</div></div></div></footer>
@@ -1663,7 +1705,7 @@ function render(){
  {const mb=$('.dnav [data-v="more"]');if(mb){mb.classList.add('pmore');mb.innerHTML+='<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
   mb.onclick=e=>{e.stopPropagation();const o=$('#pdrop');if(o){o.remove();mb.classList.remove('open');return}
    const r=mb.getBoundingClientRect(),dd=document.createElement('div');dd.id='pdrop';dd.className='pdrop';dd.style.left=Math.round(r.left)+'px';dd.style.top=Math.round(r.bottom+8)+'px';
-   dd.innerHTML=[['wiki','W','Wiki','Toutes les fiches des persos'],['raretes','R','Raretés','Les six raretés et leurs chances'],['regles','?','Règles','Comment marche le jeu'],['nouv','N','Nouveautés','Ce qui a changé'],['avis','!','Avis et bugs','Une idée, un souci : dis-le']].map(([v,k,t,sub])=>`<button class="pd-it" data-pv="${v}"><span class="pd-k">${k}</span><span class="pd-t"><b>${t}</b><small>${sub}</small></span></button>`).join('');
+   dd.innerHTML=[['amis','友','Amis','Leurs collections, leurs doubles'],['wiki','W','Wiki','Toutes les fiches des persos'],['raretes','R','Raretés','Les six raretés et leurs chances'],['regles','?','Règles','Comment marche le jeu'],['nouv','N','Nouveautés','Ce qui a changé'],['avis','!','Avis et bugs','Une idée, un souci : dis-le']].map(([v,k,t,sub])=>`<button class="pd-it" data-pv="${v}"><span class="pd-k">${k}</span><span class="pd-t"><b>${t}</b><small>${sub}</small></span></button>`).join('');
    document.body.append(dd);mb.classList.add('open');
    dd.querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>{dd.remove();view=b.dataset.pv;render();scrollTo(0,0)});
    setTimeout(()=>document.addEventListener('click',function cl(ev){if(!dd.contains(ev.target)){dd.remove();mb.classList.remove('open')}document.removeEventListener('click',cl)}),0)}}}
@@ -1673,15 +1715,18 @@ function render(){
   const nC=Object.keys(ST.inv).length;
   dd.innerHTML=`<div class="avh"><span class="avb">${esc(ST.name[0].toUpperCase())}</span><b>${esc(ST.name)}</b></div>
    <div class="avs"><div><b class="mono">${ST.popcorns.toLocaleString('fr')}</b><small>Popcorns</small></div><div><b class="mono">${nC.toLocaleString('fr')}</b><small>Cartes</small></div><div><b class="mono">${ST.pity}/${ST.pity_max}</b><small>Pitié M</small></div></div>
+   <button class="pd-it" data-me><span class="pd-k">☺</span><span class="pd-t"><b>Mon profil</b><small>Ta vitrine et tes chiffres</small></span></button>
+   <button class="pd-it" data-pv="amis"><span class="pd-k">友</span><span class="pd-t"><b>Amis</b><small>${frIn()?frIn()+' demande'+(frIn()>1?'s':'')+' en attente':'Leurs collections, leurs doubles'}</small></span>${frIn()?`<span class="pdb">${frIn()}</span>`:''}</button>
    <button class="pd-it" data-pv="more"><span class="pd-k">⚙</span><span class="pd-t"><b>Compte et réglages</b><small>Son, animations, nom</small></span></button>
    <button class="pd-it" data-pv="avis"><span class="pd-k">!</span><span class="pd-t"><b>Avis et bugs</b><small>Une idée, un souci : dis-le</small></span></button>
    <button class="pd-it avout" data-lo><span class="pd-k">⏻</span><span class="pd-t"><b>Se déconnecter</b></span></button>`;
   document.body.append(dd);
   dd.querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>{dd.remove();view=b.dataset.pv;render();scrollTo(0,0)});
+  dd.querySelector('[data-me]').onclick=()=>{dd.remove();if(ME)goProfile(ME)};
   dd.querySelector('[data-lo]').onclick=async()=>{dd.remove();await sb.auth.signOut();ST=null;render()};
   setTimeout(()=>document.addEventListener('click',function cl(ev){if(!dd.contains(ev.target))dd.remove();document.removeEventListener('click',cl)}),0)};
  $$('[data-iv]').forEach(b=>b.onclick=()=>{view=b.dataset.iv;render();scrollTo(0,0)});
- ({home,coll,mkt,more,miss,boost,wiki,raretes,regles,infos,nouv,jouer,avis})[view]();
+ ({home,coll,mkt,more,miss,boost,wiki,raretes,regles,infos,nouv,jouer,avis,amis,prof})[view]();
  tickT=setInterval(tick,1000)}
 function tick(){{const dl=$$('[data-dly],[data-dlyp]');if(dl.length){const t=toParisMidnight();dl.forEach(e=>e.textContent=(e.hasAttribute('data-dly')?'De retour dans ':'')+fmt(t))}}
  if(ST&&ST.free_next!=null){ST.free_next--;['#nx','#nx2'].forEach(s=>{const e=$(s);if(e)e.textContent=fmt(ST.free_next)});$$('[data-nx]').forEach(e=>e.textContent='Dans '+fmt(ST.free_next));$$('[data-nxp],[data-nxh]').forEach(e=>e.textContent=fmt(ST.free_next));if(ST.free_next<=0){refresh().then(()=>{if(!$('.stage')&&!$('.shade'))render()})}}}
@@ -2284,6 +2329,11 @@ function infos(){const N=CARDS.length.toLocaleString('fr'),shows=new Set(CARDS.m
  <section class="ipan"><h2>Ton compte</h2><p>Tu peux te déconnecter depuis la page <button class="ilnk" data-iv="more">Plus</button>. Pour changer de pseudo ou supprimer ton compte, demande à l’organisatrice.</p></section></div>`;
  $$('#v [data-iv]').forEach(b=>b.onclick=()=>{view=b.dataset.iv;render();scrollTo(0,0)})}
 const NEWS=[
+ {d:'15 décembre 2026',t:'Mise à jour 1.4',l:[
+  ['n','Amis : cherche un joueur par son pseudo, envoie une demande, accepte celles que tu reçois.'],
+  ['n','Profil d’un joueur : sa renommée, ses cartes par rareté et sa vitrine de 8 cartes.'],
+  ['n','Entre amis, tu vois sa collection, ses envies et ses doubles.'],
+  ['n','Onglet Échanges du profil : « Il cherche » et « Il échange », avec « Tu l’as » et « Dans tes envies » sous chaque carte.']]},
  {d:'14 novembre 2026',t:'Mise à jour 1.3',l:[
   ['n','Booster divin : 1 chance sur 2 000 d’avoir 4 Épiques et une Mythique, avec un paquet arc-en-ciel et des rayons.'],
   ['a','Boutique redessinée : Avant-première, Prestige, Coffret et Mini-booster ont chacun leur paquet.'],
@@ -2397,7 +2447,7 @@ async function avis(){
  load()}
 function mkt(){$('#v').innerHTML=`<div class="center"><div style="font-size:54px">🏷️</div><h2>Marché</h2><p>Vente et échange de cartes entre joueurs : bientôt.</p></div>`}
 function more(){
- $('#v').innerHTML=`<button class="kwlink" id="gwk"><b>Le wiki des persos</b><small>Toutes les fiches, débloquées ou à trouver</small><span>→</span></button><div class="sec"><div class="eyebrow">Compte</div><h2>${esc(ST.name)}</h2></div>
+ $('#v').innerHTML=`<button class="kwlink" data-iv="amis"><b>Amis${frIn()?` · ${frIn()} demande${frIn()>1?'s':''}`:''}</b><small>Leurs collections, leurs envies, leurs doubles</small><span>→</span></button><button class="kwlink" id="gwk"><b>Le wiki des persos</b><small>Toutes les fiches, débloquées ou à trouver</small><span>→</span></button><div class="sec"><div class="eyebrow">Compte</div><h2>${esc(ST.name)}</h2></div>
  <div class="tiles"><div class="tile"><b>${ST.boosters}</b><small>boosters ouverts</small></div><div class="tile"><b>${Math.max(0,ST.pity_max-ST.pity)}</b><small>avant Mythique sûre</small></div><div class="tile"><b>${ST.popcorns}</b><small>Popcorns</small></div></div>
  <div class="sec"><div class="eyebrow">Réglages</div></div><button class="btn g" id="mo">Animations : ${MO()?'désactivées':'activées'}</button><br><button class="btn g" id="snd">Son : ${SND()?'activé':'coupé'}</button><br><button class="btn g" id="cst">Style des cartes : ${OLDC()?'ancien (cadre)':'nouveau (plein cadre)'}</button><p class="mut" style="margin:6px 0 0;font-size:12px">Change seulement ton affichage.</p>
  <div class="sec"><div class="eyebrow">Règles</div><h2>Comment ça marche</h2></div><div class="ilinks">${[['raretes','Raretés'],['regles','Règles'],['infos','Infos'],['nouv','Nouveautés']].map(([v,l])=>`<button class="btn g" data-iv="${v}">${l}</button>`).join('')}</div>
@@ -2405,5 +2455,100 @@ function more(){
  <button class="btn g" id="lo">Se déconnecter</button><footer>Projet fan non officiel. This product uses the TMDB API but is not endorsed or certified by TMDB.</footer>`;
  $('#cst').onclick=()=>{lsset('cstyle',OLDC()?'new':'old');document.documentElement.classList.toggle('cs-old',OLDC());more()};$('#snd').onclick=()=>{lsset('snd',SND()?'0':'1');if(SND())SFX.rar('E');more()};$('#gwk').onclick=()=>{view='wiki';render();scrollTo(0,0)};$('#mo').onclick=()=>{lsset('mo',MO()?'0':'1');document.documentElement.classList.toggle('mo',MO());more()};
  $('#lo').onclick=async()=>{await sb.auth.signOut();ST=null;render()};$$('#v [data-iv]').forEach(b=>b.onclick=()=>{view=b.dataset.iv;render();scrollTo(0,0)})}
+/* ---------- amis + profil d'un joueur (d'après /amis et /profil de Kyara) ---------- */
+let FRD=null,PUID=null,PRF=null,PT='coll',PQ2={q:'',r:'',own:'all',n:60},PSIDE='cherche';
+const SQL16='Amis : lance d’abord 16_amis_profil.sql dans Supabase';
+const sqlErr=e=>/function|schema cache|does not exist/.test(e.message)?SQL16:e.message;
+async function loadFriends(){try{FRD=await rpc('my_friends')}catch(e){FRD=null}return FRD}
+const frIn=()=>FRD&&FRD.incoming?FRD.incoming.length:0;
+function goProfile(id){PUID=id;PRF=null;PT='coll';PQ2={q:'',r:'',own:'all',n:60};PSIDE='cherche';view='prof';render();scrollTo(0,0)}
+const pav=n=>`<span class="pav">${esc((n||'?')[0].toUpperCase())}</span>`;
+function plRow(p,btns){return `<div class="plr">${pav(p.name)}<div class="pnm" data-pg="${p.id}"><b>${esc(p.name)}</b><small>${(+p.uniq||0).toLocaleString('fr')} cartes · ${(+p.renown||0).toLocaleString('fr')} de renommée</small></div><div class="pbt">${btns||''}</div></div>`}
+function bindRows(root,redraw){
+ root.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>goProfile(b.dataset.pg));
+ const act=async(fn,args,msg)=>{try{FRD=await rpc(fn,args);if(msg)toast(msg);redraw()}catch(e){toast(sqlErr(e))}};
+ root.querySelectorAll('[data-fadd]').forEach(b=>b.onclick=()=>{b.disabled=true;act('friend_request',{uid:b.dataset.fadd},'Demande envoyée')});
+ root.querySelectorAll('[data-fok]').forEach(b=>b.onclick=()=>act('friend_answer',{uid:b.dataset.fok,ok_:true},'Vous êtes amis !'));
+ root.querySelectorAll('[data-fno]').forEach(b=>b.onclick=()=>act('friend_answer',{uid:b.dataset.fno,ok_:false},'Demande refusée'));
+ root.querySelectorAll('[data-frm]').forEach(b=>b.onclick=()=>{if(b.dataset.c!='1'){b.dataset.c='1';b.textContent=b.dataset.l||'Sûr ?';return}act('friend_remove',{uid:b.dataset.frm},'C’est fait')})}
+async function amis(){
+ $('#v').innerHTML=`<div class="amw"><div class="amh"><div class="eyebrow">Entre nous</div><h1>Amis</h1><p class="mut" style="margin:6px 0 0">Tes amis voient ta collection et tes envies, et toi les leurs.</p></div>
+ <label class="amsr"><span aria-hidden="true">⌕</span><input id="amq" placeholder="Chercher un joueur par son pseudo…" autocomplete="off"></label><div id="amr"></div><div id="aml"><p class="mut">Chargement…</p></div></div>`;
+ const draw=()=>{const el=$('#aml');if(!el)return;
+  if(!FRD){el.innerHTML=`<div class="amempty">${SQL16}.</div>`;return}
+  const F1=FRD.friends||[],I=FRD.incoming||[],O=FRD.outgoing||[];
+  el.innerHTML=(I.length?`<div class="amsec"><h3>Demandes reçues</h3><span>${I.length}</span></div><div class="pll">${I.map(p=>plRow(p,`<button class="sbtn a" data-fok="${p.id}">Accepter</button><button class="sbtn" data-fno="${p.id}">Refuser</button>`)).join('')}</div>`:'')
+  +`<div class="amsec"><h3>Mes amis</h3><span>${F1.length}</span></div>`+(F1.length?`<div class="pll">${F1.map(p=>plRow(p,`<button class="sbtn" data-pg="${p.id}">Profil</button><button class="sbtn" data-frm="${p.id}" data-l="Retirer ?">Retirer</button>`)).join('')}</div>`:`<div class="amempty">Pas encore d’amis. Cherche le pseudo de tes frères et sœurs juste au-dessus.</div>`)
+  +(O.length?`<div class="amsec"><h3>Demandes envoyées</h3><span>${O.length}</span></div><div class="pll">${O.map(p=>plRow(p,`<button class="sbtn" data-frm="${p.id}" data-l="Annuler ?">Annuler</button>`)).join('')}</div>`:'');
+  bindRows(el,()=>{draw();search(true);render0()})};
+ const render0=()=>{const a=$('#av');if(a){a.querySelector('.bdg')?.remove();if(frIn())a.insertAdjacentHTML('beforeend',`<span class="bdg">${frIn()}</span>`)}};
+ let st=null,last='';
+ const search=async force=>{const q=($('#amq')||{}).value?.trim()||'',el=$('#amr');if(!el)return;if(q==last&&!force)return;last=q;
+  if(q.length<2){el.innerHTML='';return}
+  let L;try{L=await rpc('find_players',{q})}catch(e){el.innerHTML=`<div class="amempty">${esc(sqlErr(e))}</div>`;return}
+  if(q!=last)return;
+  el.innerHTML=`<div class="amsec"><h3>Résultats</h3><span>${L.length}</span></div>`+(L.length?`<div class="pll">${L.map(p=>plRow(p,p.rel=='ami'?'<button class="sbtn ok" disabled>Ami ✓</button>':p.rel=='envoyee'?'<button class="sbtn" disabled>Demande envoyée</button>':p.rel=='recue'?`<button class="sbtn a" data-fok="${p.id}">Accepter</button>`:`<button class="sbtn a" data-fadd="${p.id}">Ajouter</button>`)).join('')}</div>`:'<div class="amempty">Personne avec ce pseudo.</div>');
+  bindRows(el,()=>{draw();search(true);render0()})};
+ $('#amq').oninput=()=>{clearTimeout(st);st=setTimeout(()=>search(),250)};
+ await loadFriends();draw();render0()}
+function ppills(c,his){const mine=ST.inv[c.n]||0,b=[];
+ if(mine)b.push(`<span class="pp ${mine>1?'dup':'has'}">${mine>1?`Tu l’as ×${mine}`:'Tu l’as'}</span>`);
+ if(!mine&&WISH.has(c.n))b.push('<span class="pp wsh">♥ Dans tes envies</span>');
+ if(his)b.push(his);
+ return `<div class="pps">${b.join('')||'<span class="pp no">Tu ne l’as pas</span>'}</div>`}
+async function prof(){
+ const id=PUID;if(!id){view='amis';return amis()}
+ if(!PRF||PRF.id!=id){$('#v').innerHTML='<p class="mut" style="padding:40px 0">Chargement…</p>';
+  try{PRF=await rpc('player_profile',{uid:id})}catch(e){$('#v').innerHTML=`<div class="plock"><b>Profil indisponible</b>${esc(sqlErr(e))}</div>`;return}
+  if(view!='prof'||PUID!=id)return}
+ const P=PRF,me=P.rel=='moi',inv=P.inv||{},hw=new Set(P.wishes||[]),since=P.since?new Date(P.since).toLocaleDateString('fr',{month:'long',year:'numeric'}):'';
+ const relB=me?'<button class="sbtn" data-pv="coll">Ma collection</button>':P.rel=='ami'?`<button class="sbtn ok" disabled>Ami ✓</button><button class="sbtn" data-frm="${P.id}" data-l="Retirer ?">Retirer</button>`:P.rel=='envoyee'?'<button class="sbtn" disabled>Demande envoyée</button>':P.rel=='recue'?`<button class="sbtn a" data-fok="${P.id}">Accepter</button>`:`<button class="sbtn a" data-fadd="${P.id}">Ajouter en ami</button>`;
+ const top=(P.top||[]).map(n=>CARDS[n-1]).filter(Boolean);
+ const TABS=me?[]:P.see?[['coll','Collection'],['envies',`Envies (${hw.size})`],['ech','Échanges']]:[];
+ $('#v').innerHTML=`<div class="prh"><span class="bav">${esc(P.name[0].toUpperCase())}</span><div class="pid"><div class="eyebrow">${me?'Ton profil':'Profil'}</div><h1>${esc(P.name)}</h1>${since?`<small>Joue depuis ${since}</small>`:''}</div><div class="pact">${relB}</div></div>
+ <div class="pst"><div><b>${(+P.renown).toLocaleString('fr')}</b><small>Renommée</small></div><div><b>${(+P.uniq).toLocaleString('fr')}<span class="mut" style="font-size:.6em">/${CARDS.length.toLocaleString('fr')}</span></b><small>cartes uniques</small></div><div><b>${(+P.boosters).toLocaleString('fr')}</b><small>boosters ouverts</small></div><div><b>${(+P.friends).toLocaleString('fr')}</b><small>ami${P.friends>1?'s':''}</small></div></div>
+ <div class="prr">${[...'MLERUC'].map(r=>`<span title="${RN[r]}"><i style="--c:${RC[r]}">${r}</i>${(P.by_r||{})[r]||0}</span>`).join('')}</div>
+ ${top.length?`<div class="sec"><div class="eyebrow">Vitrine</div><h2>Ses plus belles cartes</h2></div><div class="vit">${top.map(c=>card(c)).join('')}</div>`:''}
+ ${TABS.length?`<div class="ptabs">${TABS.map(([k,l])=>`<button class="${PT==k?'on':''}" data-pt="${k}">${l}</button>`).join('')}</div><div id="ptv"></div>`:me?'':`<div class="plock"><b>Collection privée</b>Deviens ami avec ${esc(P.name)} pour voir sa collection, ses envies et ses doubles.</div>`}`;
+ bindRows($('#v'),()=>{PRF=null;prof()});
+ $$('#v [data-pv]').forEach(b=>b.onclick=()=>{view=b.dataset.pv;render();scrollTo(0,0)});
+ $$('[data-pt]').forEach(b=>b.onclick=()=>{PT=b.dataset.pt;PQ2.n=60;$$('[data-pt]').forEach(x=>x.classList.toggle('on',x==b));ptab()});
+ const vi=$('.vit');if(vi)vi.querySelectorAll('.cw[data-n]').forEach(e=>e.onclick=()=>detail(+e.dataset.n));
+ if(TABS.length)ptab()}
+function ptab(){const P=PRF,el=$('#ptv');if(!el||!P)return;const inv=P.inv||{},hw=new Set(P.wishes||[]),his=n=>inv[n]||0,mine=n=>ST.inv[n]||0;
+ const rch=`<div class="rch"><button class="rall ${!PQ2.r?'on':''}" data-pr="">Toutes</button>${[...'CURELM'].map(r=>`<button class="rdot ${PQ2.r==r?'on':''}" data-pr="${r}" style="--c:${RC[r]}" title="${RN[r]}">${r}</button>`).join('')}</div>`;
+ const srch=`<label class="csr"><span aria-hidden="true">⌕</span><input id="pq" placeholder="Rechercher un perso ou une série…" value="${esc(PQ2.q)}"></label>`;
+ const match=c=>{const q=PQ2.q.toLowerCase();return (!PQ2.r||c.r==PQ2.r)&&(!q||(/^#\d+$/.test(q)?c.n==+q.slice(1):(c.name+' '+c.show).toLowerCase().includes(q)))};
+ const so=(a,b)=>ORD.indexOf(b.r)-ORD.indexOf(a.r)||a.n-b.n;
+ let L=[],head='',cell;
+ if(PT=='coll'){
+  const OW={all:'Toutes ses cartes',dup:'Ses doubles',dupmiss:'Ses doubles que tu n’as pas',miss:'Celles qu’il n’a pas et que tu as en double'};
+  head=`<div class="ptb">${srch}<select class="sel" id="pown">${Object.entries(OW).map(([k,l])=>`<option value="${k}" ${PQ2.own==k?'selected':''}>${l}</option>`).join('')}</select>${rch}</div>`;
+  L=PQ2.own=='miss'?CARDS.filter(c=>!his(c.n)&&mine(c.n)>1):CARDS.filter(c=>his(c.n)&&(PQ2.own=='all'||his(c.n)>1&&(PQ2.own=='dup'||!mine(c.n))));
+  cell=c=>`<div class="gc">${card(c,{q:his(c.n)})}${ppills(c,hw.has(c.n)?'<span class="pp wsh">♥ Dans ses envies</span>':'')}</div>`}
+ else if(PT=='envies'){
+  head=`<div class="ptb">${srch}${rch}</div>`;
+  L=[...hw].map(n=>CARDS[n-1]).filter(Boolean);
+  cell=c=>`<div class="gc">${card(c)}${ppills(c)}</div>`}
+ else{
+  // point 7 (Kyara 2.3.2) : « Il cherche » / « Il échange », pastilles « Tu l'as » et « Dans tes envies »
+  const give=CARDS.filter(c=>his(c.n)>1),want=CARDS.filter(c=>hw.has(c.n)||(!his(c.n)&&mine(c.n)>1));
+  const g1=give.filter(c=>!mine(c.n)),g2=g1.filter(c=>WISH.has(c.n)),w1=want.filter(c=>mine(c.n)>1),w2=w1.filter(c=>hw.has(c.n));
+  head=`<div class="colle"><div><b style="color:var(--grn)">${g1.length}</b><span>de ses doubles te manquent<small>dont ${g2.length} dans tes envies</small></span></div><div><b style="color:var(--yel)">${w1.length}</b><span>de tes doubles lui manquent<small>dont ${w2.length} dans ses envies</small></span></div></div>
+  <div class="ptrd"><div class="seg">${[['cherche','Il cherche'],['echange','Il échange']].map(([k,l])=>`<button class="${PSIDE==k?'on':''}" data-ps="${k}">${l}</button>`).join('')}</div><button class="sbtn" disabled title="Arrive avec la prochaine mise à jour">Proposer un échange · bientôt</button></div>
+  <div class="ptb">${srch}${rch}</div>`;
+  if(PSIDE=='cherche'){L=want.filter(c=>hw.has(c.n)||mine(c.n)>1);cell=c=>`<div class="gc">${card(c)}${ppills(c,hw.has(c.n)?'<span class="pp wsh">♥ Dans ses envies</span>':'')}</div>`}
+  else{L=give;cell=c=>`<div class="gc">${card(c,{q:his(c.n)-1})}${ppills(c)}</div>`}}
+ // ce qui colle d'abord : « Il cherche » = ses envies (celles que j'ai en double en tête), puis ce qui lui manque et que j'ai en double ; « Il échange » = mes envies, puis ce qui me manque
+ const pri=c=>PT!='ech'?0:PSIDE=='cherche'?(hw.has(c.n)?(mine(c.n)>1?0:mine(c.n)?1:2):3):(!mine(c.n)?(WISH.has(c.n)?0:1):2);
+ L=L.filter(match).sort((a,b)=>pri(a)-pri(b)||so(a,b));
+ const empty={coll:'Aucune carte ici.',envies:'Pas d’envies pour l’instant.',ech:PSIDE=='cherche'?'Rien qu’il cherche et que tu aies en double.':'Il n’a pas de doubles.'}[PT];
+ el.innerHTML=head+`<div class="ccount mono">${L.length.toLocaleString('fr')} carte${L.length>1?'s':''}</div><div class="cgrid" id="pgr">${L.slice(0,PQ2.n).map(cell).join('')||`<p class="mut" style="grid-column:1/-1">${empty}</p>`}</div><div class="gm">${L.length>PQ2.n?`<button class="btn g" id="pmore">Afficher plus · ${(L.length-PQ2.n).toLocaleString('fr')} restantes</button>`:''}</div>`;
+ const q=$('#pq');if(q){q.oninput=e=>{PQ2.q=e.target.value;PQ2.n=60;const p=e.target.selectionStart;ptab();const q2=$('#pq');q2.focus();q2.setSelectionRange(p,p)}}
+ $$('[data-pr]').forEach(b=>b.onclick=()=>{PQ2.r=b.dataset.pr;PQ2.n=60;ptab()});
+ const so2=$('#pown');if(so2)so2.onchange=e=>{PQ2.own=e.target.value;PQ2.n=60;ptab()};
+ $$('[data-ps]').forEach(b=>b.onclick=()=>{PSIDE=b.dataset.ps;PQ2.n=60;ptab()});
+ const m=$('#pmore');if(m)m.onclick=()=>{PQ2.n+=60;ptab()};
+ $$('#pgr .cw[data-n]').forEach(e=>e.onclick=()=>detail(+e.dataset.n))}
 init();
 </script></body></html>
