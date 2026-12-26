@@ -2190,7 +2190,7 @@ function packScreen(kind,genre,q0){
  pw.onpointercancel=()=>{unhold();if(tearing&&!done){tearing=false;snap()}sx=null};
  pw.onpointerleave=()=>{if(sx==null)untilt()}}
 /* choix du nombre de boosters : ×1 ×5 ×10 et, en plus, le nombre exact qu'on peut ouvrir (ex. ×7),
-   jusqu'à 10 (la base l'accepte depuis 24_ouvrir_n.sql) */
+   jusqu'à 10 (la base l'accepte depuis 26_ouvrir_n.sql) */
 const qtyList=mq=>{const q=[1,5,10];if(mq>1&&mq<10&&mq!=5)q.push(mq);return q.sort((a,b)=>a-b)};
 /* ---------- particules fines dessinées sur un canevas ---------- */
 const PX={c:null,x:null,ps:[],raf:0,t:0};

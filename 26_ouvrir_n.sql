@@ -1,4 +1,4 @@
--- 24_ouvrir_n.sql : deux changements dans open_boosters pour l'ouverture
+-- 26_ouvrir_n.sql : deux changements dans open_boosters pour l'ouverture
 --  1) ouvrir d'un coup n'importe quel nombre de boosters de 1 à 10 (avant : seulement 1, 5 ou 10).
 --     Sert au bouton « ×N », par exemple ×7 quand il reste 7 boosters gratuits.
 --  2) en gratuit, s'il manque des boosters (ex. 7 gratuits et ×10), les manquants sont payés en
