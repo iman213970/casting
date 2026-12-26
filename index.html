@@ -1784,10 +1784,10 @@ function cardBack(t){return `<div class="cw"><div class="cb" style="--t:${t}"><i
 async function init(){
  try{
   if(!sb)throw new Error('supabase');
-  const [cf,cs,iv]=await Promise.all([sb.from('config').select('k,v'),CARDS.length?CARDS:fetch('cards.json').then(x=>{if(!x.ok)throw new Error('cards.json');return x.json()}),fetch('img-v.json').then(x=>x.ok?x.json():'').catch(()=>'')]);
+  const [cf,cs]=await Promise.all([sb.from('config').select('k,v'),CARDS.length?CARDS:fetch('cards.json').then(x=>{if(!x.ok)throw new Error('cards.json');return x.json()}),fetch('img-v.json').then(x=>x.ok?x.json():'').then(v=>{if(typeof v=='string')IMGV=v}).catch(()=>{})]);
   if(cf.error)throw new Error(cf.error.message);
   window.CFG={};(cf.data||[]).forEach(x=>CFG[x.k]=x.v);
-  IMGV=typeof iv=='string'?iv:'';CARDS=cs;CARDS.forEach(c=>c._s=norm(c.name+' '+c.show));
+  CARDS=cs;CARDS.forEach(c=>c._s=norm(c.name+' '+c.show));
   await refresh();render()}
  catch(e){console.error(e);
   $('#app').innerHTML='<div class="boot"><span class="lseal" aria-hidden="true">C</span><h2>Casting ne répond pas</h2><p>Vérifie ta connexion, puis réessaie. Tes cartes ne risquent rien.</p><button class="btn y" id="rty">Réessayer</button></div>';
