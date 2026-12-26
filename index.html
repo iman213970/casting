@@ -1456,7 +1456,12 @@ html.mo .kglow.on{animation:none}
 .stage .rct small{font:700 11px 'JetBrains Mono',monospace;color:#f5c518;letter-spacing:.06em}
 .stage .rct{display:block}.stage .rct small{display:block;margin-top:4px}
 @media (max-width:599px){.stage .rhd{max-width:calc(100vw - 150px)}.stage .rhd b{font-size:13px}}
-.stage .rrow{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.stage .rrow{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap} .rrow .btn[hidden]{display:none}
+.payq{position:absolute;inset:0;z-index:30;display:grid;place-items:center;background:#000a;padding:20px}
+.payq-box{width:min(380px,100%);background:#16141c;border:1px solid #ffffff1f;border-radius:18px;padding:22px 20px 18px;text-align:center;box-shadow:0 20px 60px #000c}
+.payq-box h3{margin:0 0 10px;font:800 18px Unbounded,sans-serif}.payq-box p{margin:0 0 14px;line-height:1.5}.payq-box p b{color:var(--yel)}
+.payq-ck{display:flex;gap:8px;align-items:center;justify-content:center;font-size:13px;color:#a7a2ad;margin:0 0 16px}
+.payq-b{display:flex;gap:10px;justify-content:center}.payq-b .btn{margin:0;width:auto;flex:1;padding:12px 14px;font-size:14px}
 .stage .rrow .btn{margin:0;width:auto;min-width:0;flex:0 0 auto;padding:9px 18px;font-size:13px}
 .rshare .btn{white-space:nowrap;width:auto}
 .dk.wpulse::before{content:"";position:absolute;inset:-6%;border-radius:8%;pointer-events:none;z-index:-1;box-shadow:0 0 0 0 #ff5c8acc,0 0 40px 10px #ff5c8a66;animation:wpul 1.6s ease-out 2}
@@ -1688,18 +1693,24 @@ function ac(){if(!SND())return null;if(!AC){try{AC=new (window.AudioContext||win
    (ex. la déchirure qui s'ouvre toute seule à 82 % pendant le glissé). */
 let AUL=0;function unlockAudio(){const a=ac();if(!a)return;if(a.state!='running')a.resume();if(AUL)return;
  try{const b=a.createBuffer(1,1,22050),s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(0);AUL=1}catch(e){}}
-['pointerup','touchend','click','keydown'].forEach(t=>document.addEventListener(t,unlockAudio,{capture:true,passive:true}));
+['pointerdown','touchstart','pointerup','touchend','click','keydown'].forEach(t=>document.addEventListener(t,unlockAudio,{capture:true,passive:true}));
 /* recettes de sons mesurées sur Kyara : enveloppe 8 ms puis décroissance, bruit filtré qui glisse */
 const aenv=(g,t0,att,vol,d)=>{g.gain.setValueAtTime(1e-4,t0);g.gain.exponentialRampToValueAtTime(vol,t0+att);g.gain.exponentialRampToValueAtTime(1e-4,t0+att+d)};
 function tone(fr,t,d,vol,type,fr2){const a=ac();if(!a)return;const t0=a.currentTime+t,o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.setValueAtTime(fr,t0);if(fr2)o.frequency.exponentialRampToValueAtTime(fr2,t0+d);
  aenv(g,t0,.008,vol,d);o.connect(g).connect(OUT);o.start(t0);o.stop(t0+d+.05)}
-function noise(t,d,vol,f0,f1,q,type){const a=ac();if(!a)return;const t0=a.currentTime+t,s=a.createBufferSource();s.buffer=NB;s.loop=true;
+function noise(t,d,vol,f0,f1,q,type,att){const a=ac();if(!a)return;const t0=a.currentTime+t,s=a.createBufferSource();s.buffer=NB;s.loop=true;
  const f=a.createBiquadFilter();f.type=type||'bandpass';f.Q.value=q??1.2;f.frequency.setValueAtTime(f0,t0);f.frequency.exponentialRampToValueAtTime(f1,t0+d);
- const g=a.createGain();aenv(g,t0,Math.min(.03,d/4),vol,d);s.connect(f).connect(g).connect(OUT);s.start(t0,Math.random()*.5);s.stop(t0+d+.05)}
+ const g=a.createGain();aenv(g,t0,att||Math.min(.03,d/4),vol,d);s.connect(f).connect(g).connect(OUT);s.start(t0,Math.random()*.5);s.stop(t0+d+.05)}
 const bell=(fr,t,vol=.12,d=1.4)=>{tone(fr,t,d,vol);tone(fr*2.01,t,d*.6,vol*.35);tone(fr*3.98,t,d*.3,vol*.15)};
 const SFX={
  drag:()=>{const t=Date.now();if(t-LDR<55)return;LDR=t;noise(0,.06,.08,2500+Math.random()*2500,4000,3)},
- tear:()=>{noise(0,.35,.35,1200,5200,.8);noise(.05,.5,.15,6000,1500,2,'highpass');tone(90,0,.25,.25,'triangle',45)},
+ /* déchirure qui suit le doigt : un bruit continu démarre dès le premier mouvement (avant, on n'entendait
+    presque rien pendant le glissé et le vrai son n'arrivait qu'à la fin, à 82 %) */
+ rip:{s:null,g:null,f:null},
+ ripOn:(v=0,sp=1)=>{const a=ac();if(!a)return;const R=SFX.rip;if(!R.s){const s=a.createBufferSource();s.buffer=NB;s.loop=true;const f=a.createBiquadFilter();f.type='bandpass';f.Q.value=1.1;const g=a.createGain();g.gain.value=1e-4;s.connect(f).connect(g).connect(OUT);s.start(0,Math.random()*.5);Object.assign(R,{s,g,f})}
+  const t=a.currentTime;R.f.frequency.setTargetAtTime(1400+v*4200,t,.02);R.g.gain.setTargetAtTime(Math.max(1e-4,Math.min(.26,.05+sp*.2)),t,.015)},
+ ripOff:(d=.06)=>{const R=SFX.rip;if(!R.s||!AC)return;const t=AC.currentTime;R.g.gain.setTargetAtTime(1e-4,t,d/3);try{R.s.stop(t+d+.05)}catch(e){}R.s=R.g=R.f=null},
+ tear:()=>{SFX.ripOff(.05);noise(0,.3,.38,1600,5600,.8,'bandpass',.006);noise(.05,.5,.15,6000,1500,2,'highpass');tone(90,0,.25,.25,'triangle',45)},
  whoosh:(t=0)=>noise(t,.32,.18,400,2400,1.5),
  flip:()=>noise(0,.12,.12,3000,1200,2),
  slide:(k=0)=>noise(k*.05,.08,.07,2600,1400,2.2),
@@ -2102,11 +2113,14 @@ const GILD=v=>`<span class="gild ${v}"><span class="gild-k">${v=='divine'?'✦':
 function gildPack(pw,v){pw.querySelectorAll('.gild').forEach(x=>x.remove());pw.querySelectorAll('.lay').forEach(l=>l.insertAdjacentHTML('beforeend',GILD(v)));pw.classList.toggle('divine',v=='divine');pw.classList.toggle('golden',v=='golden')}
 function packScreen(kind,genre,q0){
  const sp=kind=='shop'?SHOP.find(x=>x.id==genre):null,g=sp?null:kind=='daily'?ST.daily_theme:genre,c1=sp?sp.c:gcol(g),price=sp?shopPrice(sp):g?ST.gprice:ST.price,mode=sp?sp.mode:'tear';let qty=q0||1,done=false,sx=null,sy=0,p=0,moved=0,tearing=false,auto0=false;
- const maxQ=()=>kind=='daily'?(ST.daily_ready?1:0):kind=='free'?freeTot():sp?(sp.id=='coffret'&&FREEC>0||ST.popcorns>=price?1:0):Math.floor(ST.popcorns/price);
+ const maxQ=()=>kind=='daily'?(ST.daily_ready?1:0):kind=='free'?(freeTot()>0?Math.min(10,freeTot()+Math.floor(ST.popcorns/price)):0):sp?(sp.id=='coffret'&&FREEC>0||ST.popcorns>=price?1:0):Math.floor(ST.popcorns/price);
+ /* Popcorns à payer pour cette ouverture : en gratuit, seulement les boosters qui manquent (ex. 7 gratuits, ×10 → 3 payés) */
+ const toPay=()=>kind=='paid'?price*qty:sp?(sp.id=='coffret'&&FREEC>0?0:price):kind=='free'?Math.max(0,qty-freeTot())*price:0;
+ let okPay=false;
  const d=document.createElement('div');d.className='stage';d.style.setProperty('--pc1',c1);document.body.append(d);
  const kh=e=>{if(e.code=='Space'||e.key==' '){e.preventDefault();if(!done)auto()}else if(e.key=='Escape'&&!done)close()};
  document.addEventListener('keydown',kh);
- const close=()=>{document.removeEventListener('keydown',kh);d.remove();render()};
+ const close=()=>{SFX.ripOff();document.removeEventListener('keydown',kh);d.remove();render()};
  const env=kind=='daily',HR=env?331/211:321/186,W=Math.round(Math.max(150,Math.min(300,innerWidth*.64,(innerHeight-300)/HR))),zz=[];for(let i=0;i<=16;i++)zz.push([i/16*100,i%2?16.8:15.2]);
  const pstrip=`polygon(0 0,100% 0,${zz.slice().reverse().map(p=>p[0]+'% '+p[1]+'%').join(',')})`,pbody=`polygon(${zz.map(p=>p[0]+'% '+p[1]+'%').join(',')},100% 100%,0 100%)`;
  const art=sp?shopArt(sp):packArt(env?'daily':'pochette',g),gold=!env&&goldIn()==0;
@@ -2120,18 +2134,28 @@ function packScreen(kind,genre,q0){
  $('#sdb').onclick=e=>{e.stopPropagation();lsset('snd',SND()?'0':'1');e.target.textContent=SND()?'🔊':'🔇';if(SND())SFX.flip()};
  $('#cl0').onclick=close;$('#chg').onclick=()=>{document.removeEventListener('keydown',kh);d.remove();openSheet(sp?'shop':env?'daily':kind=='free'?'free':'paid')};
  const drawQ=()=>{const mq=maxQ();qty=Math.min(qty,Math.max(1,mq));
-  $('#qr').innerHTML=env||sp?'':[1,5,10].map(n=>`<button data-q="${n}" class="${qty==n?'on':''}" ${mq<n?'disabled':''}>×${n}</button>`).join('');
-  $('#cost').textContent=kind=='paid'||sp?`🍿 ${(price*qty).toLocaleString('fr')}`:kind=='free'?`Gratuit${qty>1?' · ×'+qty:''}`:'Gratuit';
+  $('#qr').innerHTML=env||sp?'':qtyList(kind=='free'?Math.min(10,freeTot()):mq).map(n=>`<button data-q="${n}" class="${qty==n?'on':''}" ${mq<n?'disabled':''}>×${n}</button>`).join('');
+  $('#cost').textContent=kind=='paid'||sp?`🍿 ${(price*qty).toLocaleString('fr')}`:kind=='free'?(qty>freeTot()?`${freeTot()} gratuit${freeTot()>1?'s':''} + 🍿 ${toPay().toLocaleString('fr')}`:`Gratuit${qty>1?' · ×'+qty:''}`):'Gratuit';
   $('#obt').disabled=mq<1;
   $$('#qr button').forEach(b=>b.onclick=()=>{qty=+b.dataset.q;drawQ()})};
  drawQ();
  const pw=$('#pw'),stp=$('#stp'),tr=$('#tr');
  const setP=v=>{p=Math.max(0,Math.min(1,v));if(!stp)return;stp.style.transform=`translate(${p*5}px,${-p*5}px) rotate(${-p*3}deg)`;tr.style.width=(p*100)+'%';tr.style.opacity=p>0?1:0};
  const startCut=()=>pw.classList.add('cut','drag');
- const snap=()=>{pw.classList.remove('drag');setP(0);setTimeout(()=>{if(!done&&p==0)pw.classList.remove('cut')},280)};
+ const snap=()=>{SFX.ripOff(.12);pw.classList.remove('drag');setP(0);setTimeout(()=>{if(!done&&p==0)pw.classList.remove('cut')},280)};
+ /* comme Kyara (« Prévenir avant un booster payant ») : on dit combien ça coûte et on demande avant de payer */
+ const askPay=()=>{if(okPay||toPay()<=0||lsget('askpay')=='0')return false;if($('#payq'))return true;
+  const f=freeTot(),nb=kind=='free'?qty-f:qty,m=document.createElement('div');m.className='payq';m.id='payq';
+  m.innerHTML=`<div class="payq-box"><h3>${kind=='free'?`Tu as ${f} booster${f>1?'s':''} gratuit${f>1?'s':''}`:'Booster payant'}</h3>
+   <p>${kind=='free'?`Les ${nb} autre${nb>1?'s':''} coûte${nb>1?'nt':''} <b>🍿 ${toPay().toLocaleString('fr')}</b>.`:sp?`Ce produit coûte <b>🍿 ${toPay().toLocaleString('fr')}</b>.`:`${nb>1?`Ces ${nb} boosters coûtent`:'Ce booster coûte'} <b>🍿 ${toPay().toLocaleString('fr')}</b>.`}<br><span class="mut">Il te restera 🍿 ${(ST.popcorns-toPay()).toLocaleString('fr')}.</span></p>
+   <label class="payq-ck"><input type="checkbox" id="payn"> Ne plus me demander</label>
+   <div class="payq-b"><button class="btn g" id="payx">Annuler</button><button class="btn y" id="payo">Payer et ouvrir</button></div></div>`;
+  d.append(m);const shut=()=>{m.remove()};m.onclick=e=>{e.stopPropagation();if(e.target==m)shut()};m.onpointerdown=e=>e.stopPropagation();
+  $('#payx').onclick=shut;$('#payo').onclick=()=>{if($('#payn').checked)lsset('askpay','0');okPay=true;shut();auto()};return true};
  const auto=()=>{if(done||auto0)return;if(maxQ()<1){toast(kind=='paid'||sp?'Pas assez de Popcorns':'Plus de booster gratuit pour le moment');return}
+  if(askPay())return;
   if(env){go();return}if(mode!='tear'){untilt();go();return}auto0=true;startCut();untilt();const p0=p,t0=performance.now();
-  const step=t=>{const k=Math.min(1,(t-t0)/380);setP(p0+(1-p0)*k);SFX.drag();if(k<1)requestAnimationFrame(step);else go()};requestAnimationFrame(step)};
+  const step=t=>{const k=Math.min(1,(t-t0)/380);setP(p0+(1-p0)*k);SFX.ripOn(p,.8);if(k<1)requestAnimationFrame(step);else go()};requestAnimationFrame(step)};
  $('#obt').onclick=e=>{e.stopPropagation();auto()};
  const tilt=e=>{if(MO()||done)return;const r=pw.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;pw.classList.add('live');pw.style.setProperty('--rx',(-Math.max(-.5,Math.min(.5,y))*24)+'deg');pw.style.setProperty('--ry',(Math.max(-.5,Math.min(.5,x))*32)+'deg');pw.style.setProperty('--gx',(x+.5)*100+'%');pw.style.setProperty('--gy',(y+.5)*100+'%')};
  const untilt=()=>{pw.classList.remove('live');pw.style.setProperty('--rx','0deg');pw.style.setProperty('--ry','0deg')};
@@ -2154,17 +2178,20 @@ function packScreen(kind,genre,q0){
    setTimeout(()=>{document.removeEventListener('keydown',kh);reveal(d,r,kind,sp?sp.id:g,env||sp?1:qty)},1100)},Math.max(0,700-(Date.now()-t0)))},
    e=>{toast(e.message);close()})};
  let hold=0;const unhold=()=>{clearTimeout(hold);hold=0;pw.classList.remove('charge')};
- pw.onpointerdown=e=>{if(done||auto0)return;ac();sx=e.clientX;sy=e.clientY;moved=0;pw.setPointerCapture(e.pointerId);
+ pw.onpointerdown=e=>{if(done||auto0)return;ac();if(maxQ()>0&&askPay())return;sx=e.clientX;sy=e.clientY;moved=0;pw.setPointerCapture(e.pointerId);
   if(mode=='seal'){untilt();pw.classList.add('charge');SFX.drag();hold=setTimeout(()=>{unhold();sx=null;go()},620);return}
   if(mode!='tear'){tilt(e);return}const r=pw.getBoundingClientRect();tearing=!env&&(e.clientY-r.top)/r.height<.34;if(tearing){untilt();startCut()}else tilt(e)};
  pw.onpointermove=e=>{if(done||auto0)return;if(sx==null){if(e.pointerType=='mouse')tilt(e);return}moved=Math.max(moved,Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy));
   if(mode=='seal')return;
-  if(tearing){const v=(e.clientX-sx)/(W*.85);if(v>p+.01)SFX.drag();setP(v);if(p>=.82){tearing=false;sx=null;pw.classList.remove('drag');go()}}else{tilt(e);if((env||mode=='lid'||mode=='flap')&&sy-e.clientY>40){sx=null;go()}}};
+  if(tearing){const v=(e.clientX-sx)/(W*.85),now=performance.now(),dv=v-p;if(dv>.005){const sp=dv/Math.max(8,now-(pw._rt||now-16))*16/.04;SFX.ripOn(v,Math.min(1,sp))}else SFX.ripOn(v,0);pw._rt=now;setP(v);if(p>=.82){tearing=false;sx=null;pw.classList.remove('drag');go()}}else{tilt(e);if((env||mode=='lid'||mode=='flap')&&sy-e.clientY>40){sx=null;go()}}};
  pw.onpointerup=e=>{if(mode=='seal'){if(hold)unhold();sx=null;return}if(done||auto0||sx==null)return;sx=null;
   if(tearing){tearing=false;if(p>=.55){pw.classList.remove('drag');go()}else if(moved<10){pw.classList.remove('cut');auto()}else snap()}
   else{if(moved<10)auto();if(e.pointerType!='mouse')untilt()}};
  pw.onpointercancel=()=>{unhold();if(tearing&&!done){tearing=false;snap()}sx=null};
  pw.onpointerleave=()=>{if(sx==null)untilt()}}
+/* choix du nombre de boosters : ×1 ×5 ×10 et, en plus, le nombre exact qu'on peut ouvrir (ex. ×7),
+   jusqu'à 10 (la base l'accepte depuis 24_ouvrir_n.sql) */
+const qtyList=mq=>{const q=[1,5,10];if(mq>1&&mq<10&&mq!=5)q.push(mq);return q.sort((a,b)=>a-b)};
 /* ---------- particules fines dessinées sur un canevas ---------- */
 const PX={c:null,x:null,ps:[],raf:0,t:0};
 function pxInit(host){if(PX.c&&host.contains(PX.c))return;const c=document.createElement('canvas');c.className='pxc';host.append(c);PX.c=c;PX.x=c.getContext('2d');PX.ps=[];const dp=Math.min(devicePixelRatio||1,2);c.width=innerWidth*dp;c.height=innerHeight*dp;PX.x.setTransform(dp,0,0,dp,0,0)}
@@ -2239,13 +2266,13 @@ function reveal(d,r,kind,g,qty){
   if(rankOf(top)<2)d.style.setProperty('--pc1',c1);d.classList.remove('dim');
   d.innerHTML=`<button class="skip" id="sk">Passer</button><div class="rhd"><span class="rhi" style="color:${c1}">${esc(PI)}</span><b>${esc(PN)}</b></div><div class="ct rct" id="ct"></div>
    <div class="kglow" id="rg2" aria-hidden="true"></div><div class="deck" id="dk" style="--dw:${DW}px"><div class="hal" id="hal"></div><div class="rays" id="ry"></div>${cs.map((c,k)=>`<div class="dk" style="--o:${k};--oo:${Math.min(k,3)};${k>3?'opacity:0;':''}"><div class="f3" style="--fd:${FD[c.r]}ms"><div class="fa">${cardBack(b.god?'#fff4de':b.golden?'#f7c61b':c1)}</div><div class="fb">${card(c)}${c.wished?'<span class="nwb wsh">♥ ENVIE</span>':c.new?'<span class="nwb">NOUVEAU</span>':''}</div></div><i class="cring"></i></div>`).join('')}</div>
-   <div class="rv" id="in"></div><div class="pslots ${n>10?'sm':''}" id="ps">${cs.map((c,k)=>`<i class="${k?'':'cur'}"></i>`).join('')}</div><div class="rrow"><p class="mut" id="hn" style="margin:0">Touche la carte pour la retourner</p><button class="btn g" id="ra">Tout révéler</button></div>${matchMedia('(hover:hover)').matches?'<p class="mut mono kbd">Espace : suivante · maintenir : avance rapide</p>':''}<button class="sndb" id="sdb">${SND()?'🔊':'🔇'}</button>`;
+   <div class="rv" id="in"></div><div class="pslots ${n>10?'sm':''}" id="ps">${cs.map((c,k)=>`<i class="${k?'':'cur'}"></i>`).join('')}</div><div class="rrow"><p class="mut" id="hn" style="margin:0">Touche la carte pour la retourner</p><button class="btn g" id="rj" hidden></button><button class="btn g" id="ra">Tout révéler</button></div>${matchMedia('(hover:hover)').matches?'<p class="mut mono kbd">Espace : suivante · maintenir : avance rapide</p>':''}<button class="sndb" id="sdb">${SND()?'🔊':'🔇'}</button>`;
   $('#sdb').onclick=e=>{e.stopPropagation();lsset('snd',SND()?'0':'1');e.target.textContent=SND()?'🔊':'🔇'};
   pxInit(d);const pss=$$('#ps i'),dks=$$('.dk');cs.slice(0,8).forEach((c,k)=>SFX.slide(k));
   if((b.golden||b.god)&&!$('.gbn')){const gb=document.createElement('div');gb.className='gbn'+(b.god?' god':'');gb.textContent=b.god?'BOOSTER DIVIN !':'BOOSTER DORÉ !';d.append(gb);setTimeout(()=>gb.classList.add('out'),2600);setTimeout(()=>gb.remove(),3200)}
   const bl=b.god?'✦ Booster divin · Mythique garantie · ':b.golden?'★ Booster doré · ':'',ct=()=>{$('#ct').innerHTML=`<b>${Math.min(i+1,n)}</b><span>/${n}</span>${bl||multi>1?`<small>${esc(bl.replace(/ · $/,''))}${bl&&multi>1?' · ':''}${multi>1?multi+' boosters':''}</small>`:''}`};ct();
   const setHal=()=>{const h=$('#hal');if(!h)return;h.style.setProperty('--hc',bestK<0?'#ffffff':rcol(ORD[bestK]));h.style.setProperty('--ho',bestK<0?.15:Math.max(.15,bestK/5))};setHal();
-  const lay=()=>{dks.forEach((x,kk)=>{if(kk<i)return;const o=kk-i;x.style.setProperty('--o',o);x.style.setProperty('--oo',Math.min(o,3));x.style.opacity=o>3?0:'';x.classList.toggle('far',o>4);x.classList.toggle('cur',o==0)});
+  const lay=()=>{dks.forEach((x,kk)=>{if(kk<i)return;const o=kk-i;x.style.setProperty('--o',o);x.style.setProperty('--oo',Math.min(o,3));x.style.opacity=o>3?0:'';x.classList.toggle('far',o>4);x.classList.toggle('cur',o==0)});d._rj&&d._rj();
    const e=dks[i];if(e&&!e.classList.contains('fl')){const k=rankOf(cs[i]);e.style.setProperty('--tc',rcol(cs[i].r));e.classList.toggle('tease',k>=2);e.classList.toggle('trem',k>=3)}};lay();
   const thumb=(j,c,e)=>{const t=pss[j];if(!t)return;t.style.setProperty('--c',RC[c.r]);const im0=e.querySelector('.fb img'),im=document.createElement('img');im.src=(im0&&(im0.currentSrc||im0.src))||imgUrl(c);im.alt='';im.referrerPolicy='no-referrer';im.decoding='async';t.replaceChildren(im);t.classList.add('on');t.classList.remove('cur')};
   const burst=(c,e)=>{const k=rankOf(c);if(!k)return;const r0=e.getBoundingClientRect(),x=r0.left+r0.width/2,y=r0.top+r0.height/2,col=rcol(c.r);
@@ -2260,7 +2287,7 @@ function reveal(d,r,kind,g,qty){
   const shake=k=>{d.classList.remove('sshk','m');void d.offsetWidth;d.classList.add('sshk');if(k>=5)d.classList.add('m')};
   if(navigator.vibrate)navigator.vibrate(10);
   const flipNow=(e,c,k,fast)=>{e.classList.remove('tease','trem','qk');d.classList.remove('dim');
-   const fd=fast||MO()?Math.min(FD[c.r],420):FD[c.r];e.querySelector('.f3').style.setProperty('--fd',fd+'ms');e.classList.add('fl');SFX.flip();
+   const fd=fast||MO()?Math.min(FD[c.r],420):FD[c.r];e.querySelector('.f3').style.setProperty('--fd',fd+'ms');e.classList.add('fl');SFX.flip();d._rj&&d._rj();
    setTimeout(()=>{if(!e.isConnected)return;e.classList.add('shown');SFX.rar(c.r);burst(c,e);ring(c,e);
     if(k>=4){flash(rcol(c.r));banner(c);rays(c);shake(k)}else if(k>=3)flash(rcol(c.r));
     if(c.wished&&!MO()){e.classList.remove('wpulse');void e.offsetWidth;e.classList.add('wpulse')}
@@ -2279,9 +2306,16 @@ function reveal(d,r,kind,g,qty){
    if(e.isConnected)flipNow(e,c,k,fast)};
   d._tap=tap;{const dk=$('#dk');let px=null,sw=false;dk.onpointerdown=e=>{px=e.clientX;sw=false};dk.onpointerup=e=>{if(px!=null&&Math.abs(e.clientX-px)>40){sw=true;tap()}px=null};dk.onclick=()=>{if(sw){sw=false;return}tap()}}
   const quickOut=j=>{const e=dks[j],c=cs[j];e.style.transition='none';e.classList.remove('tease','trem');e.classList.add('fl','out');e.querySelector('.f3').style.transition='none';thumb(j,c,e);bestK=Math.max(bestK,rankOf(c))};
-  if($('#nxe'))$('#nxe').onclick=e=>{e.stopPropagation();if(lock)return;if(i<n&&dks[i].classList.contains('fl')){quickOut(i);i++}
-   while(i<n&&rankOf(cs[i])<3){quickOut(i);i++}
-   setHal();$('#in').innerHTML='';if(i>=n){nextB();return}pss[i]&&pss[i].classList.add('cur');lay();ct();$('#hn').textContent='Touche la carte pour la retourner'};
+  /* « Révéler jusqu'à… » : retourne vite les cartes jusqu'à la prochaine Épique ou mieux, ou une carte de
+     tes envies, et s'arrête dessus face cachée pour garder le suspense (Kyara : « s'arrêter sur mes envies ») */
+  const stopAt=c=>rankOf(c)>=3||c.wished;
+  const nextStop=()=>{for(let j=i+(i<n&&dks[i].classList.contains('fl')?1:0);j<n;j++)if(stopAt(cs[j]))return j;return -1};
+  const drawRj=()=>{const b=$('#rj');if(!b)return;const j=nextStop(),first=i+(i<n&&dks[i].classList.contains('fl')?1:0);
+   b.hidden=j<0||j==first;if(!b.hidden)b.textContent=rankOf(cs[j])>=3?'Révéler jusqu’à l’Épique ou +':'Révéler jusqu’à ton envie'};
+  d._rj=drawRj;drawRj();
+  if($('#rj'))$('#rj').onclick=e=>{e.stopPropagation();if(lock)return;const j=nextStop();if(j<0)return;lock=true;glow(null);$('#in').innerHTML='';$('#rj').hidden=true;
+   const run=()=>{if(!d.isConnected)return;if(i<j){quickOut(i);SFX.tick(cs[i].r);i++;setHal();pss[i]&&pss[i].classList.add('cur');lay();ct();setTimeout(run,MO()?40:120);return}
+    lock=false;$('#hn').textContent='Touche la carte pour la retourner'};run()};
   $('#ra').onclick=()=>{d._tap=null;d.classList.remove('dim','pile');const nw=cs.filter(c=>c.new).length;if(rankOf(top)>=3)flash(rcol(top.r));
    d.innerHTML=`<button class="skip" id="sk">${bs.length>1?'Passer au récap':'Passer'}</button><div class="mut mono ct">${bs.length>1?`Booster ${bi+1}/${bs.length}`:'Ton tirage'}</div>
     <div class="recap">${fanHtml(cs,top)}<div class="sum">${nw?`<span class="new">${nw} nouvelle${nw>1?'s':''}</span>`:''}${b.pity?'<span class="new" style="background:var(--acc);color:#fff">Mythique sûre !</span>':''}${b.god?'<span class="tagg dv">✦ Booster divin</span>':b.golden?'<span class="tagg">★ Booster doré</span>':''}</div>
@@ -2294,12 +2328,12 @@ function reveal(d,r,kind,g,qty){
   const best=all.reduce((a,c)=>rankOf(c)>rankOf(a)||(rankOf(c)==rankOf(a)&&c.new&&!a.new)?c:a),cnt={};all.forEach(c=>cnt[c.n]=(cnt[c.n]||0)+1);
   const seen=new Set(),uq=[];all.forEach(c=>{if(!seen.has(c.n)){seen.add(c.n);uq.push(c)}});
   const nw=all.filter(c=>c.new).length,dups=all.length-nw,recG=all.filter(c=>!c.new).reduce((a,c)=>a+REC[c.r],0);
-  const sp2=kind=='shop'?SHOP.find(x=>x.id==g):null,k2=kind=='daily'?'free':kind,g2=kind=='daily'?null:g,pr=sp2?shopPrice(sp2):g2?ST.gprice:ST.price,mq=k2=='free'?freeTot():sp2?(ST.popcorns>=pr?1:0):Math.floor(ST.popcorns/pr);let rq=Math.min(qty>1?qty:1,Math.max(1,mq));
+  const sp2=kind=='shop'?SHOP.find(x=>x.id==g):null,k2=kind=='daily'?'free':kind,g2=kind=='daily'?null:g,pr=sp2?shopPrice(sp2):g2?ST.gprice:ST.price,mq=k2=='free'?(freeTot()>0?Math.min(10,freeTot()+Math.floor(ST.popcorns/pr)):0):sp2?(ST.popcorns>=pr?1:0):Math.floor(ST.popcorns/pr);let rq=Math.min(qty>1?qty:1,Math.max(1,mq));
   const sub=k2=='free'?(freeTot()>0?`Gratuit · ${freeTot()} restant${freeTot()>1?'s':''}`:'Plus de gratuit'):`🍿 ${pr}`;
   d.innerHTML=`<div class="recap"><div class="eyebrow">${bs.some(b=>b.god)?(qty>1?'Un booster divin dans le lot · Mythique garantie':'Booster divin · Mythique garantie'):bs.some(b=>b.pity)?'Mythique sûre !':bs.some(b=>b.golden)?'✦ Booster doré':qty>1?qty+' boosters ouverts · '+all.length+' cartes':'Ton tirage'}</div>
   ${fanHtml(uq,best,cnt)}
   <div class="sum">${nw?`<span class="new">${nw} nouvelle${nw>1?'s':''}</span>`:''}${dups?`<span class="dup">${dups} doublon${dups>1?'s':''} · +${recG} 🍿 si recyclés</span>`:''}${r.gain?`<span class="new" style="background:var(--yel);color:#1a1300">+${r.gain} 🍿 de bonus</span>`:''}</div>
-  ${k2=='daily'||sp2?'':`<div class="qrow" id="rq">${[1,5,10].map(n=>`<button data-q="${n}" class="${rq==n?'on':''}" ${mq<n?'disabled':''}>×${n}</button>`).join('')}</div>`}
+  ${k2=='daily'||sp2?'':`<div class="qrow" id="rq">${qtyList(k2=='free'?Math.min(10,freeTot()):mq).map(n=>`<button data-q="${n}" class="${rq==n?'on':''}" ${mq<n?'disabled':''}>×${n}</button>`).join('')}</div>`}
   <div class="rbar" style="--c1:${sp2?sp2.c:gcol(g2)}"><button class="ob" id="ag" ${mq>0?'':'disabled'}>Ouvrir un autre<small>${sub}</small></button><button class="btn g" id="chg2">Changer de booster</button><button class="btn g" id="vc">Voir la collection</button><button class="btn g" id="cl">Continuer</button></div>
   <div class="rshare"><button class="btn g sm" id="cpl">Copier le lien</button><button class="btn g sm" id="cpi">Image</button></div></div>`;
   setTimeout(()=>SFX.rar(best.r),120);
@@ -2630,11 +2664,11 @@ function mkt(){$('#v').innerHTML=`<div class="center"><div style="font-size:54px
 function more(){
  $('#v').innerHTML=`<button class="kwlink" data-iv="amis"><b>Amis${frIn()?` · ${frIn()} demande${frIn()>1?'s':''}`:''}</b><small>Leurs collections, leurs envies, leurs doubles</small><span>→</span></button><button class="kwlink" data-iv="trades"><b>Échanges${TRW?` · ${TRW} reçue${TRW>1?'s':''}`:''}</b><small>Tes offres avec tes amis, 48 h pour répondre</small><span>→</span></button><button class="kwlink" id="gwk"><b>Le wiki des persos</b><small>Toutes les fiches, débloquées ou à trouver</small><span>→</span></button><div class="sec"><div class="eyebrow">Compte</div><h2>${esc(ST.name)}</h2></div>
  <div class="tiles"><div class="tile"><b>${ST.boosters}</b><small>boosters ouverts</small></div><div class="tile"><b>${Math.max(0,ST.pity_max-ST.pity)}</b><small>avant Mythique sûre</small></div><div class="tile"><b>${ST.popcorns}</b><small>Popcorns</small></div></div>
- <div class="sec"><div class="eyebrow">Réglages</div></div><button class="btn g" id="mo">Animations : ${MO()?'désactivées':'activées'}</button><br><button class="btn g" id="snd">Son : ${SND()?'activé':'coupé'}</button><br><button class="btn g" id="cst">Style des cartes : ${OLDC()?'ancien (cadre)':'nouveau (plein cadre)'}</button><p class="mut" style="margin:6px 0 0;font-size:12px">Change seulement ton affichage.</p>
+ <div class="sec"><div class="eyebrow">Réglages</div></div><button class="btn g" id="mo">Animations : ${MO()?'désactivées':'activées'}</button><br><button class="btn g" id="snd">Son : ${SND()?'activé':'coupé'}</button><br><button class="btn g" id="apy">Prévenir avant un booster payant : ${lsget('askpay')=='0'?'non':'oui'}</button><br><button class="btn g" id="cst">Style des cartes : ${OLDC()?'ancien (cadre)':'nouveau (plein cadre)'}</button><p class="mut" style="margin:6px 0 0;font-size:12px">Change seulement ton affichage.</p>
  <div class="sec"><div class="eyebrow">Règles</div><h2>Comment ça marche</h2></div><div class="ilinks">${[['raretes','Raretés'],['regles','Règles'],['infos','Infos'],['nouv','Nouveautés']].map(([v,l])=>`<button class="btn g" data-iv="${v}">${l}</button>`).join('')}</div>
  <p class="mut">Un booster gratuit se recharge toutes les ${CFG.free_minutes} minutes (jusqu'à ${ST.free_max} en stock). Le pack du jour est offert chaque jour avec une Épique garantie. Chaque booster contient 5 cartes : 3 Communes ou mieux, 1 Peu commune ou mieux et 1 Rare ou mieux (C C C U R). Après ${ST.golden_every||10} boosters, le suivant est doré (C C U R E). Très rarement (1 chance sur 2 000), un booster divin donne 4 Épiques et 1 Mythique. Une Mythique est garantie après ${ST.pity_max} boosters sans Mythique. À chaque Légendaire ou Mythique obtenue, même en double, tu gagnes ${BON.L} ou ${BON.M} 🍿. Les doublons se recyclent en Popcorns : ${Object.entries(REC).map(([r,v])=>RN[r]+' '+v).join(', ')}.</p><br>
  <button class="btn g" id="lo">Se déconnecter</button><footer>Projet fan non officiel. This product uses the TMDB API but is not endorsed or certified by TMDB.</footer>`;
- $('#cst').onclick=()=>{lsset('cstyle',OLDC()?'new':'old');document.documentElement.classList.toggle('cs-old',OLDC());more()};$('#snd').onclick=()=>{lsset('snd',SND()?'0':'1');if(SND())SFX.rar('E');more()};$('#gwk').onclick=()=>{view='wiki';render();scrollTo(0,0)};$('#mo').onclick=()=>{lsset('mo',MO()?'0':'1');document.documentElement.classList.toggle('mo',MO());more()};
+ $('#cst').onclick=()=>{lsset('cstyle',OLDC()?'new':'old');document.documentElement.classList.toggle('cs-old',OLDC());more()};$('#snd').onclick=()=>{lsset('snd',SND()?'0':'1');if(SND())SFX.rar('E');more()};$('#apy').onclick=()=>{lsset('askpay',lsget('askpay')=='0'?'1':'0');more()};$('#gwk').onclick=()=>{view='wiki';render();scrollTo(0,0)};$('#mo').onclick=()=>{lsset('mo',MO()?'0':'1');document.documentElement.classList.toggle('mo',MO());more()};
  $('#lo').onclick=async()=>{await sb.auth.signOut();ST=null;render()};$$('#v [data-iv]').forEach(b=>b.onclick=()=>{view=b.dataset.iv;render();scrollTo(0,0)})}
 /* ---------- amis + profil d'un joueur (d'après /amis et /profil de Kyara) ---------- */
 let FRD=null,PUID=null,PRF=null,PT='coll',PQ2={q:'',r:'',own:'all',n:60},PSIDE='cherche';
