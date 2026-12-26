@@ -1608,6 +1608,31 @@ html:not(.cs-old) .kb{background:radial-gradient(120% 70% at 30% 0%,color-mix(in
 .trd .tmsg{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--bg);font-size:14px}
 .trd .tbt{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}.trd .tbt .warn{color:var(--acc);font-size:13px}
 @media (min-width:760px){.tdw{padding:28px}.tdlg{border-radius:20px}.tdbody{grid-template-columns:1fr 1fr}.tdcol[hidden]{display:flex}.tdcol+.tdcol{border-left:1px solid var(--line)}.tdtabs{display:none}.tdgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.trsides{grid-template-columns:1fr 1fr}}
+/* ---------- fluidité : tout ce qui tourne en boucle bouge avec transform/opacity (la carte graphique s'en charge),
+   au lieu de redessiner un dégradé à chaque image ---------- */
+/* contour Mythique : même dégradé, mais c'est un disque derrière la carte qui tourne */
+.tcg.r-M{animation:none;background:#14101c}
+.tcg.r-M::after{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:176%;aspect-ratio:1;translate:-50% -50%;pointer-events:none;background:conic-gradient(#ff4d2e,#f5c518,#3fbf7f,#4dd6ff,#b072ff,#ff4d9e,#ff4d2e);animation:wturn 5s linear infinite}
+/* éclat des cartes Rares et plus */
+.tcg .fx{overflow:hidden}
+.r-R .fx,.r-E .fx,.r-L .fx,.r-M .fx,.foil .fx{background:none;animation:none}
+.tcg .fx::before{content:"";position:absolute;left:0;top:0;width:300%;height:300%;background:var(--fxg);animation:fxm 3.6s ease-in-out infinite alternate}
+.r-R .fx::before{animation-duration:5s}
+.r-L,.r-M,.foil{--fxg:linear-gradient(115deg,transparent 35%,#ffffff33 46%,#ff78dc29 50%,#78dcff29 54%,transparent 65%)}
+.r-R{--fxg:linear-gradient(115deg,transparent 40%,#aad2ff29 50%,transparent 60%)}
+.r-E{--fxg:linear-gradient(115deg,transparent 35%,#ffffff2e 46%,#c99bff33 50%,#9fb8ff29 54%,transparent 65%)}
+@keyframes fxm{from{transform:translate(-66.667%,0)}to{transform:translate(0,-66.667%)}}
+/* reflet qui balaie les pochettes et le dos des cartes */
+.cb::after,.pochette .foil2::after{inset:0 auto 0 0;width:300%;background-size:100% 100%;mix-blend-mode:normal;animation-name:swm}
+@keyframes swm{from{transform:translateX(-93.333%)}to{transform:translateX(40%)}}
+/* pendant une ouverture, la page derrière ne sert à rien : cachée et en pause. Sous une fenêtre : en pause. */
+html.opening #app{visibility:hidden}
+html.busy #app *,html.busy #app *::before,html.busy #app *::after{animation-play-state:paused!important}
+/* pile de cartes : seule la carte du dessus s'anime, et les dos invisibles ne sont pas dessinés */
+.dk:not(.cur) .cb::after,.dk:not(.fl) .fb *,.dk:not(.fl) .fb *::before,.dk:not(.fl) .fb *::after{animation:none!important}
+.dk.far{visibility:hidden}
+.deck .hal{filter:none}
+.dk.tease .fa .cw::after{will-change:opacity}
 </style></head><body>
 <div id="app"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -1681,6 +1706,8 @@ const SFX={
  riser:(d=.9)=>{tone(220,0,d,.1,'sawtooth',880);noise(0,d,.12,600,7000,1.2)}};
 document.documentElement.classList.toggle('mo',MO());
 const OLDC=()=>lsget('cstyle')=='old';document.documentElement.classList.toggle('cs-old',OLDC());
+/* une ouverture ou une fenêtre est affichée : la page derrière se met en pause (classes lues par le style « fluidité ») */
+new MutationObserver(()=>{const has=q=>[...document.body.children].some(e=>e.matches(q)),h=document.documentElement.classList;h.toggle('opening',has('.stage'));h.toggle('busy',has('.stage,.shade,.lpg,.tdw,.rcm-back'))}).observe(document.body,{childList:true});
 document.addEventListener('visibilitychange',()=>document.documentElement.classList.toggle('hid',document.hidden));
 /* ---------- photos auto-hébergées (img/N.webp), repli sur l'ancienne source ---------- */
 const P1='https://static.tvmaze.com/uploads/images/original_untouched/',P2='https://image.tmdb.org/t/p/';
@@ -2157,7 +2184,7 @@ function reveal(d,r,kind,g,qty){
   if((b.golden||b.god)&&!$('.gbn')){const gb=document.createElement('div');gb.className='gbn'+(b.god?' god':'');gb.textContent=b.god?'BOOSTER DIVIN !':'BOOSTER DORÉ !';d.append(gb);setTimeout(()=>gb.classList.add('out'),2600);setTimeout(()=>gb.remove(),3200)}
   const bl=b.god?'✦ Booster divin · Mythique garantie · ':b.golden?'★ Booster doré · ':'',ct=()=>{$('#ct').innerHTML=`<b>${Math.min(i+1,n)}</b><span>/${n}</span>${bl||multi>1?`<small>${esc(bl.replace(/ · $/,''))}${bl&&multi>1?' · ':''}${multi>1?multi+' boosters':''}</small>`:''}`};ct();
   const setHal=()=>{const h=$('#hal');if(!h)return;h.style.setProperty('--hc',bestK<0?'#ffffff':rcol(ORD[bestK]));h.style.setProperty('--ho',bestK<0?.15:Math.max(.15,bestK/5))};setHal();
-  const lay=()=>{dks.forEach((x,kk)=>{if(kk<i)return;const o=kk-i;x.style.setProperty('--o',o);x.style.setProperty('--oo',Math.min(o,3));x.style.opacity=o>3?0:''});
+  const lay=()=>{dks.forEach((x,kk)=>{if(kk<i)return;const o=kk-i;x.style.setProperty('--o',o);x.style.setProperty('--oo',Math.min(o,3));x.style.opacity=o>3?0:'';x.classList.toggle('far',o>4);x.classList.toggle('cur',o==0)});
    const e=dks[i];if(e&&!e.classList.contains('fl')){const k=rankOf(cs[i]);e.style.setProperty('--tc',rcol(cs[i].r));e.classList.toggle('tease',k>=2);e.classList.toggle('trem',k>=3)}};lay();
   const thumb=(j,c,e)=>{const t=pss[j];if(!t)return;t.style.setProperty('--c',RC[c.r]);const im0=e.querySelector('.fb img'),im=document.createElement('img');im.src=(im0&&(im0.currentSrc||im0.src))||imgUrl(c);im.alt='';im.referrerPolicy='no-referrer';im.decoding='async';t.replaceChildren(im);t.classList.add('on');t.classList.remove('cur')};
   const burst=(c,e)=>{const k=rankOf(c);if(!k)return;const r0=e.getBoundingClientRect(),x=r0.left+r0.width/2,y=r0.top+r0.height/2,col=rcol(c.r);
@@ -2664,41 +2691,48 @@ function tradeDlg(P,pre){
   if(k=='give'){pl.push(`<span class="pp ${mine(c.n)>1?'dup':'has'}">Tu l’as ×${mine(c.n)}</span>`);if(hw.has(c.n))pl.push('<span class="pp wsh">♥ Ses envies</span>');else if(!his(c.n))pl.push('<span class="pp no">Il ne l’a pas</span>')}
   else{pl.push(`<span class="pp ${his(c.n)>1?'dup':'has'}">Il l’a ×${his(c.n)}</span>`);if(WISH.has(c.n))pl.push('<span class="pp wsh">♥ Tes envies</span>');else if(!mine(c.n))pl.push('<span class="pp no">Tu ne l’as pas</span>')}
   return `<div class="${used?'on':''}" data-pk="${k}:${c.n}" title="${used?`Choisie ×${used}`:''}">${card(c,{q:have})}<div class="pps">${pl.join('')}</div></div>`};
- const col=k=>{const F=S[k=='give'?'g':'w'],L=pool(k),FF=k=='give'?GF:WF;
-  return `<div class="tdcol" data-col="${k}" ${S.side!=k?'hidden':''}><h3>${k=='give'?'Tu donnes':'Tu demandes'} <span>${S[k].length}/${MX}</span></h3><div class="tdtray">${tray(k)}</div>
+ const FK=k=>S[k=='give'?'g':'w'];
+ const gridHtml=k=>{const F=FK(k),L=pool(k);return (L.slice(0,F.n).map(c=>cell(k,c)).join('')||`<p class="mut" style="grid-column:1/-1">Aucune carte avec ce filtre.</p>`)+(L.length>F.n?`<button class="btn g" style="grid-column:1/-1" data-more="${k}">Afficher plus · ${L.length-F.n}</button>`:'')};
+ const col=k=>{const F=FK(k),FF=k=='give'?GF:WF;
+  return `<div class="tdcol" data-col="${k}" ${S.side!=k?'hidden':''}><h3>${k=='give'?'Tu donnes':'Tu demandes'} <span data-cn="${k}"></span></h3><div class="tdtray" data-tr="${k}"></div>
   <div class="tdf"><label class="csr"><span aria-hidden="true">⌕</span><input data-q="${k}" placeholder="Rechercher…" value="${esc(F.q)}"></label><select class="sel" data-f="${k}">${Object.entries(FF).map(([v,l])=>`<option value="${v}" ${F.f==v?'selected':''}>${l}</option>`).join('')}</select>
   <div class="rch"><button class="rall ${!F.r?'on':''}" data-rr="${k}:">Toutes</button>${[...'CURELM'].map(r=>`<button class="rdot ${F.r==r?'on':''}" data-rr="${k}:${r}" style="--c:${RC[r]}">${r}</button>`).join('')}</div></div>
-  <div class="tdgrid" data-g="${k}">${L.slice(0,F.n).map(c=>cell(k,c)).join('')||`<p class="mut" style="grid-column:1/-1">Aucune carte avec ce filtre.</p>`}${L.length>F.n?`<button class="btn g" style="grid-column:1/-1" data-more="${k}">Afficher plus · ${L.length-F.n}</button>`:''}</div></div>`};
+  <div class="tdgrid" data-g="${k}">${gridHtml(k)}</div></div>`};
  const sum=()=>{const g=S.give.length,w=S.want.length,p=+S.pop||0;return `Tu donnes ${g} carte${g>1?'s':''}${S.popDir=='give'&&p?` + ${p} 🍿`:''} · tu demandes ${w} carte${w>1?'s':''}${S.popDir=='want'&&p?` + ${p} 🍿`:''} · l’offre reste 48 h`};
- const draw=()=>{const keepScroll={};d.querySelectorAll('.tdgrid').forEach(g=>keepScroll[g.dataset.g]=g.scrollTop);
-  d.innerHTML=`<div class="tdlg"><div class="tdh"><h2>Échange avec ${esc(P.name)}<small>Choisis ce que tu donnes et ce que tu demandes, ${MX} cartes max de chaque côté.</small></h2><button class="tdx" data-x aria-label="Fermer">✕</button></div>
-  <div class="tdtabs"><button class="${S.side=='give'?'on':''}" data-sd="give">Tu donnes · ${S.give.length}</button><button class="${S.side=='want'?'on':''}" data-sd="want">Tu demandes · ${S.want.length}</button></div>
+ const Q=s=>d.querySelector(s);
+ d.innerHTML=`<div class="tdlg"><div class="tdh"><h2>Échange avec ${esc(P.name)}<small>Choisis ce que tu donnes et ce que tu demandes, ${MX} cartes max de chaque côté.</small></h2><button class="tdx" data-x aria-label="Fermer">✕</button></div>
+  <div class="tdtabs"><button data-sd="give"></button><button data-sd="want"></button></div>
   <div class="tdbody">${col('give')}${col('want')}</div>
-  <div class="tdfoot"><div class="pop"><select data-pd><option value="give" ${S.popDir=='give'?'selected':''}>Je donne</option><option value="want" ${S.popDir=='want'?'selected':''}>Je demande</option></select><input type="number" min="0" step="10" inputmode="numeric" value="${S.pop||''}" placeholder="0" data-pop aria-label="Popcorns"><span>🍿</span></div>
-  <input class="msg" maxlength="200" placeholder="Un petit mot (facultatif)" value="${esc(S.msg)}" data-msg><button class="cta" data-send ${S.give.length+S.want.length?'':'disabled'}>Envoyer l’offre</button><div class="tdsum">${sum()}</div></div></div>`;
-  d.querySelectorAll('.tdgrid').forEach(g=>{if(keepScroll[g.dataset.g])g.scrollTop=keepScroll[g.dataset.g]});
-  bind()};
- const bind=()=>{
-  d.querySelector('[data-x]').onclick=close;d.onclick=e=>{if(e.target==d)close()};
-  d.querySelectorAll('[data-sd]').forEach(b=>b.onclick=()=>{S.side=b.dataset.sd;draw()});
-  d.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const [k,i]=b.dataset.rm.split(':');S[k].splice(+i,1);draw()});
-  d.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{const [k,n0]=b.dataset.pk.split(':'),n=+n0,have=k=='give'?mine(n):his(n);
-   if(S[k].length>=MX)return toast(`${MX} cartes max de chaque côté`);
-   if(cnt(k,n)>=have){S[k]=S[k].filter(x=>x!=n);return draw()}
-   if(k=='give'&&cnt(k,n)+1>=mine(n))toast('C’est ton dernier exemplaire de cette carte');
-   S[k].push(n);draw()});
-  d.querySelectorAll('[data-q]').forEach(i=>i.oninput=()=>{const k=i.dataset.q;S[k=='give'?'g':'w'].q=i.value;S[k=='give'?'g':'w'].n=60;const p=i.selectionStart;draw();const j=d.querySelector(`[data-q="${k}"]`);j.focus();j.setSelectionRange(p,p)});
-  d.querySelectorAll('[data-f]').forEach(s=>s.onchange=()=>{const F=S[s.dataset.f=='give'?'g':'w'];F.f=s.value;F.n=60;draw()});
-  d.querySelectorAll('[data-rr]').forEach(b=>b.onclick=()=>{const [k,r]=b.dataset.rr.split(':');const F=S[k=='give'?'g':'w'];F.r=r;F.n=60;draw()});
-  d.querySelectorAll('[data-more]').forEach(b=>b.onclick=()=>{S[b.dataset.more=='give'?'g':'w'].n+=60;draw()});
-  d.querySelector('[data-pd]').onchange=e=>{S.popDir=e.target.value;d.querySelector('.tdsum').textContent=sum()};
-  d.querySelector('[data-pop]').oninput=e=>{S.pop=Math.max(0,Math.floor(+e.target.value||0));d.querySelector('.tdsum').textContent=sum()};
-  d.querySelector('[data-msg]').oninput=e=>S.msg=e.target.value;
-  d.querySelector('[data-send]').onclick=async e=>{const b=e.currentTarget;const p=+S.pop||0;
-   if(S.popDir=='give'&&p>ST.popcorns)return toast('Tu n’as pas assez de Popcorns');
-   b.disabled=true;try{await rpc('propose_trade',{to_:P.id,give:S.give,want:S.want,give_pop:S.popDir=='give'?p:0,want_pop:S.popDir=='want'?p:0,msg:S.msg||null});
-    close();toast(`Offre envoyée à ${P.name}`);view='trades';render();scrollTo(0,0)}catch(er){b.disabled=false;toast(sqlErr2(er))}}};
- document.body.append(d);draw()}
+  <div class="tdfoot"><div class="pop"><select data-pd><option value="give">Je donne</option><option value="want">Je demande</option></select><input type="number" min="0" step="10" inputmode="numeric" placeholder="0" data-pop aria-label="Popcorns"><span>🍿</span></div>
+  <input class="msg" maxlength="200" placeholder="Un petit mot (facultatif)" data-msg><button class="cta" data-send>Envoyer l’offre</button><div class="tdsum"></div></div></div>`;
+ /* chaque clic ne met à jour que ce qui change (avant : toute la fenêtre, ~120 cartes) */
+ const mark=(k,n)=>{const e=Q(`[data-pk="${k}:${n}"]`);if(!e)return;const u=cnt(k,n);e.classList.toggle('on',!!u);e.title=u?`Choisie ×${u}`:''};
+ const heads=()=>{for(const k of ['give','want']){Q(`[data-cn="${k}"]`).textContent=`${S[k].length}/${MX}`;Q(`[data-col="${k}"]`).hidden=S.side!=k;const b=Q(`[data-sd="${k}"]`);b.classList.toggle('on',S.side==k);b.textContent=`${k=='give'?'Tu donnes':'Tu demandes'} · ${S[k].length}`}
+  Q('[data-send]').disabled=!(S.give.length+S.want.length);Q('.tdsum').textContent=sum()};
+ const drawTray=k=>{Q(`[data-tr="${k}"]`).innerHTML=tray(k);heads()};
+ const drawGrid=k=>{Q(`[data-g="${k}"]`).innerHTML=gridHtml(k)};
+ d.onclick=async e=>{if(e.target==d)return close();const b=e.target.closest('[data-x],[data-sd],[data-rm],[data-pk],[data-rr],[data-more],[data-send]');if(!b)return;const D=b.dataset;
+  if('x' in D)return close();
+  if(D.sd){S.side=D.sd;return heads()}
+  if(D.rm){const [k,i]=D.rm.split(':'),n=S[k].splice(+i,1)[0];drawTray(k);return mark(k,n)}
+  if(D.pk){const [k,n0]=D.pk.split(':'),n=+n0,have=k=='give'?mine(n):his(n);
+   if(cnt(k,n)>=have)S[k]=S[k].filter(x=>x!=n);
+   else{if(S[k].length>=MX)return toast(`${MX} cartes max de chaque côté`);
+    if(k=='give'&&cnt(k,n)+1>=mine(n))toast('C’est ton dernier exemplaire de cette carte');
+    S[k].push(n)}
+   drawTray(k);return mark(k,n)}
+  if(D.rr!=null){const [k,r]=D.rr.split(':'),F=FK(k);F.r=r;F.n=60;d.querySelectorAll(`[data-rr^="${k}:"]`).forEach(x=>x.classList.toggle('on',x==b));Q(`[data-g="${k}"]`).scrollTop=0;return drawGrid(k)}
+  if(D.more){FK(D.more).n+=60;return drawGrid(D.more)}
+  const p=+S.pop||0;if(S.popDir=='give'&&p>ST.popcorns)return toast('Tu n’as pas assez de Popcorns');
+  b.disabled=true;try{await rpc('propose_trade',{to_:P.id,give:S.give,want:S.want,give_pop:S.popDir=='give'?p:0,want_pop:S.popDir=='want'?p:0,msg:S.msg||null});
+   close();toast(`Offre envoyée à ${P.name}`);view='trades';render();scrollTo(0,0)}catch(er){b.disabled=false;toast(sqlErr2(er))}};
+ d.querySelectorAll('[data-q]').forEach(i=>i.oninput=()=>{const F=FK(i.dataset.q);F.q=i.value;F.n=60;drawGrid(i.dataset.q)});
+ d.querySelectorAll('[data-f]').forEach(s=>s.onchange=()=>{const F=FK(s.dataset.f);F.f=s.value;F.n=60;drawGrid(s.dataset.f)});
+ Q('[data-pd]').onchange=e=>{S.popDir=e.target.value;heads()};
+ Q('[data-pop]').oninput=e=>{S.pop=Math.max(0,Math.floor(+e.target.value||0));heads()};
+ Q('[data-msg]').oninput=e=>S.msg=e.target.value;
+ drawTray('give');drawTray('want');
+ document.body.append(d)}
 function trCards(L){return L.length?L.map(n=>CARDS[n-1]).filter(Boolean).map(c=>`<div class="tc" data-tn="${c.n}">${card(c)}</div>`).join(''):''}
 function trBlock(t,me){const out=t.from==me,other=out?t.to_name:t.from_name;
  const mineGive=out?t.give:t.want,mineGet=out?t.want:t.give,popOut=out?t.give_pop:t.want_pop,popIn=out?t.want_pop:t.give_pop;
