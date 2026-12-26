@@ -1633,8 +1633,16 @@ html.busy #app *,html.busy #app *::before,html.busy #app *::after{animation-play
 .dk.far{visibility:hidden}
 .deck .hal{filter:none}
 .dk.tease .fa .cw::after{will-change:opacity}
+/* pile de l'ouverture : toujours sous le titre et le compteur */
+.stage.pile{padding-top:calc(88px + env(safe-area-inset-top))}
+@media (max-width:599px){.stage.pile.many{padding-top:calc(108px + env(safe-area-inset-top))}}
+/* récap : la pastille « Nouveau » ne couvre plus le nom */
+.rgrid .nb{top:-17px}.rgrid,.rgrid.ph{row-gap:25px}.rfan2 .nb{top:-17px}.rfan2 .bl{top:-46px}
+/* chargement / serveur injoignable */
+.boot{min-height:90vh;min-height:90dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
+.boot p{margin:0;color:var(--mut);max-width:34ch}.boot .btn{width:auto;padding:12px 26px}
 </style></head><body>
-<div id="app"></div>
+<div id="app"><div class="boot"><span class="lseal" aria-hidden="true">C</span><p>Chargement de Casting…</p></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script>
@@ -1648,11 +1656,13 @@ const gcol=g=>g?(GCL[g]||'#5b9bff'):'#f7c61b';
 const fr=g=>GFR[g]||g;
 function shade(h,k){const n=parseInt(h.slice(1),16),f=x=>Math.round(x*k).toString(16).padStart(2,'0');return '#'+f(n>>16)+f(n>>8&255)+f(n&255)}
 let ST=null,CARDS=[],view='home',F={q:'',r:'',g:'',own:'own',show:'',sort:'r',mode:'cards',n:60},tickT=null;
-const sb=supabase.createClient(window.SUPABASE_URL,window.SUPABASE_KEY);
+const sb=window.supabase?supabase.createClient(window.SUPABASE_URL,window.SUPABASE_KEY):null;
 const mail=n=>n.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'@casting-game.app';
 async function rpc(f,a){const {data,error}=await sb.rpc(f,a||{});if(error)throw new Error(error.message);return data}
 function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),2600)}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* recherche : sans majuscules ni accents (« chloe » trouve « Chloé ») ; _s est préparé au chargement */
+const norm=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/’/g,"'");
 const pad=n=>String(n).padStart(4,'0');
 const fmt=s=>{s=Math.max(0,s|0);return [s/3600|0,(s%3600)/60|0,s%60].map(x=>String(x).padStart(2,'0')).join(':')};
 const REC={C:1,U:1,R:3,E:10,L:40,M:150};
@@ -1706,9 +1716,31 @@ const SFX={
  riser:(d=.9)=>{tone(220,0,d,.1,'sawtooth',880);noise(0,d,.12,600,7000,1.2)}};
 document.documentElement.classList.toggle('mo',MO());
 const OLDC=()=>lsget('cstyle')=='old';document.documentElement.classList.toggle('cs-old',OLDC());
+/* ---------- bouton Retour : ferme la fenêtre du dessus, sinon revient à la page d'avant ----------
+   Chaque page est une étape de l'historique ; une fenêtre ouverte en ajoute une (ov). */
+const OVS='.who,.stage,.shade,.lpg,.tdw,.rcm-back,.fsh',ovs=()=>[...document.body.children].filter(e=>e.matches(OVS)&&!e.matches('.who.out'));
+let HT={v:'home',i:0},POP=false;
+try{history.scrollRestoration='manual';history.replaceState(HT,'')}catch(e){}
+const hkey=()=>view=='boost'?'home':view;
+function hput(st,rep){HT=st;try{rep?history.replaceState(st,''):history.pushState(st,'')}catch(e){}}
+function hview(){const v=hkey(),p=v=='prof'?PUID:null;if(POP||(HT.v==v&&(HT.p||null)==p))return;
+ if(HT.ov)return hput({v,p,i:HT.i},true);
+ try{history.replaceState({...HT,y:scrollY},'')}catch(e){}
+ hput({v,p,i:HT.i+1})}
+function hwin(){if(ovs().length&&!HT.ov)hput({v:HT.v,p:HT.p,i:HT.i+1,ov:1})}
+function closeTop(){const e=ovs().pop();if(!e)return;
+ if(e._close)return e._close();
+ if(e.matches('.who'))return e.querySelector('.wsk').click();
+ if(e.matches('.stage')){const b=e.querySelector('#cl')||e.querySelector('#sk')||(e.querySelector('.pkfloat.go')?null:e.querySelector('#cl0'));if(b)b.click();return}
+ e.click()}
+addEventListener('popstate',e=>{const st=e.state,from=HT;if(!st||!ST)return;HT=st;
+ document.querySelectorAll('#pdrop,#avdrop').forEach(x=>x.remove());
+ if(ovs().length){closeTop();hwin();return}
+ if(from.ov&&st.i<from.i&&st.v==from.v)return history.back();
+ POP=true;try{view=st.v;if(st.v=='prof'&&PUID!=st.p){PUID=st.p;PRF=null}render()}finally{POP=false}scrollTo(0,st.y||0)});
 /* une ouverture ou une fenêtre est affichée : la page derrière se met en pause (classes lues par le style « fluidité ») */
-new MutationObserver(()=>{const has=q=>[...document.body.children].some(e=>e.matches(q)),h=document.documentElement.classList;h.toggle('opening',has('.stage'));h.toggle('busy',has('.stage,.shade,.lpg,.tdw,.rcm-back'))}).observe(document.body,{childList:true});
-document.addEventListener('visibilitychange',()=>document.documentElement.classList.toggle('hid',document.hidden));
+new MutationObserver(()=>{const has=q=>[...document.body.children].some(e=>e.matches(q)),h=document.documentElement.classList;h.toggle('opening',has('.stage'));h.toggle('busy',has('.stage,.shade,.lpg,.tdw,.rcm-back'));hwin()}).observe(document.body,{childList:true});
+document.addEventListener('visibilitychange',()=>{document.documentElement.classList.toggle('hid',document.hidden);if(!document.hidden)tick()});
 /* ---------- photos auto-hébergées (img/N.webp), repli sur l'ancienne source ---------- */
 const P1='https://static.tvmaze.com/uploads/images/original_untouched/',P2='https://image.tmdb.org/t/p/';
 const full=u=>u[0]=='~'?P1+u.slice(1):u[0]=='^'?P2+u.slice(1):u;
@@ -1747,9 +1779,16 @@ function card(c,o={}){
  ${fx?'<i class="fx"></i>':''}${FOIL(c.r)&&!unk?'<i class="hl"></i>':''}${unk?'':'<i class="gl"></i>'}</div>${q>1?`<span class="q">×${q}</span>`:''}${o.lock?'<span class="lk">🔒</span>':''}</div>`}
 function cardBack(t){return `<div class="cw"><div class="cb" style="--t:${t}"><i class="co a"></i><i class="co b"></i><i class="co c"></i><i class="co d"></i><i class="fr"></i><i class="wv"></i><i class="seal"></i><i class="tk"></i><div class="med"><b>C</b></div><div class="wm">CASTING</div><div class="ws">SÉRIES · PERSOS · CARTES</div></div></div>`}
 async function init(){
- const {data}=await sb.from('config').select('k,v');window.CFG={};(data||[]).forEach(x=>CFG[x.k]=x.v);
- CARDS=await (await fetch('cards.json')).json();
- await refresh();render()}
+ try{
+  if(!sb)throw new Error('supabase');
+  const [cf,cs]=await Promise.all([sb.from('config').select('k,v'),CARDS.length?CARDS:fetch('cards.json').then(x=>{if(!x.ok)throw new Error('cards.json');return x.json()})]);
+  if(cf.error)throw new Error(cf.error.message);
+  window.CFG={};(cf.data||[]).forEach(x=>CFG[x.k]=x.v);
+  CARDS=cs;CARDS.forEach(c=>c._s=norm(c.name+' '+c.show));
+  await refresh();render()}
+ catch(e){console.error(e);
+  $('#app').innerHTML='<div class="boot"><span class="lseal" aria-hidden="true">C</span><h2>Casting ne répond pas</h2><p>Vérifie ta connexion, puis réessaie. Tes cartes ne risquent rien.</p><button class="btn y" id="rty">Réessayer</button></div>';
+  $('#rty').onclick=()=>{if(!sb)return location.reload();$('#rty').disabled=true;$('#rty').textContent='Connexion…';init()}}}
 let WISH=new Set();
 let FREEC=0;
 let ME=null;
@@ -1777,13 +1816,20 @@ function authView(){
   if(error)throw new Error(error.message.includes('registered')?'Ce pseudo existe déjà':error.message);
   if(!data.session)throw new Error('Désactive "Confirm email" dans Supabase');await refresh();render()}catch(e){toast(e.message)}}}
 /* ---------- structure ---------- */
+const walHtml=()=>`<span class="wf"><b class="mono" id="fs">${ST.free}/${ST.free_max}${bonusN()?`<em>+${bonusN()}</em>`:''}</b><span class="bar"><i style="width:${ST.free/ST.free_max*100}%"></i></span></span><span class="wp mono">🍿 ${ST.popcorns>=1e4?Math.floor(ST.popcorns/1e3)+' k':ST.popcorns.toLocaleString('fr')}</span>`;
+const packsN=()=>freeTot()+(ST.daily_ready?1:0);
+/* remet à jour l'en-tête et les pastilles sans redessiner la page */
+function topSync(){const w=$('.wal');if(!ST||!w)return;w.innerHTML=walHtml();
+ const bdg=(e,n,c)=>{if(!e)return;e.querySelector('.'+c)?.remove();if(n)e.insertAdjacentHTML('beforeend',`<span class="${c}">${n}</span>`)};
+ bdg($('.dnav [data-v="home"]'),packsN(),'bdg');bdg($('#msb'),QS().claimable,'bdg');bdg($('#ob'),packsN(),'bd')}
 function render(){
  clearInterval(tickT);clearInterval(hbT);
  if(!ST)return authView();
- const nav=(k,i,l)=>`<button class="${view==k?'on':''}" data-v="${k}"><b>${i}</b>${l}</button>`,nb=freeTot()+(ST.daily_ready?1:0),qc=QS().claimable;
+ clock();hview();RDT=false;
+ const nav=(k,i,l)=>`<button class="${view==k?'on':''}" data-v="${k}"><b>${i}</b>${l}</button>`,nb=packsN(),qc=QS().claimable;
  const dn=(k,l,b)=>`<button class="${view==k||(k=='home'&&view=='boost')?'on':''}" data-v="${k}">${l}${b?`<span class="bdg">${b}</span>`:''}</button>`;
  $('#app').innerHTML=`<div class="top"><div class="wrap"><button class="logo" id="lg" aria-label="Casting, accueil"><span class="lseal" aria-hidden="true">C</span><span class="lword">CASTING</span></button><div class="dnav">${dn('home','Boosters',nb)}${dn('coll','Collection')}${dn('mkt','Marché')}${dn('jouer','Jouer')}${dn('more','Plus')}</div><div class="sp"></div>
- <div class="wal" title="Boosters gratuits et Popcorns"><span class="wf"><b class="mono" id="fs">${ST.free}/${ST.free_max}${bonusN()?`<em>+${bonusN()}</em>`:''}</b><span class="bar"><i style="width:${ST.free/ST.free_max*100}%"></i></span></span><span class="wp mono">🍿 ${ST.popcorns>=1e4?Math.floor(ST.popcorns/1e3)+' k':ST.popcorns.toLocaleString('fr')}</span></div>
+ <div class="wal" title="Boosters gratuits et Popcorns">${walHtml()}</div>
  <button class="rnd mbtn ${view=='miss'?'on':''}" id="msb" aria-label="Missions">🎯<span class="ml">Missions</span>${qc?`<span class="bdg">${qc}</span>`:''}</button><button class="avatar" id="av" aria-label="Ton compte">${esc(ST.name[0].toUpperCase())}${alertN()?`<span class="bdg">${alertN()}</span>`:''}</button></div></div>
  <div class="wrap" id="v"></div>
  <footer class="sfoot"><div class="wrap"><div class="sf-l"><div class="sf-b"><span class="lseal" aria-hidden="true">C</span><b>CASTING</b></div><p>Jeu de cartes de séries entre nous. Projet fan non officiel.</p><p class="sf-tm">This product uses the TMDB API but is not endorsed or certified by TMDB.</p></div>
@@ -1819,8 +1865,18 @@ function render(){
  $$('[data-iv]').forEach(b=>b.onclick=()=>{view=b.dataset.iv;render();scrollTo(0,0)});
  ({home,coll,mkt,more,miss,boost,wiki,raretes,regles,infos,nouv,jouer,avis,amis,prof,trades})[view]();
  tickT=setInterval(tick,1000)}
-function tick(){{const dl=$$('[data-dly],[data-dlyp]');if(dl.length){const t=toParisMidnight();dl.forEach(e=>e.textContent=(e.hasAttribute('data-dly')?'De retour dans ':'')+fmt(t))}}
- if(ST&&ST.free_next!=null){ST.free_next--;['#nx','#nx2'].forEach(s=>{const e=$(s);if(e)e.textContent=fmt(ST.free_next)});$$('[data-nx]').forEach(e=>e.textContent='Dans '+fmt(ST.free_next));$$('[data-nxp],[data-nxh]').forEach(e=>e.textContent=fmt(ST.free_next));if(ST.free_next<=0){refresh().then(()=>{if(!$('.stage')&&!$('.shade'))render()})}}}
+/* les minuteurs suivent l'heure réelle (et non un compteur d'une seconde) : justes même après une mise en veille */
+let CLK={st:null,at:0,mid:0},RFB=false,RFT=0,RDT=false;const LIVE=()=>['home','boost','miss'].includes(view),redraw=()=>{const y=scrollY;render();scrollTo(0,y)};
+function clock(){if(CLK.st===ST)return;const n=Date.now();CLK={st:ST,at:ST&&ST.free_next!=null?n+ST.free_next*1000:0,mid:n+toParisMidnight()*1000+2000}}
+/* recharge en arrière-plan : l'Accueil et les Missions se redessinent ; ailleurs seul l'en-tête change, pour ne pas effacer ce qu'on écrit */
+async function autoRefresh(){if(RFB||Date.now()<RFT)return;RFB=true;
+ try{await refresh();if(!ST)render();else if(ovs().length||!LIVE()){topSync();RDT=true}else redraw()}
+ catch(e){RFT=Date.now()+10000}finally{RFB=false}}
+function tick(){if(!ST)return;clock();
+ {const dl=$$('[data-dly],[data-dlyp]');if(dl.length){const t=toParisMidnight();dl.forEach(e=>e.textContent=(e.hasAttribute('data-dly')?'De retour dans ':'')+fmt(t))}}
+ if(CLK.at){ST.free_next=Math.max(0,Math.ceil((CLK.at-Date.now())/1000));['#nx','#nx2'].forEach(s=>{const e=$(s);if(e)e.textContent=fmt(ST.free_next)});$$('[data-nx]').forEach(e=>e.textContent='Dans '+fmt(ST.free_next));$$('[data-nxp],[data-nxh]').forEach(e=>e.textContent=fmt(ST.free_next))}
+ if(RDT&&LIVE()&&!ovs().length){RDT=false;redraw()} /* fenêtre refermée : la page rattrape son retard */
+ if(CLK.at&&Date.now()>=CLK.at||Date.now()>=CLK.mid)autoRefresh()}
 /* ---------- accueil ---------- */
 function themePack(g){const l=CARDS.filter(c=>c.g.includes(g)&&'ELM'.includes(c.r));return [l[2]||l[0],l[0],l[4]||l[1]].filter(Boolean)}
 let hbT=null,hbI=0;
@@ -1887,9 +1943,9 @@ function recPanel(){$('#recm')?.remove();let conf=false;
   m.querySelectorAll('[data-rx]').forEach(x=>x.onclick=close);
   m.querySelectorAll('[data-rr]').forEach(x=>x.onclick=()=>{const r=x.dataset.rr;conf=false;RSEL=RSEL.includes(r)?RSEL.filter(y=>y!=r):[...RSEL,r];draw()});
   m.querySelector('[data-rgo]').onclick=async e=>{if(warn&&!conf){conf=true;draw();return}e.target.disabled=true;e.target.textContent='Recyclage…';
-   try{const x=await rpc('recycle_rarities',{rars:sel});ST=x.state;const k=x.n||n;
+   try{const x=await rpc('recycle_rarities',{rars:sel});ST=x.state;topSync();const k=x.n||n,fin=()=>{close();coll()};
     m.querySelector('.rcm-body').innerHTML=`<div class="rcm-done"><b class="mono">+${(x.gain||0).toLocaleString('fr')} 🍿</b><span>${k.toLocaleString('fr')} doublon${k>1?'s':''} recyclé${k>1?'s':''}. Popcorns récupérés.</span><button class="rcm-ghost" type="button" data-ok>Fermer</button></div>`;
-    SFX.rar&&SFX.rar('R');m.querySelector('[data-ok]').onclick=()=>{close();coll()};m.querySelector('[data-rx]').onclick=()=>{close();coll()};m.onclick=e=>{if(e.target==m){close();coll()}}}
+    SFX.rar&&SFX.rar('R');m.querySelector('[data-ok]').onclick=()=>fin();m.querySelector('[data-rx]').onclick=()=>fin();m.onclick=e=>{if(e.target==m)fin()}}
    catch(err){toast(/recycle_rarities|function/i.test(err.message)?'Lance 15_recyclage.sql dans Supabase pour recycler par rareté':err.message);draw()}}};
  document.body.append(m);draw()}
 async function recycleAll(){try{const x=await rpc('recycle');ST=x.state;toast('+'+x.gain+' 🍿');render()}catch(e){toast(e.message)}}
@@ -2025,7 +2081,7 @@ function poolSheet(g,top,nm,lo){
  <p class="mut" id="pc"></p><div class="srch"><input id="pq" placeholder="Rechercher un perso ou une série…"></div>
  <div class="chips">${['M','L','E','R','U','C'].map(r=>`<span class="chip" data-pr="${r}">${RN[r]}</span>`).join('')}</div><div class="grid" id="pg"></div><div id="pm"></div></div>`;
  document.body.append(d);
- const draw=()=>{const q=PQ.q.toLowerCase(),L=base.filter(c=>(!PQ.r||c.r==PQ.r)&&(!q||(/^#\d+$/.test(q)?c.n==+q.slice(1):(c.name+' '+c.show).toLowerCase().includes(q))));
+ const draw=()=>{const q=norm(PQ.q).trim(),L=base.filter(c=>(!PQ.r||c.r==PQ.r)&&(!q||(/^#\d+$/.test(q)?c.n==+q.slice(1):c._s.includes(q))));
   const own=base.filter(c=>ST.inv[c.n]).length;
   $('#pc').textContent=L.length.toLocaleString('fr')+' persos · tu en as '+own+' / '+base.length;
   $('#pg').innerHTML=L.slice(0,PQ.n).map(c=>card(c,{q:ST.inv[c.n]||0,unk:!ST.inv[c.n]})).join('');
@@ -2075,7 +2131,7 @@ function packScreen(kind,genre,q0){
  const tilt=e=>{if(MO()||done)return;const r=pw.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;pw.classList.add('live');pw.style.setProperty('--rx',(-Math.max(-.5,Math.min(.5,y))*24)+'deg');pw.style.setProperty('--ry',(Math.max(-.5,Math.min(.5,x))*32)+'deg');pw.style.setProperty('--gx',(x+.5)*100+'%');pw.style.setProperty('--gy',(y+.5)*100+'%')};
  const untilt=()=>{pw.classList.remove('live');pw.style.setProperty('--rx','0deg');pw.style.setProperty('--ry','0deg')};
  const flash=col=>{const f=document.createElement('div');f.className='flash';f.style.setProperty('--fc',col);document.body.append(f);setTimeout(()=>f.remove(),800)};
- const go=()=>{if(done)return;if(maxQ()<1){snap();return}done=true;pw.classList.remove('drag');setP(1);
+ const go=()=>{if(done||!d.isConnected)return;if(maxQ()<1){snap();return}done=true;pw.classList.remove('drag');setP(1);
   $('#pf').classList.add('go');untilt();SFX.tear();pw.classList.add('go');navigator.vibrate&&navigator.vibrate(30);
   if(!env){const sh=$('#shd');sh.innerHTML=Array.from({length:46},()=>{const a=-Math.PI*(.05+.9*Math.random()),v=140+Math.random()*380;return `<i style="left:${Math.random()*100}%;--dx:${Math.cos(a)*v|0}px;--dy:${Math.sin(a)*v*.7|0}px;--t:${(.8+Math.random()*.7).toFixed(2)}s;--s:${3+Math.random()*5|0}px;--c:${Math.random()<.5?'#fff':c1}"></i>`}).join('')}
   ['#qr','.pkb','#chg','#hn0','.gar','#gl0'].forEach(q=>{const e=$(q);if(e)e.style.visibility='hidden'});
@@ -2174,7 +2230,7 @@ function reveal(d,r,kind,g,qty){
  const end=()=>{document.removeEventListener('keydown',kh);d._tap=null};
  const nextB=()=>{bi++;if(bi>=bs.length)return recap();stack(bs[bi])};
  const stack=b=>{const cs=b.cards,top=cs.reduce((a,c)=>rankOf(c)>rankOf(a)?c:a),n=cs.length,phone=innerWidth<600;let i=0,lock=false,bestK=-1;
-  const DW=Math.round(Math.max(170,innerWidth<600?Math.min(320,innerWidth*.78,(innerHeight-320)*.714):Math.min(340,innerWidth*.7,(innerHeight-330)*.714)));
+  const DW=Math.round(Math.max(170,innerWidth<600?Math.min(320,innerWidth*.78,(innerHeight-(n>10?385:350))*.714):Math.min(340,innerWidth*.7,(innerHeight-(n>10?375:350))*.714)));d.classList.add('pile');d.classList.toggle('many',n>10);
   if(rankOf(top)<2)d.style.setProperty('--pc1',c1);d.classList.remove('dim');
   d.innerHTML=`<button class="skip" id="sk">Passer</button><div class="rhd"><span class="rhi" style="color:${c1}">${esc(PI)}</span><b>${esc(PN)}</b></div><div class="ct rct" id="ct"></div>
    <div class="kglow" id="rg2" aria-hidden="true"></div><div class="deck" id="dk" style="--dw:${DW}px"><div class="hal" id="hal"></div><div class="rays" id="ry"></div>${cs.map((c,k)=>`<div class="dk" style="--o:${k};--oo:${Math.min(k,3)};${k>3?'opacity:0;':''}"><div class="f3" style="--fd:${FD[c.r]}ms"><div class="fa">${cardBack(b.god?'#fff4de':b.golden?'#f7c61b':c1)}</div><div class="fb">${card(c)}${c.wished?'<span class="nwb wsh">♥ ENVIE</span>':c.new?'<span class="nwb">NOUVEAU</span>':''}</div></div><i class="cring"></i></div>`).join('')}</div>
@@ -2200,7 +2256,7 @@ function reveal(d,r,kind,g,qty){
   if(navigator.vibrate)navigator.vibrate(10);
   const flipNow=(e,c,k,fast)=>{e.classList.remove('tease','trem','qk');d.classList.remove('dim');
    const fd=fast||MO()?Math.min(FD[c.r],420):FD[c.r];e.querySelector('.f3').style.setProperty('--fd',fd+'ms');e.classList.add('fl');SFX.flip();
-   setTimeout(()=>{e.classList.add('shown');SFX.rar(c.r);burst(c,e);ring(c,e);
+   setTimeout(()=>{if(!e.isConnected)return;e.classList.add('shown');SFX.rar(c.r);burst(c,e);ring(c,e);
     if(k>=4){flash(rcol(c.r));banner(c);rays(c);shake(k)}else if(k>=3)flash(rcol(c.r));
     if(c.wished&&!MO()){e.classList.remove('wpulse');void e.offsetWidth;e.classList.add('wpulse')}
     if(c.r=='M'&&!MO()){const mb=document.createElement('div');mb.className='mburst';d.append(mb);setTimeout(()=>mb.remove(),1400)}
@@ -2209,19 +2265,19 @@ function reveal(d,r,kind,g,qty){
     $('#in').innerHTML=`<small style="color:${rcol(c.r)}">${RN[c.r]}</small><b>${esc(c.name)}</b><div class="rl">${esc(c.show)} ${note(c)}</div>`;$('#hn').textContent=i<n-1?'Touche ou glisse pour la suivante':'Touche ou glisse pour continuer'},fd*.55);
    setTimeout(()=>lock=false,fd*.6)};
   const throwCard=()=>{glow(null);const e=dks[i];e.classList.add('out');SFX.whoosh();i++;lock=true;setTimeout(()=>lock=false,220);$('#in').innerHTML='';
-   if(i>=n){setTimeout(nextB,380);return}pss[i]&&pss[i].classList.add('cur');lay();ct();$('#hn').textContent='Touche la carte pour la retourner'};
+   if(i>=n){setTimeout(()=>{if(e.isConnected)nextB()},380);return}pss[i]&&pss[i].classList.add('cur');lay();ct();$('#hn').textContent='Touche la carte pour la retourner'};
   const tap=async fast=>{if(lock||i>=n)return;const e=dks[i],c=cs[i],k=rankOf(c);
    if(e.classList.contains('fl')){throwCard();return}
    lock=true;
    if(k>=WHO&&!fast&&!MO()){$('#hn').textContent='Qui est-ce ?';await whoIs(c)}
    else if(k>=4&&!fast&&!MO()){d.classList.add('dim');e.classList.add('qk');SFX.riser(k>=5?1.2:.8);SFX.rumble(k>=5?1.2:.8);$('#hn').textContent='…';await new Promise(r=>setTimeout(r,k>=5?1100:750));e.classList.remove('qk')}
-   flipNow(e,c,k,fast)};
+   if(e.isConnected)flipNow(e,c,k,fast)};
   d._tap=tap;{const dk=$('#dk');let px=null,sw=false;dk.onpointerdown=e=>{px=e.clientX;sw=false};dk.onpointerup=e=>{if(px!=null&&Math.abs(e.clientX-px)>40){sw=true;tap()}px=null};dk.onclick=()=>{if(sw){sw=false;return}tap()}}
   const quickOut=j=>{const e=dks[j],c=cs[j];e.style.transition='none';e.classList.remove('tease','trem');e.classList.add('fl','out');e.querySelector('.f3').style.transition='none';thumb(j,c,e);bestK=Math.max(bestK,rankOf(c))};
   if($('#nxe'))$('#nxe').onclick=e=>{e.stopPropagation();if(lock)return;if(i<n&&dks[i].classList.contains('fl')){quickOut(i);i++}
    while(i<n&&rankOf(cs[i])<3){quickOut(i);i++}
    setHal();$('#in').innerHTML='';if(i>=n){nextB();return}pss[i]&&pss[i].classList.add('cur');lay();ct();$('#hn').textContent='Touche la carte pour la retourner'};
-  $('#ra').onclick=()=>{d._tap=null;d.classList.remove('dim');const nw=cs.filter(c=>c.new).length;if(rankOf(top)>=3)flash(rcol(top.r));
+  $('#ra').onclick=()=>{d._tap=null;d.classList.remove('dim','pile');const nw=cs.filter(c=>c.new).length;if(rankOf(top)>=3)flash(rcol(top.r));
    d.innerHTML=`<button class="skip" id="sk">${bs.length>1?'Passer au récap':'Passer'}</button><div class="mut mono ct">${bs.length>1?`Booster ${bi+1}/${bs.length}`:'Ton tirage'}</div>
     <div class="recap">${fanHtml(cs,top)}<div class="sum">${nw?`<span class="new">${nw} nouvelle${nw>1?'s':''}</span>`:''}${b.pity?'<span class="new" style="background:var(--acc);color:#fff">Mythique sûre !</span>':''}${b.god?'<span class="tagg dv">✦ Booster divin</span>':b.golden?'<span class="tagg">★ Booster doré</span>':''}</div>
     <button class="btn y sm" id="nx3">${bi<bs.length-1?'Booster suivant':'Voir le récap'}</button></div>`;
@@ -2229,7 +2285,7 @@ function reveal(d,r,kind,g,qty){
    $$('.recap .cw').forEach(e=>e.onclick=()=>detail(+e.dataset.n));
    $('#nx3').onclick=nextB;d._tap=nextB;$('#sk').onclick=recap};
   $('#sk').onclick=recap};
- const recap=()=>{end();d.classList.remove('dim');
+ const recap=()=>{end();d.classList.remove('dim','pile');
   const best=all.reduce((a,c)=>rankOf(c)>rankOf(a)||(rankOf(c)==rankOf(a)&&c.new&&!a.new)?c:a),cnt={};all.forEach(c=>cnt[c.n]=(cnt[c.n]||0)+1);
   const seen=new Set(),uq=[];all.forEach(c=>{if(!seen.has(c.n)){seen.add(c.n);uq.push(c)}});
   const nw=all.filter(c=>c.new).length,dups=all.length-nw,recG=all.filter(c=>!c.new).reduce((a,c)=>a+REC[c.r],0);
@@ -2289,8 +2345,8 @@ function filterPop(){const P=$('#fpop');if(!P.hidden){P.hidden=true;const s=$('.
   $('#fap').onclick=()=>{Object.assign(F,D,{n:60});close();coll()}};
  draw();P.hidden=false}
 function list(){
- const q=F.q.toLowerCase(),o=c=>ST.inv[c.n]||0;
- let L=CARDS.filter(c=>(!F.r||c.r==F.r)&&(!F.show||c.show==F.show)&&(!F.g||c.g.includes(F.g))&&(!q||(/^#\d+$/.test(q)?c.n==+q.slice(1):(c.name+' '+c.show).toLowerCase().includes(q))));
+ const q=norm(F.q).trim(),o=c=>ST.inv[c.n]||0;
+ let L=CARDS.filter(c=>(!F.r||c.r==F.r)&&(!F.show||c.show==F.show)&&(!F.g||c.g.includes(F.g))&&(!q||(/^#\d+$/.test(q)?c.n==+q.slice(1):c._s.includes(q))));
  const base=L;
  if(F.mode=='albums')return albums(base);
  if(F.own=='own')L=L.filter(c=>o(c));if(F.own=='miss')L=L.filter(c=>!o(c));if(F.own=='dup')L=L.filter(c=>o(c)>1);if(F.own=='wish')L=L.filter(c=>WISH.has(c.n)&&!o(c));
@@ -2346,8 +2402,8 @@ function detail(n){
  const end=()=>{fl.classList.remove('live');cd.classList.remove('tilting');rx=0;ry=0;apply()};
  tw.onpointerup=e=>{if(mv<8&&flip&&e.target.closest('[data-wk]')){end();cls();wikiPage(n);return}if(mv<8)flip=flip?0:180;end()};
  tw.onpointerleave=end;tw.onpointercancel=end;
- rpc('card_owners',{card:n}).then(v=>{const e=$('#own');if(e&&Number.isFinite(+v))e.textContent=(+v).toLocaleString('fr')}).catch(()=>{});
- rpc('card_since',{card:n}).then(v=>{const e=$('#since');if(e&&v&&!isNaN(new Date(v)))e.textContent=new Date(v).toLocaleDateString('fr',{day:'numeric',month:'long',year:'numeric'})}).catch(()=>{});
+ rpc('card_owners',{card:n}).then(v=>{const e=d.querySelector('#own');if(e&&Number.isFinite(+v))e.textContent=(+v).toLocaleString('fr')}).catch(()=>{});
+ rpc('card_since',{card:n}).then(v=>{const e=d.querySelector('#since');if(e&&v&&!isNaN(new Date(v)))e.textContent=new Date(v).toLocaleDateString('fr',{day:'numeric',month:'long',year:'numeric'})}).catch(()=>{});
 }
 
 /* ---------- wiki (mesuré sur kyara.games/wiki et /wiki/<id>) ---------- */
@@ -2358,7 +2414,7 @@ function wiki(){
  $('#v').innerHTML=`<div class="kwh"><div class="kwrow"><div class="kwhl"><div class="eyebrow">Wiki · Persos</div><div class="kwh1row"><h1 class="kwh1">Le wiki des persos</h1><span class="kwcnt"><strong>${own.toLocaleString('fr')}</strong> fiches débloquées sur ${CARDS.length.toLocaleString('fr')}.</span></div></div>
   <div class="kwtools"><label class="kwsearch"><span>⌕</span><input id="wq" placeholder="Perso ou univers…" value="${esc(WQ.q)}"></label><button class="kwfilt ${WQ.own?'on':''}" id="wown"><span class="box">${WQ.own?'✓':''}</span>Fiches débloquées seulement</button></div></div></div>
   <ul class="kwlist" id="wl"></ul><div class="kwmore" id="wm"></div>`;
- const draw=()=>{const q=WQ.q.toLowerCase();let L=CARDS.filter(c=>(!WQ.own||ST.inv[c.n])&&(!q||(/^#\d+$/.test(q)?c.n==+q.slice(1):(c.name+' '+c.show).toLowerCase().includes(q))));
+ const draw=()=>{const q=norm(WQ.q).trim();let L=CARDS.filter(c=>(!WQ.own||ST.inv[c.n])&&(!q||(/^#\d+$/.test(q)?c.n==+q.slice(1):c._s.includes(q))));
   $('#wl').innerHTML=L.slice(0,WQ.n).map(c=>{const o=ST.inv[c.n];return `<li><button class="kwr ${o?'':'locked'}" data-wn="${c.n}"><span class="th" style="--rc:${RC[c.r]}">${pic(c)}</span><span class="tx"><span class="n">${esc(c.name)}</span><span class="s">${esc(c.show)} · <span class="mono">#${pad(c.n)}</span></span></span><span class="r" style="color:${RC[c.r]}">${c.r}</span>${o?'':'<span class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>'}</button></li>`}).join('');
   $('#wm').innerHTML=L.length>WQ.n?`<button class="btn g" id="wmore">Afficher plus · ${(L.length-WQ.n).toLocaleString('fr')} restantes</button>`:'';
   const m=$('#wmore');if(m)m.onclick=()=>{WQ.n+=60;draw()};
@@ -2390,12 +2446,12 @@ function wikiPage(n){
   <div class="kw-odds"><div class="t">CHANCE PAR BOOSTER</div>${rows.map(([l,v])=>`<div class="rw"><span>${esc(l)}</span><b class="mono">${kpct(v)}</b></div>`).join('')}</div>
   <div class="kw-foot" id="wsince">Carte obtenue</div></aside></div>`;
  document.body.append(d);d.scrollTop=0;
- const close=()=>{document.removeEventListener('keydown',kh);d.remove()};const kh=e=>{if(e.key=='Escape')close()};document.addEventListener('keydown',kh);
+ const close=()=>{document.removeEventListener('keydown',kh);d.remove()};const kh=e=>{if(e.key=='Escape'&&!$('.shade'))close()};document.addEventListener('keydown',kh);d._close=close;
  d.querySelector('#kwb').onclick=()=>{close();if(view!='wiki'){view='wiki';render();scrollTo(0,0)}};
  d.querySelector('#kws').onclick=()=>{close();view='coll';F.show=c.show;F.mode='cards';F.n=60;render();scrollTo(0,0)};
  d.querySelectorAll('[data-to]').forEach(a=>a.onclick=()=>{const t=d.querySelector('#'+a.dataset.to);if(t)d.scrollTo({top:t.offsetTop-90,behavior:'smooth'})});
  d.querySelector('#wsee').onclick=()=>detail(n);d.querySelector('#kwz').onclick=()=>detail(n);
- const rc=d.querySelector('#wrc');if(rc)rc.onclick=async()=>{try{const x=await rpc('recycle',{n_card:n,k:q-1});ST=x.state;toast('+'+x.gain+' 🍿');wikiPage(n);if(view=='coll')list()}catch(e){toast(e.message)}};
+ const rc=d.querySelector('#wrc');if(rc)rc.onclick=async()=>{try{const x=await rpc('recycle',{n_card:n,k:q-1});ST=x.state;topSync();toast('+'+x.gain+' 🍿');wikiPage(n);if(view=='coll')list()}catch(e){toast(e.message)}};
  d.querySelectorAll('[data-rn]').forEach(b=>b.onclick=()=>lockedPage(+b.dataset.rn));
  rpc('card_owners',{card:n}).then(v=>{const e=d.querySelector('#wown');if(e&&Number.isFinite(+v))e.textContent=(+v).toLocaleString('fr')}).catch(()=>{});
  rpc('card_since',{card:n}).then(v=>{const e=d.querySelector('#wsince');if(e&&v&&!isNaN(new Date(v)))e.textContent='Carte obtenue le '+new Date(v).toLocaleDateString('fr',{day:'numeric',month:'long',year:'numeric'})}).catch(()=>{});
@@ -2442,6 +2498,11 @@ function infos(){const N=CARDS.length.toLocaleString('fr'),shows=new Set(CARDS.m
  <section class="ipan"><h2>Ton compte</h2><p>Tu peux te déconnecter depuis la page <button class="ilnk" data-iv="more">Plus</button>. Pour changer de pseudo ou supprimer ton compte, demande à l’organisatrice.</p></section></div>`;
  $$('#v [data-iv]').forEach(b=>b.onclick=()=>{view=b.dataset.iv;render();scrollTo(0,0)})}
 const NEWS=[
+ {d:'26 décembre 2026',t:'Mise à jour 1.4.1',l:[
+  ['a','Tout est plus fluide : ouverture des boosters, Mythiques et fenêtre d’échange.'],
+  ['a','Le bouton Retour du téléphone ferme la fenêtre ouverte ou revient à la page d’avant.'],
+  ['a','La recherche ne tient plus compte des accents : « chloe » trouve « Chloé ».'],
+  ['a','Corrigé : le minuteur après une mise en veille, le pack du jour à minuit et les Popcorns après un recyclage.']]},
  {d:'15 décembre 2026',t:'Mise à jour 1.4',l:[
   ['n','Amis : cherche un joueur par son pseudo, envoie une demande, accepte celles que tu reçois.'],
   ['n','Profil d’un joueur : sa renommée, ses cartes par rareté et sa vitrine de 8 cartes.'],
@@ -2494,7 +2555,7 @@ function lockedPage(n){
   <div class="lodl"><div class="mono mut" style="font-size:11px;letter-spacing:.1em;margin-bottom:4px">CHANCE PAR BOOSTER</div>${rows.map(([l,v])=>`<div class="o"><span>${esc(l)}</span><em>${fpct(v)}</em></div>`).join('')}</div>
   <p class="lft mono">Fiche débloquée à l'obtention</p></aside></div>`;
  document.body.append(d);d.scrollTop=0;
- const close=()=>{document.removeEventListener('keydown',kh);d.remove()};const kh=e=>{if(e.key=='Escape')close()};document.addEventListener('keydown',kh);
+ const close=()=>{document.removeEventListener('keydown',kh);d.remove()};const kh=e=>{if(e.key=='Escape'&&!$('.shade'))close()};document.addEventListener('keydown',kh);d._close=close;
  d.querySelector('#lbk').onclick=close;
  d.querySelector('#lwi').onclick=async e=>{const b=e.currentTarget,on=!WISH.has(n);if(await setWish([n],on)){b.classList.toggle('on',WISH.has(n));b.textContent=WISH.has(n)?'♥ Dans tes envies':'♡ Ajouter à mes envies';if(view=='coll')list()}};
  d.querySelector('#lob').onclick=()=>{close();const fr0=freeTot()>0;sheetTab='free';const k0=fr0?'free':'paid';BSEL={k:k0,g:th[0]||null};view='boost';render();scrollTo(0,0);if(!wide())packInfo(k0,th[0]||null)};
@@ -2622,7 +2683,7 @@ async function prof(){
  $('#v').innerHTML=`<div class="prh"><span class="bav">${esc(P.name[0].toUpperCase())}</span><div class="pid"><div class="eyebrow">${me?'Ton profil':'Profil'}</div><h1>${esc(P.name)}</h1>${since?`<small>Joue depuis ${since}</small>`:''}</div><div class="pact">${relB}</div></div>
  <div class="pst"><div><b>${(+P.renown).toLocaleString('fr')}</b><small>Renommée</small></div><div><b>${(+P.uniq).toLocaleString('fr')}<span class="mut" style="font-size:.6em">/${CARDS.length.toLocaleString('fr')}</span></b><small>cartes uniques</small></div><div><b>${(+P.boosters).toLocaleString('fr')}</b><small>boosters ouverts</small></div><div><b>${(+P.friends).toLocaleString('fr')}</b><small>ami${P.friends>1?'s':''}</small></div></div>
  <div class="prr">${[...'MLERUC'].map(r=>`<span title="${RN[r]}"><i style="--c:${RC[r]}">${r}</i>${(P.by_r||{})[r]||0}</span>`).join('')}</div>
- ${top.length?`<div class="sec"><div class="eyebrow">Vitrine</div><h2>Ses plus belles cartes</h2></div><div class="vit">${top.map(c=>card(c)).join('')}</div>`:''}
+ ${top.length?`<div class="sec"><div class="eyebrow">Vitrine</div><h2>${me?'Tes':'Ses'} plus belles cartes</h2></div><div class="vit">${top.map(c=>card(c)).join('')}</div>`:''}
  ${TABS.length?`<div class="ptabs">${TABS.map(([k,l])=>`<button class="${PT==k?'on':''}" data-pt="${k}">${l}</button>`).join('')}</div><div id="ptv"></div>`:me?'':`<div class="plock"><b>Collection privée</b>Deviens ami avec ${esc(P.name)} pour voir sa collection, ses envies et ses doubles.</div>`}`;
  bindRows($('#v'),()=>{PRF=null;prof()});
  $$('#v [data-pv]').forEach(b=>b.onclick=()=>{view=b.dataset.pv;render();scrollTo(0,0)});
@@ -2633,7 +2694,7 @@ async function prof(){
 function ptab(){const P=PRF,el=$('#ptv');if(!el||!P)return;const inv=P.inv||{},hw=new Set(P.wishes||[]),his=n=>inv[n]||0,mine=n=>ST.inv[n]||0;
  const rch=`<div class="rch"><button class="rall ${!PQ2.r?'on':''}" data-pr="">Toutes</button>${[...'CURELM'].map(r=>`<button class="rdot ${PQ2.r==r?'on':''}" data-pr="${r}" style="--c:${RC[r]}" title="${RN[r]}">${r}</button>`).join('')}</div>`;
  const srch=`<label class="csr"><span aria-hidden="true">⌕</span><input id="pq" placeholder="Rechercher un perso ou une série…" value="${esc(PQ2.q)}"></label>`;
- const match=c=>{const q=PQ2.q.toLowerCase();return (!PQ2.r||c.r==PQ2.r)&&(!q||(/^#\d+$/.test(q)?c.n==+q.slice(1):(c.name+' '+c.show).toLowerCase().includes(q)))};
+ const match=c=>{const q=norm(PQ2.q).trim();return (!PQ2.r||c.r==PQ2.r)&&(!q||(/^#\d+$/.test(q)?c.n==+q.slice(1):c._s.includes(q)))};
  const so=(a,b)=>ORD.indexOf(b.r)-ORD.indexOf(a.r)||a.n-b.n;
  let L=[],head='',cell;
  if(PT=='coll'){
@@ -2680,10 +2741,10 @@ function tradeDlg(P,pre){
  const d=document.createElement('div');d.className='tdw';
  const close=()=>{document.removeEventListener('keydown',ek);d.remove()},ek=e=>{if(e.key=='Escape')close()};document.addEventListener('keydown',ek);
  const tray=(k)=>{const L=S[k];return L.length?L.map((n,i)=>`<div class="tc">${card(CARDS[n-1])}<button data-rm="${k}:${i}" aria-label="Retirer">×</button></div>`).join(''):`<span class="te">${k=='give'?'Touche tes cartes en dessous pour les proposer':'Touche ses cartes en dessous pour les demander'}</span>`};
- const pool=k=>{const F=S[k==='give'?'g':'w'],q=F.q.toLowerCase();let L;
+ const pool=k=>{const F=S[k==='give'?'g':'w'],q=norm(F.q).trim();let L;
   if(k=='give')L=CARDS.filter(c=>mine(c.n)&&(F.f=='all'||mine(c.n)>1&&(F.f=='dup'||hw.has(c.n)||!his(c.n))));
   else L=CARDS.filter(c=>his(c.n)&&(F.f=='all'||(F.f=='wish'?WISH.has(c.n):his(c.n)>1&&(F.f=='dup'||!mine(c.n)))));
-  L=L.filter(c=>(!F.r||c.r==F.r)&&(!q||(/^#\d+$/.test(q)?c.n==+q.slice(1):(c.name+' '+c.show).toLowerCase().includes(q))));
+  L=L.filter(c=>(!F.r||c.r==F.r)&&(!q||(/^#\d+$/.test(q)?c.n==+q.slice(1):c._s.includes(q))));
   const pri=k=='give'?c=>hw.has(c.n)?0:1:c=>WISH.has(c.n)?0:1;
   return L.sort((a,b)=>pri(a)-pri(b)||ORD.indexOf(b.r)-ORD.indexOf(a.r)||a.n-b.n)};
  const cnt=(k,n)=>S[k].filter(x=>x==n).length;
