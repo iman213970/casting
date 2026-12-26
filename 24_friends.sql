@@ -1,0 +1,31 @@
+-- Friends : ajout de 27 persos (Gunther, Janice, Mike, Carol en Legendaire...).
+-- A coller dans Supabase > SQL Editor > Run (peut etre relance sans risque).
+insert into cards(n,r,g) values
+(10893,'L','{"Comedy","Romance"}'),
+(10894,'L','{"Comedy","Romance"}'),
+(10895,'L','{"Comedy","Romance"}'),
+(10896,'L','{"Comedy","Romance"}'),
+(10897,'E','{"Comedy","Romance"}'),
+(10898,'E','{"Comedy","Romance"}'),
+(10899,'E','{"Comedy","Romance"}'),
+(10900,'E','{"Comedy","Romance"}'),
+(10901,'E','{"Comedy","Romance"}'),
+(10902,'R','{"Comedy","Romance"}'),
+(10903,'R','{"Comedy","Romance"}'),
+(10904,'R','{"Comedy","Romance"}'),
+(10905,'R','{"Comedy","Romance"}'),
+(10906,'R','{"Comedy","Romance"}'),
+(10907,'R','{"Comedy","Romance"}'),
+(10908,'R','{"Comedy","Romance"}'),
+(10909,'U','{"Comedy","Romance"}'),
+(10910,'U','{"Comedy","Romance"}'),
+(10911,'U','{"Comedy","Romance"}'),
+(10912,'U','{"Comedy","Romance"}'),
+(10913,'U','{"Comedy","Romance"}'),
+(10914,'U','{"Comedy","Romance"}'),
+(10915,'C','{"Comedy","Romance"}'),
+(10916,'C','{"Comedy","Romance"}'),
+(10917,'C','{"Comedy","Romance"}'),
+(10918,'C','{"Comedy","Romance"}'),
+(10919,'C','{"Comedy","Romance"}')
+on conflict(n) do update set r=excluded.r;
