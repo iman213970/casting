@@ -1,6 +1,6 @@
-# Photos des cartes et textures : gardées 1 jour par le navigateur (avant : redemandées à chaque affichage).
-# Une photo remplacée apparaît donc chez tout le monde au plus tard le lendemain.
+# Photos des cartes : gardées 30 jours par le navigateur. Leur adresse contient une version (?v=…) qui change
+# quand la photo change (outils/versions-photos.mjs), donc une photo remplacée apparaît tout de suite.
 /img/*
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=2592000
 /fx/*
   Cache-Control: public, max-age=86400

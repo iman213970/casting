@@ -6,3 +6,6 @@ README.md
 wrangler.jsonc
 node_modules
 .wrangler
+outils
+outils/**
+.gitignore
