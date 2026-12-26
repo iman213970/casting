@@ -1744,7 +1744,10 @@ document.addEventListener('visibilitychange',()=>{document.documentElement.class
 /* ---------- photos auto-hébergées (img/N.webp), repli sur l'ancienne source ---------- */
 const P1='https://static.tvmaze.com/uploads/images/original_untouched/',P2='https://image.tmdb.org/t/p/';
 const full=u=>u[0]=='~'?P1+u.slice(1):u[0]=='^'?P2+u.slice(1):u;
-const imgUrl=c=>{if(c.i)return 'img/'+c.n+'.webp';const u=full(c.u);if(u.includes('wikia.nocookie.net'))return u.replace(/\/revision\/.*$/,'')+'/revision/latest/scale-to-width-down/420';return 'https://wsrv.nl/?url='+encodeURIComponent(u)+'&w=400&we&output=webp&q=82'+(c.tr?'&trim=12':'')};
+/* IMGV (img-v.json, écrit à la mise en ligne) : 4 caractères par photo qui changent quand la photo change,
+   pour voir une photo remplacée tout de suite. Sans ce fichier : la date du jour. */
+let IMGV='';const DAYV=new Date().toISOString().slice(0,10);
+const imgUrl=c=>{if(c.i)return 'img/'+c.n+'.webp?v='+(IMGV.substr((c.n-1)*4,4)||DAYV);const u=full(c.u);if(u.includes('wikia.nocookie.net'))return u.replace(/\/revision\/.*$/,'')+'/revision/latest/scale-to-width-down/420';return 'https://wsrv.nl/?url='+encodeURIComponent(u)+'&w=400&we&output=webp&q=82'+(c.tr?'&trim=12':'')};
 function pic(c){return `<img src="${imgUrl(c)}" ${c.fp?`style="object-position:${c.fp}${c.fz?`;transform-origin:${c.fp};transform:translate(${50-parseFloat(c.fp)}%,${50-parseFloat(c.fp.split(' ')[1])}%) scale(${c.fz})`:''}" `:''}loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" draggable="false" ${c.i?'':`data-m="${esc(c.m)}" ${c.wh?'crossorigin="anonymous" data-wh="1" onload="wcut(this)" ':''}onerror="imgfb(this)"`}>`}
 function imgfb(el){if(el.dataset.f)return;el.dataset.f=1;el.removeAttribute('crossorigin');el.dataset.wh='';el.src=el.dataset.m}
 /* images sans version hébergée et à fond blanc : détourage dans le navigateur (le blanc relié aux bords devient transparent) */
@@ -1781,10 +1784,10 @@ function cardBack(t){return `<div class="cw"><div class="cb" style="--t:${t}"><i
 async function init(){
  try{
   if(!sb)throw new Error('supabase');
-  const [cf,cs]=await Promise.all([sb.from('config').select('k,v'),CARDS.length?CARDS:fetch('cards.json').then(x=>{if(!x.ok)throw new Error('cards.json');return x.json()})]);
+  const [cf,cs,iv]=await Promise.all([sb.from('config').select('k,v'),CARDS.length?CARDS:fetch('cards.json').then(x=>{if(!x.ok)throw new Error('cards.json');return x.json()}),fetch('img-v.json').then(x=>x.ok?x.json():'').catch(()=>'')]);
   if(cf.error)throw new Error(cf.error.message);
   window.CFG={};(cf.data||[]).forEach(x=>CFG[x.k]=x.v);
-  CARDS=cs;CARDS.forEach(c=>c._s=norm(c.name+' '+c.show));
+  IMGV=typeof iv=='string'?iv:'';CARDS=cs;CARDS.forEach(c=>c._s=norm(c.name+' '+c.show));
   await refresh();render()}
  catch(e){console.error(e);
   $('#app').innerHTML='<div class="boot"><span class="lseal" aria-hidden="true">C</span><h2>Casting ne répond pas</h2><p>Vérifie ta connexion, puis réessaie. Tes cartes ne risquent rien.</p><button class="btn y" id="rty">Réessayer</button></div>';

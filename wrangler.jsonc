@@ -1,6 +1,7 @@
 {
   "name": "casting",
   "compatibility_date": "2026-11-01",
+  "build": { "command": "node outils/versions-photos.mjs" },
   "assets": { "directory": "./" },
   "previews": {}
 }
