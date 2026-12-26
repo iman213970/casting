@@ -1,0 +1,6 @@
+# Photos des cartes et textures : gardées 1 jour par le navigateur (avant : redemandées à chaque affichage).
+# Une photo remplacée apparaît donc chez tout le monde au plus tard le lendemain.
+/img/*
+  Cache-Control: public, max-age=86400
+/fx/*
+  Cache-Control: public, max-age=86400
