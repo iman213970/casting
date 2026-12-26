@@ -1772,7 +1772,7 @@ document.addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||MO())retu
 function card(c,o={}){
  const q=o.q||0,unk=o.unk,fx=c.r=='R'||FOIL(c.r)||o.foil;
  return `<div class="cw ${o.foil?'foil':''}" data-n="${c.n}" ${o.st||''}><div class="tcg r-${c.r} ${unk?'unk':''}">
- <div class="im">${pic(c)}${unk?'<span class="qm">?</span>':`<span class="an">#${pad(c.n)}/${CARDS.length}</span>`}</div>
+ <div class="im">${pic(c)}${unk?'<span class="qm">?</span>':`<span class="an">#${pad(c.n)}/${NMAX}</span>`}</div>
  <div class="nm">${esc(c.name)}</div><span class="rp">${c.r}</span>
  ${unk?'':`<div class="sw">${esc(c.show)}</div>`}
  <div class="bt">${unk?`<span class="no">#${pad(c.n)}</span><span>${RN[c.r]}</span>`:`<span>POW ${c.pow}</span><span>AURA ${c.aura}</span>`}</div>
@@ -1784,11 +1784,13 @@ async function init(){
   const [cf,cs]=await Promise.all([sb.from('config').select('k,v'),CARDS.length?CARDS:fetch('cards.json').then(x=>{if(!x.ok)throw new Error('cards.json');return x.json()})]);
   if(cf.error)throw new Error(cf.error.message);
   window.CFG={};(cf.data||[]).forEach(x=>CFG[x.k]=x.v);
-  CARDS=cs;CARDS.forEach(c=>c._s=norm(c.name+' '+c.show));
+  CARDS=cs;CARDS.forEach(c=>{c._s=norm(c.name+' '+c.show);BYN[c.n]=c;NMAX=Math.max(NMAX,c.n)});
   await refresh();render()}
  catch(e){console.error(e);
   $('#app').innerHTML='<div class="boot"><span class="lseal" aria-hidden="true">C</span><h2>Casting ne répond pas</h2><p>Vérifie ta connexion, puis réessaie. Tes cartes ne risquent rien.</p><button class="btn y" id="rty">Réessayer</button></div>';
   $('#rty').onclick=()=>{if(!sb)return location.reload();$('#rty').disabled=true;$('#rty').textContent='Connexion…';init()}}}
+/* BYN : carte par numéro (des numéros peuvent manquer, ne jamais utiliser CARDS[n-1]) ; NMAX : plus grand numéro */
+const BYN={};let NMAX=0;
 let WISH=new Set();
 let FREEC=0;
 let ME=null;
@@ -1916,7 +1918,7 @@ async function bigPulls(){
  if(!L||!L.length){el.hidden=true}else{
   el.hidden=false;
   el.innerHTML=`<div class="eyebrow gt-live"><i></i>En direct · Légendaires et Mythiques</div><h2>Gros tirages</h2>
-  <ul class="gt-row">${L.filter(x=>CARDS[x.n-1]).map(x=>{const c=CARDS[x.n-1];return `<li><button class="gt-card r${c.r}" data-gtn="${c.n}"><img src="${imgUrl(c)}" alt="" loading="lazy"><span class="gt-lab">${RN[c.r]}</span><span class="gt-nm">${esc(c.name)}</span></button>
+  <ul class="gt-row">${L.filter(x=>BYN[x.n]).map(x=>{const c=BYN[x.n];return `<li><button class="gt-card r${c.r}" data-gtn="${c.n}"><img src="${imgUrl(c)}" alt="" loading="lazy"><span class="gt-lab">${RN[c.r]}</span><span class="gt-nm">${esc(c.name)}</span></button>
    <div class="gt-who"><span class="gt-av">${esc((x.name||'?').trim().charAt(0).toUpperCase())}</span><span class="gt-ps">${esc(x.name)}</span></div><span class="gt-t mono">${agoTxt(x.ago)}</span></li>`}).join('')}</ul>`;
   el.querySelectorAll('[data-gtn]').forEach(b=>b.onclick=()=>{const n=+b.dataset.gtn;ST.inv[n]?detail(n):lockedPage(n)})}
  gtT=setTimeout(()=>{if(view=='home'&&$('#gtir'))bigPulls()},60000)}
@@ -2135,11 +2137,11 @@ function packScreen(kind,genre,q0){
   $('#pf').classList.add('go');untilt();SFX.tear();pw.classList.add('go');navigator.vibrate&&navigator.vibrate(30);
   if(!env){const sh=$('#shd');sh.innerHTML=Array.from({length:46},()=>{const a=-Math.PI*(.05+.9*Math.random()),v=140+Math.random()*380;return `<i style="left:${Math.random()*100}%;--dx:${Math.cos(a)*v|0}px;--dy:${Math.sin(a)*v*.7|0}px;--t:${(.8+Math.random()*.7).toFixed(2)}s;--s:${3+Math.random()*5|0}px;--c:${Math.random()<.5?'#fff':c1}"></i>`}).join('')}
   ['#qr','.pkb','#chg','#hn0','.gar','#gl0'].forEach(q=>{const e=$(q);if(e)e.style.visibility='hidden'});
-  const t0=Date.now(),req=(sp&&sp.id=='coffret'&&FREEC>0?rpc('open_free_coffret').then(x=>{FREEC--;return x}):rpc('open_boosters',{kind,genre:env?null:genre,qty:env||sp?1:qty})).then(async r=>{ST=r.state;const cs=r.boosters.flatMap(b=>b.cards.map(x=>CARDS[x.n-1]));preload(cs);return r});
+  const t0=Date.now(),req=(sp&&sp.id=='coffret'&&FREEC>0?rpc('open_free_coffret').then(x=>{FREEC--;return x}):rpc('open_boosters',{kind,genre:env?null:genre,qty:env||sp?1:qty})).then(async r=>{ST=r.state;const cs=r.boosters.flatMap(b=>b.cards.map(x=>BYN[x.n]));preload(cs);return r});
   req.then(r=>{
    /* comme Kyara : la colonne reste blanche pendant la déchirure, prend la couleur de la meilleure carte (Rare ou mieux)
       dès que le tirage est connu, et reste au moins 700 ms en tout avant que les cartes sortent */
-   const bc=r.boosters.flatMap(b=>b.cards.map(x=>CARDS[x.n-1])).reduce((a,c)=>rankOf(c)>rankOf(a)?c:a),bk=rankOf(bc),b0=r.boosters[0];
+   const bc=r.boosters.flatMap(b=>b.cards.map(x=>BYN[x.n])).reduce((a,c)=>rankOf(c)>rankOf(a)?c:a),bk=rankOf(bc),b0=r.boosters[0];
    const gc=bk>=2&&!r.boosters.some(b=>b.god)?rcol(bc.r):'#ffffff';pw.style.setProperty('--bc',gc);pw.style.setProperty('--gc',gc);
    setTimeout(()=>{
    const dv=r.boosters.some(b=>b.god);if(dv){gildPack(pw,'divine');$('#pf').insertAdjacentHTML('afterbegin','<div class="drays"></div>');d.classList.add('divine');SFX.rar&&SFX.rar('M')}
@@ -2184,9 +2186,9 @@ function whoIs(c){return new Promise(res=>{const k=rankOf(c),t=k>=5?3:k>=4?2:1,T
  const fin=()=>{if(done)return;done=true;ts.forEach(clearTimeout);removeEventListener('keydown',kh,true);o.classList.add('out');setTimeout(()=>o.remove(),260);res()};
  addEventListener('keydown',kh,true);o.onclick=()=>{if(performance.now()-t0>600)fin()};o.querySelector('.wsk').onclick=e=>{e.stopPropagation();fin()};
  const add=h=>ts.push(setTimeout(()=>cl.insertAdjacentHTML('beforeend',h),n));
- const top=Math.max(.1,c.n/CARDS.length*100);
+ const top=Math.max(.1,c.n/NMAX*100);
  n=T[0];add(`<div class="clue sr"><i class="sim mono">${esc(c.show.replace(/^(the|le|la|les)\s+/i,'').split(/\s+/).slice(0,2).map(w=>[...w][0]||'').join('').toUpperCase())}</i><div><span class="lab">Série</span><b class="big">${esc(c.show)}</b></div></div>`);n+=T[1];
- add(`<div class="clue pop"><span class="lab">Popularité</span><b class="big mono">Top ${top.toFixed(top<10?1:0).replace('.',',')} %</b><small class="mono">#${c.n.toLocaleString('fr')} sur ${CARDS.length.toLocaleString('fr')}</small></div>`);n+=T[2];
+ add(`<div class="clue pop"><span class="lab">Popularité</span><b class="big mono">Top ${top.toFixed(top<10?1:0).replace('.',',')} %</b><small class="mono">#${c.n.toLocaleString('fr')} sur ${NMAX.toLocaleString('fr')}</small></div>`);n+=T[2];
  if(T[3]){add(`<div class="clue wfacts">${facts.map((f,i)=>`<div class="fact" style="--d:${i*180}ms"><span class="lab">${f[0]}</span><b>${esc(f[1])}</b></div>`).join('')}</div>`);n+=T[3]}
  ts.push(setTimeout(fin,n));SFX.riser(n/1000)})}
 /* ---------- révélation : pile face cachée, on touche pour retourner ---------- */
@@ -2219,7 +2221,7 @@ function fanHtml(list,best,cnt){
  const span=2*mk*sp+w0,s=Math.max(.45,Math.min(1,(Math.min(innerWidth,1240)-48)/span,(innerHeight-300)/(w0*1.4+90+cy*mk*mk))),w=w0*s;
  return `<div class="rfan2" style="width:${span*s|0}px;height:${(w*1.4+40+(cy*mk*mk+30)*s)|0}px">${fan.map(({c,k},j)=>`<div class="fc ${k==0?'fbest':''}" style="--w:${w|0}px;--x:${k*sp*s|0}px;--y:${(k==0?-30:cy*k*k)*s|0}px;--r:${k*rot}deg;--dd:${dl*j|0}ms;z-index:${k==0?20:20-Math.abs(k)}">${k==0?`<span class="bl" style="--c:${rcol(c.r)}">Meilleure carte</span>`:''}${nb(c)}${card(c,{q:cnt?cnt[c.n]:0})}</div>`).join('')}</div>`}
 function reveal(d,r,kind,g,qty){
- const c1=kind=='shop'?(SHOP.find(x=>x.id==g)||{}).c||'#fff':gcol(g);setTimeout(()=>r.boosters.forEach(b=>b.cards.forEach(x=>WISH.delete(x.n))));let bs=r.boosters.map(b=>({pity:b.pity_hit,golden:b.golden,god:b.god,cards:b.cards.map(x=>({...CARDS[x.n-1],new:x.new,bonus:x.bonus,wished:WISH.has(x.n)})).sort((p,q)=>rankOf(p)-rankOf(q))}));
+ const c1=kind=='shop'?(SHOP.find(x=>x.id==g)||{}).c||'#fff':gcol(g);setTimeout(()=>r.boosters.forEach(b=>b.cards.forEach(x=>WISH.delete(x.n))));let bs=r.boosters.map(b=>({pity:b.pity_hit,golden:b.golden,god:b.god,cards:b.cards.map(x=>({...BYN[x.n],new:x.new,bonus:x.bonus,wished:WISH.has(x.n)})).sort((p,q)=>rankOf(p)-rankOf(q))}));
  const multi=bs.length;if(multi>1)bs=[{pity:bs.some(b=>b.pity),golden:bs.some(b=>b.golden),god:bs.some(b=>b.god),cards:bs.flatMap(b=>b.cards).sort((p,q)=>rankOf(p)-rankOf(q))}];
  const all=bs[0].cards.slice(),WHO=multi>1?4:3;let bi=-1;
  const SPr=kind=='shop'?SHOP.find(x=>x.id==g):null,GG=kind=='daily'?ST.daily_theme:g,PN=SPr?SPr.n:GG?fr(GG):'Casting Mix',PI=SPr?SPr.n[0]:gIni(GG);
@@ -2381,13 +2383,13 @@ function bindCards(){$$('.cw[data-n]').forEach(e=>{if(e.closest('.fan')||e.close
 /* ---------- fiche d'une carte : inclinable + dos ---------- */
 function cardOdds(c){const nr=CARDS.filter(x=>x.r==c.r).length;let pr=1-Math.pow(1-ST.odds[c.r]/10000,5);if(c.r=='M')pr=Math.max(pr,1/ST.pity_max);const b=pr/nr;return b>0?Math.round(1/b):0}
 function backFace(c,q){return `<div class="cw"><div class="kb" style="--rc:${RC[c.r]}">
- <div class="kb-top"><span class="kb-r">${RN[c.r]}</span><span class="mono">#${pad(c.n)}/${CARDS.length}</span></div>
+ <div class="kb-top"><span class="kb-r">${RN[c.r]}</span><span class="mono">#${pad(c.n)}/${NMAX}</span></div>
  <h2>${esc(c.name)}</h2>${c.act?`<p class="kb-nat">Joué par ${esc(c.act)}</p>`:''}<p class="kb-ser">${esc(c.show)}</p>
  <dl><div><dt>POW</dt><dd class="mono">${c.pow}</dd></div><div><dt>AURA</dt><dd class="mono">${c.aura}</dd></div>
  <div><dt>Joueurs qui l'ont</dt><dd class="mono" id="own">–</dd></div><div><dt>Tu l'as depuis</dt><dd id="since">–</dd></div>${q>1?`<div><dt>Exemplaires</dt><dd class="mono">${q}</dd></div>`:''}</dl>
  <a class="kb-wiki" data-wk="${c.n}">Voir la fiche du perso</a><span class="kb-seal" aria-hidden="true">C</span></div></div>`}
 function detail(n){
- const c=CARDS[n-1],q=ST.inv[n]||0;if(!q)return lockedPage(n);
+ const c=BYN[n],q=ST.inv[n]||0;if(!q)return lockedPage(n);
  const d=document.createElement('div');d.className='shade dz';d.style.alignItems='center';d.style.zIndex=50;d.style.setProperty('--rc',RC[c.r]);const esc0=e=>{if(e.key=='Escape')cls()},cls=()=>{document.removeEventListener('keydown',esc0);d.remove()};document.addEventListener('keydown',esc0);d.onclick=e=>{if(!e.target.closest('#tw'))cls()};
  if(!window._vw){window._vw=1;rpc('quest_event',{e:'view'}).catch(()=>{})}
  d.innerHTML=`<div class="dv"><div class="tw" id="tw"><div class="flip" id="fl"><div class="face">${card(c,{q})}</div><div class="face bk">${backFace(c,q)}</div></div></div>
@@ -2426,7 +2428,7 @@ function wiki(){
    à gauche sommaire en pastilles et sections « 01 — … » ; à droite panneau collant : carte, possession, boutons, infos, chances, date */
 function wikiPage(n){
  const old=$('.lpg');if(old)old.remove();
- const c=CARDS[n-1],q=ST.inv[n]||0,mix=cardPct(c,null,false),th=ST.themes.filter(t=>c.g.includes(t)),
+ const c=BYN[n],q=ST.inv[n]||0,mix=cardPct(c,null,false),th=ST.themes.filter(t=>c.g.includes(t)),
   same=CARDS.filter(x=>x.show==c.show&&x.n!=c.n).sort((a,b)=>ORD.indexOf(b.r)-ORD.indexOf(a.r)||a.n-b.n).slice(0,6);
  const rows=[['Casting Mix',mix],...th.map(t=>[fr(t),cardPct(c,t,false)]),...(c.g.includes(ST.daily_theme)?[['Pack du jour',cardPct(c,ST.daily_theme,true)]]:[])].sort((a,b)=>b[1]-a[1]);
  const gs=c.g.slice(0,3).map(fr);
@@ -2434,7 +2436,7 @@ function wikiPage(n){
  d.innerHTML=`<div class="kw-hero"><div class="kw-bg" style="background-image:url('${imgUrl(c)}')"></div><div class="kw-kanji">${esc(c.name)}</div>
   <div class="wrap kw-in"><nav class="kw-crumbs"><button id="kwb">← Wiki</button><span>/</span><button id="kws">${esc(c.show)}</button><span>/</span><span aria-current="page">${esc(c.name)}</span></nav>
    <div class="kw-tags"><span class="kw-tag st">${esc(c.show)}</span><span class="kw-tag" style="color:${RC[c.r]};border-color:${RC[c.r]}">${RN[c.r]}</span><span class="kw-tag">Possédée ×${q}</span></div>
-   <h1>${esc(c.name)}</h1><div class="kw-sub">${c.act?esc(c.act)+' · ':''}<span class="mono">#${pad(c.n)}/${CARDS.length}</span></div></div></div>
+   <h1>${esc(c.name)}</h1><div class="kw-sub">${c.act?esc(c.act)+' · ':''}<span class="mono">#${pad(c.n)}/${NMAX}</span></div></div></div>
  <div class="wrap kw-lay"><div class="kw-main">
   <div class="kw-toc"><a data-to="kapp">Apparitions</a>${same.length?'<a data-to="kuni">Même univers</a>':''}</div>
   <section class="kw-sec" id="kapp"><div class="kw-k">02 — APPARITIONS</div><div class="kw-table"><table><thead><tr><th>Média</th><th>Titre</th></tr></thead><tbody><tr><td class="mut">Série</td><td>${esc(c.show)}</td></tr></tbody></table></div></section>
@@ -2492,7 +2494,7 @@ function infos(){const N=CARDS.length.toLocaleString('fr'),shows=new Set(CARDS.m
  $('#v').innerHTML=`<div class="ip">${IPH('Infos','Casting, c’est quoi ?','Un jeu de collection de cartes de séries, gratuit et sans pub, fait pour la famille.')}
  <section class="ipan"><h2>Un projet de famille</h2><p>Casting est un jeu privé, fait pour jouer entre frères et sœurs. Il n’y a ni studio ni entreprise derrière, et il n’est pas ouvert au public.</p></section>
  <section class="ipan"><h2>Les personnages</h2><p>Le catalogue réunit ${N} personnages de ${shows} séries : leur nom, leur photo, la série et l’acteur ou l’actrice qui les joue.</p>
-  <p>Le <b>numéro</b> sur une carte (par exemple #0001/${CARDS.length}) est sa place dans le catalogue, classé par popularité : #0001 = le perso le plus connu. C’est cette place qui donne la <button class="ilnk" data-iv="raretes">rareté</button> : les plus connus sont Mythiques, les moins connus sont Communs.</p></section>
+  <p>Le <b>numéro</b> sur une carte (par exemple #0001/${NMAX}) est sa place dans le catalogue, classé par popularité : #0001 = le perso le plus connu. C’est cette place qui donne la <button class="ilnk" data-iv="raretes">rareté</button> : les plus connus sont Mythiques, les moins connus sont Communs.</p></section>
  <section class="ipan"><h2>Les Popcorns</h2><p>Les Popcorns 🍿 sont la monnaie du jeu. Tu en gagnes avec les missions, la série de connexion, les succès, les Légendaires et Mythiques, et en recyclant tes doublons. Ils servent à ouvrir des boosters en plus et à acheter les produits de la boutique.</p></section>
  <section class="ipan"><h2>Hébergement et données</h2><p>Le site tourne sur Cloudflare et les comptes sont gardés chez Supabase. On ne garde que ton pseudo, ton adresse de connexion et ta collection. Les photos viennent de TVmaze, TMDB et des wikis Fandom.</p></section>
  <section class="ipan"><h2>Ton compte</h2><p>Tu peux te déconnecter depuis la page <button class="ilnk" data-iv="more">Plus</button>. Pour changer de pseudo ou supprimer ton compte, demande à l’organisatrice.</p></section></div>`;
@@ -2539,11 +2541,11 @@ const fpct=x=>(x>=1?x.toFixed(1):x>=.1?x.toFixed(2):x>=.01?x.toFixed(3):x.toFixe
 function lockedPage(n){
  if(ST.inv[n])return wikiPage(n);
  const old=$('.lpg');if(old)old.remove();
- const c=CARDS[n-1],mix=cardPct(c,null,false),th=ST.themes.filter(t=>c.g.includes(t)),same=CARDS.filter(x=>x.show==c.show&&x.n!=c.n).sort((a,b)=>ORD.indexOf(b.r)-ORD.indexOf(a.r)||a.n-b.n).slice(0,9);
+ const c=BYN[n],mix=cardPct(c,null,false),th=ST.themes.filter(t=>c.g.includes(t)),same=CARDS.filter(x=>x.show==c.show&&x.n!=c.n).sort((a,b)=>ORD.indexOf(b.r)-ORD.indexOf(a.r)||a.n-b.n).slice(0,9);
  const rows=[['Casting Mix',mix],...th.map(t=>[fr(t),cardPct(c,t,false)]),...(c.g.includes(ST.daily_theme)?[['Pack du jour · '+fr(ST.daily_theme),cardPct(c,ST.daily_theme,true)]]:[])];
  const d=document.createElement('div');d.className='lpg';
  d.innerHTML=`<div class="lhero"><div class="lbg" style="background-image:url('${imgUrl(c)}')"></div><div class="wrap lhin"><button class="lbk" id="lbk">← Retour</button><div class="crumb mono">Collection / ${esc(c.show)} / ${esc(c.name)}</div>
-  <div class="ltags"><span class="tg acc">${esc(c.show)}</span><span class="tg" style="--c:${RC[c.r]}">${RN[c.r]}</span><span class="tg" style="--c:#8b8b99">Non possédée</span></div><h1>${esc(c.name)}</h1><div class="lno mono">#${pad(c.n)} / ${CARDS.length.toLocaleString('fr')}</div></div><div class="lwm">?</div></div>
+  <div class="ltags"><span class="tg acc">${esc(c.show)}</span><span class="tg" style="--c:${RC[c.r]}">${RN[c.r]}</span><span class="tg" style="--c:#8b8b99">Non possédée</span></div><h1>${esc(c.name)}</h1><div class="lno mono">#${pad(c.n)} / ${NMAX.toLocaleString('fr')}</div></div><div class="lwm">?</div></div>
  <div class="wrap lbody"><div class="lmain">
   <div class="lbox"><div class="lic">🔒</div><h2>Fiche verrouillée</h2><p class="mut" style="margin:0">Trouve cette carte dans un booster pour débloquer sa fiche : photo en couleur, acteur ou actrice, POW et AURA.</p>
    <div class="mono lodd" style="--c:${RC[c.r]}">${RN[c.r]} · ${fpct(mix)} de chance par booster Casting Mix</div>
@@ -2678,7 +2680,7 @@ async function prof(){
   if(view!='prof'||PUID!=id)return}
  const P=PRF,me=P.rel=='moi',inv=P.inv||{},hw=new Set(P.wishes||[]),since=P.since?new Date(P.since).toLocaleDateString('fr',{month:'long',year:'numeric'}):'';
  const relB=me?'<button class="sbtn" data-pv="coll">Ma collection</button>':P.rel=='ami'?`<button class="sbtn a" data-trade2>Proposer un échange</button><button class="sbtn ok" disabled>Ami ✓</button><button class="sbtn" data-frm="${P.id}" data-l="Retirer ?">Retirer</button>`:P.rel=='envoyee'?'<button class="sbtn" disabled>Demande envoyée</button>':P.rel=='recue'?`<button class="sbtn a" data-fok="${P.id}">Accepter</button>`:`<button class="sbtn a" data-fadd="${P.id}">Ajouter en ami</button>`;
- const top=(P.top||[]).map(n=>CARDS[n-1]).filter(Boolean);
+ const top=(P.top||[]).map(n=>BYN[n]).filter(Boolean);
  const TABS=me?[]:P.see?[['coll','Collection'],['envies',`Envies (${hw.size})`],['ech','Échanges']]:[];
  $('#v').innerHTML=`<div class="prh"><span class="bav">${esc(P.name[0].toUpperCase())}</span><div class="pid"><div class="eyebrow">${me?'Ton profil':'Profil'}</div><h1>${esc(P.name)}</h1>${since?`<small>Joue depuis ${since}</small>`:''}</div><div class="pact">${relB}</div></div>
  <div class="pst"><div><b>${(+P.renown).toLocaleString('fr')}</b><small>Renommée</small></div><div><b>${(+P.uniq).toLocaleString('fr')}<span class="mut" style="font-size:.6em">/${CARDS.length.toLocaleString('fr')}</span></b><small>cartes uniques</small></div><div><b>${(+P.boosters).toLocaleString('fr')}</b><small>boosters ouverts</small></div><div><b>${(+P.friends).toLocaleString('fr')}</b><small>ami${P.friends>1?'s':''}</small></div></div>
@@ -2704,7 +2706,7 @@ function ptab(){const P=PRF,el=$('#ptv');if(!el||!P)return;const inv=P.inv||{},h
   cell=c=>`<div class="gc">${card(c,{q:his(c.n)})}${ppills(c,hw.has(c.n)?'<span class="pp wsh">♥ Dans ses envies</span>':'')}</div>`}
  else if(PT=='envies'){
   head=`<div class="ptb">${srch}${rch}</div>`;
-  L=[...hw].map(n=>CARDS[n-1]).filter(Boolean);
+  L=[...hw].map(n=>BYN[n]).filter(Boolean);
   cell=c=>`<div class="gc">${card(c)}${ppills(c)}</div>`}
  else{
   // point 7 (Kyara 2.3.2) : « Il cherche » / « Il échange », pastilles « Tu l'as » et « Dans tes envies »
@@ -2740,7 +2742,7 @@ function tradeDlg(P,pre){
  const GF={match:'Ce qu’il cherche (tes doubles)',dup:'Tes doubles',all:'Toutes tes cartes'},WF={match:'Ses doubles qui te manquent',wish:'Tes envies qu’il a',dup:'Ses doubles',all:'Toutes ses cartes'};
  const d=document.createElement('div');d.className='tdw';
  const close=()=>{document.removeEventListener('keydown',ek);d.remove()},ek=e=>{if(e.key=='Escape')close()};document.addEventListener('keydown',ek);
- const tray=(k)=>{const L=S[k];return L.length?L.map((n,i)=>`<div class="tc">${card(CARDS[n-1])}<button data-rm="${k}:${i}" aria-label="Retirer">×</button></div>`).join(''):`<span class="te">${k=='give'?'Touche tes cartes en dessous pour les proposer':'Touche ses cartes en dessous pour les demander'}</span>`};
+ const tray=(k)=>{const L=S[k];return L.length?L.map((n,i)=>`<div class="tc">${card(BYN[n])}<button data-rm="${k}:${i}" aria-label="Retirer">×</button></div>`).join(''):`<span class="te">${k=='give'?'Touche tes cartes en dessous pour les proposer':'Touche ses cartes en dessous pour les demander'}</span>`};
  const pool=k=>{const F=S[k==='give'?'g':'w'],q=norm(F.q).trim();let L;
   if(k=='give')L=CARDS.filter(c=>mine(c.n)&&(F.f=='all'||mine(c.n)>1&&(F.f=='dup'||hw.has(c.n)||!his(c.n))));
   else L=CARDS.filter(c=>his(c.n)&&(F.f=='all'||(F.f=='wish'?WISH.has(c.n):his(c.n)>1&&(F.f=='dup'||!mine(c.n)))));
@@ -2794,7 +2796,7 @@ function tradeDlg(P,pre){
  Q('[data-msg]').oninput=e=>S.msg=e.target.value;
  drawTray('give');drawTray('want');
  document.body.append(d)}
-function trCards(L){return L.length?L.map(n=>CARDS[n-1]).filter(Boolean).map(c=>`<div class="tc" data-tn="${c.n}">${card(c)}</div>`).join(''):''}
+function trCards(L){return L.length?L.map(n=>BYN[n]).filter(Boolean).map(c=>`<div class="tc" data-tn="${c.n}">${card(c)}</div>`).join(''):''}
 function trBlock(t,me){const out=t.from==me,other=out?t.to_name:t.from_name;
  const mineGive=out?t.give:t.want,mineGet=out?t.want:t.give,popOut=out?t.give_pop:t.want_pop,popIn=out?t.want_pop:t.give_pop;
  const left=t.status=='open'?Math.max(0,(new Date(t.expires)-Date.now())/36e5):0;
