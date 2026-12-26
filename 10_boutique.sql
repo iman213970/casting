@@ -145,5 +145,5 @@ begin
 end $$;
 
 -- ---------- droits ----------
-revoke all on function shop_pick(text,int,numeric), open_boosters(text,text,int), my_state() from public;
+revoke all on function shop_pick(text,int,numeric,int), open_boosters(text,text,int), my_state() from public;
 grant execute on function open_boosters(text,text,int), my_state() to authenticated;
