@@ -1738,6 +1738,26 @@ html.busy #app *,html.busy #app *::before,html.busy #app *::after{animation-play
 .bnd{max-width:980px;border-top:3px solid var(--bc)}.bnr h4{margin:4px 0 10px;font:800 14px Unbounded,sans-serif}
 .bng{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}@media (max-width:599px){.bng{grid-template-columns:repeat(2,1fr)}}
 .bnw .tdfoot{justify-content:space-between;align-items:center}
+/* ---------- pages des séries ---------- */
+.srbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0 16px}.srbar .csr{flex:1;min-width:220px}.srs{display:flex!important;margin:0}.srs button{white-space:nowrap;padding-inline:14px}
+.sback{margin:18px 0 0;display:inline-block}
+.seh{position:relative;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;margin-top:12px;padding:28px;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#0e0d12;min-height:280px}
+.seh::before{content:"";position:absolute;inset:-30px;background:var(--bn) center 25%/cover;filter:blur(26px) saturate(1.2) brightness(.42)}
+.seh::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0b10 10%,#0b0b1099 55%,#0000)}
+.seh-t,.seh-f{position:relative;z-index:1}.seh-t h1{margin:6px 0 8px;font:800 clamp(28px,4vw,46px)/1.05 Unbounded,sans-serif}.seh-t p{margin:0 0 16px}
+.seh-f{display:flex;width:380px;height:250px;justify-content:center;align-items:center}.sef{position:relative;width:140px;margin:0 -24px;transform:rotate(calc(var(--k)*8deg)) translateY(calc(var(--k)*var(--k)*12px))}.sef:nth-child(2){z-index:2}.sef .cw{position:relative;left:auto;top:auto;transform:none;cursor:default}.sef.g{filter:grayscale(1) brightness(.6)}
+.seh .bts{display:flex;gap:10px;flex-wrap:wrap}
+.ser{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;margin:16px 0 6px;padding:18px 22px;border-radius:18px;background:var(--panel);border:1px solid var(--line)}
+.ser-ring{position:relative;width:110px;height:110px}.ser-ring svg{width:100%;height:100%;transform:rotate(-90deg)}.ser-ring span{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.ser-ring b{font:800 22px Unbounded,sans-serif}.ser-ring small{font:600 11px 'JetBrains Mono',monospace;color:var(--mut)}
+.ser-r{display:grid;gap:6px}.crr{display:grid;grid-template-columns:22px 92px 1fr 64px;gap:10px;align-items:center;font-size:13px}.crr .mono{text-align:right;color:var(--mut)}
+.rdot{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:900 10px Unbounded,sans-serif;color:#14101c}
+.ser-n{display:grid;gap:10px}.ser-n div{display:flex;flex-direction:column}.ser-n b{font-size:20px}.ser-n small{color:var(--mut);font-size:12px}
+.sca{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.sca-r{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--panel);border:1px solid var(--line);min-width:0}
+.sca-p{display:flex;gap:4px;flex:0 0 auto}.sca-p i{width:34px;height:44px;border-radius:6px;background:#111 center 22%/cover;border:1px solid}.sca-p i.g{filter:grayscale(1) brightness(.55)}
+.sca-t{min-width:0;display:flex;flex-direction:column}.sca-t b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sca-t small{color:var(--mut);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:759px){.seh{grid-template-columns:1fr;padding:20px;min-height:0}.seh-f{width:auto;height:180px;order:-1}.sef{width:100px;margin:0 -16px}
+ .ser{grid-template-columns:auto 1fr;gap:16px;padding:16px}.ser-r{grid-column:1/-1;order:3}.crr{grid-template-columns:22px 80px 1fr 56px}.ser-ring{width:92px;height:92px}.ser-n{grid-template-columns:repeat(3,1fr)}}
 </style></head><body>
 <div id="app"><div class="boot"><span class="lseal" aria-hidden="true">C</span><p>Chargement de Casting…</p></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -1943,7 +1963,7 @@ function render(){
  <button class="rnd mbtn ${view=='miss'?'on':''}" id="msb" aria-label="Missions">🎯<span class="ml">Missions</span>${qc?`<span class="bdg">${qc}</span>`:''}</button><button class="avatar" id="av" aria-label="Ton compte">${LOOK.avatar&&BYN[LOOK.avatar]?`<i class="avi" ${avBg(LOOK.avatar)}></i>`:''}${esc(ST.name[0].toUpperCase())}${alertN()?`<span class="bdg">${alertN()}</span>`:''}</button></div></div>
  <div class="wrap" id="v"></div>
  <footer class="sfoot"><div class="wrap"><div class="sf-l"><div class="sf-b"><span class="lseal" aria-hidden="true">C</span><b>CASTING</b></div><p>Jeu de cartes de séries entre nous. Projet fan non officiel.</p><p class="sf-tm">This product uses the TMDB API but is not endorsed or certified by TMDB.</p></div>
- <div class="sf-r"><div><h4>Le jeu</h4>${[['raretes','Raretés'],['regles','Règles'],['wiki','Wiki']].map(([v,l])=>`<button data-iv="${v}">${l}</button>`).join('')}</div><div><h4>Infos</h4>${[['infos','Infos'],['nouv','Nouveautés'],['avis','Avis et bugs']].map(([v,l])=>`<button data-iv="${v}">${l}</button>`).join('')}</div></div></div></footer>
+ <div class="sf-r"><div><h4>Le jeu</h4>${[['raretes','Raretés'],['regles','Règles'],['series','Séries'],['wiki','Wiki']].map(([v,l])=>`<button data-iv="${v}">${l}</button>`).join('')}</div><div><h4>Infos</h4>${[['infos','Infos'],['nouv','Nouveautés'],['avis','Avis et bugs']].map(([v,l])=>`<button data-iv="${v}">${l}</button>`).join('')}</div></div></div></footer>
  <div class="nav"><div class="wrap">${nav('home','🏠','Accueil')}${nav('coll','🗂️','Collection')}
  <div><button class="open-btn" id="ob" aria-label="Ouvrir un booster">🍿${nb>0?`<span class="bd">${nb}</span>`:''}</button><div class="open-lbl">Ouvrir</div></div>
  ${nav('mkt','🏷️','Marché')}${nav('more','⋯','Plus')}</div></div>`;
@@ -1951,7 +1971,7 @@ function render(){
  {const mb=$('.dnav [data-v="more"]');if(mb){mb.classList.add('pmore');mb.innerHTML+='<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
   mb.onclick=e=>{e.stopPropagation();const o=$('#pdrop');if(o){o.remove();mb.classList.remove('open');return}
    const r=mb.getBoundingClientRect(),dd=document.createElement('div');dd.id='pdrop';dd.className='pdrop';dd.style.left=Math.round(r.left)+'px';dd.style.top=Math.round(r.bottom+8)+'px';
-   dd.innerHTML=[['amis','友','Amis','Leurs collections, leurs doubles'],['trades','⇄','Échanges','Tes offres avec tes amis'],['wiki','W','Wiki','Toutes les fiches des persos'],['raretes','R','Raretés','Les six raretés et leurs chances'],['regles','?','Règles','Comment marche le jeu'],['nouv','N','Nouveautés','Ce qui a changé'],['avis','!','Avis et bugs','Une idée, un souci : dis-le']].map(([v,k,t,sub])=>`<button class="pd-it" data-pv="${v}"><span class="pd-k">${k}</span><span class="pd-t"><b>${t}</b><small>${sub}</small></span></button>`).join('');
+   dd.innerHTML=[['amis','友','Amis','Leurs collections, leurs doubles'],['trades','⇄','Échanges','Tes offres avec tes amis'],['series','S','Séries','Chaque série, son casting, ta progression'],['wiki','W','Wiki','Toutes les fiches des persos'],['raretes','R','Raretés','Les six raretés et leurs chances'],['regles','?','Règles','Comment marche le jeu'],['nouv','N','Nouveautés','Ce qui a changé'],['avis','!','Avis et bugs','Une idée, un souci : dis-le']].map(([v,k,t,sub])=>`<button class="pd-it" data-pv="${v}"><span class="pd-k">${k}</span><span class="pd-t"><b>${t}</b><small>${sub}</small></span></button>`).join('');
    document.body.append(dd);mb.classList.add('open');
    dd.querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>{dd.remove();view=b.dataset.pv;render();scrollTo(0,0)});
    setTimeout(()=>document.addEventListener('click',function cl(ev){if(!dd.contains(ev.target)){dd.remove();mb.classList.remove('open')}document.removeEventListener('click',cl)}),0)}}}
@@ -1973,7 +1993,7 @@ function render(){
   dd.querySelector('[data-lo]').onclick=async()=>{dd.remove();await sb.auth.signOut();ST=null;render()};
   setTimeout(()=>document.addEventListener('click',function cl(ev){if(!dd.contains(ev.target))dd.remove();document.removeEventListener('click',cl)}),0)};
  $$('[data-iv]').forEach(b=>b.onclick=()=>{view=b.dataset.iv;render();scrollTo(0,0)});
- ({home,coll,mkt,more,miss,boost,wiki,raretes,regles,infos,nouv,jouer,avis,amis,prof,trades})[view]();
+ ({home,coll,mkt,more,miss,boost,wiki,raretes,regles,infos,nouv,jouer,avis,amis,prof,trades,series,serie})[view]();
  tickT=setInterval(tick,1000)}
 /* les minuteurs suivent l'heure réelle (et non un compteur d'une seconde) : justes même après une mise en veille */
 let CLK={st:null,at:0,mid:0},RFB=false,RFT=0,RDT=false;const LIVE=()=>['home','boost','miss'].includes(view),redraw=()=>{const y=scrollY;render();scrollTo(0,y)};
@@ -2658,6 +2678,7 @@ const NEWS=[
   ['n','Recyclage : « Recycler seulement un nombre de cartes », rareté par rareté.'],
   ['a','Accueil : « Ta journée » tient en une seule barre.'],
   ['n','Profil : « Personnaliser ». Choisis ta photo parmi les persos de tes cartes, la bannière d’un album que tu as complété, et jusqu’à 6 univers à montrer, dans ton ordre.'],
+  ['n','Séries : chaque série a sa page (Plus → Séries) avec tous ses persos, sa progression par rareté, son casting et un bouton pour ajouter les manquantes à tes envies.'],
   ['n','Accueil : bannière limitée Friends jusqu’au 15 janvier. Sur chaque Épique, Légendaire ou Mythique, 1 chance sur 2 que ce soit une vedette de la série. 10 ouvertures par jour, 🍿 225 le booster.'],
   ['n','Échanges : chaque carte dit si c’est ton seul exemplaire, s’il te manque, si tu l’as déjà ou s’il lui manque, et la fenêtre dit si les raretés se valent.']]},
  {d:'26 décembre 2026',t:'Mise à jour 1.4.1',l:[
@@ -2854,7 +2875,7 @@ async function prof(){
  ${TABS.length?`<div class="ptabs">${TABS.map(([k,l])=>`<button class="${PT==k?'on':''}" data-pt="${k}">${l}</button>`).join('')}</div><div id="ptv"></div>`:me?'':`<div class="plock"><b>Collection privée</b>Deviens ami avec ${esc(P.name)} pour voir sa collection, ses envies et ses doubles.</div>`}`;
  bindRows($('#v'),()=>{PRF=null;prof()});
  {const lk=$('[data-look]');if(lk)lk.onclick=()=>lookDlg()}
- $$('[data-uv]').forEach(b=>b.onclick=()=>{const s=b.dataset.uv;if(me){Object.assign(F,{show:s,mode:'cards',own:'all',n:60,q:'',r:''});view='coll';render();scrollTo(0,0)}else{PT='coll';PQ2={q:s,r:'',own:'all',n:60};$$('[data-pt]').forEach(x=>x.classList.toggle('on',x.dataset.pt=='coll'));ptab();$('.ptabs')?.scrollIntoView({behavior:'smooth'})}});
+ $$('[data-uv]').forEach(b=>b.onclick=()=>{const s=b.dataset.uv;if(me){goSerie(s)}else{PT='coll';PQ2={q:s,r:'',own:'all',n:60};$$('[data-pt]').forEach(x=>x.classList.toggle('on',x.dataset.pt=='coll'));ptab();$('.ptabs')?.scrollIntoView({behavior:'smooth'})}});
  $$('#v [data-pv]').forEach(b=>b.onclick=()=>{view=b.dataset.pv;render();scrollTo(0,0)});
  $$('[data-pt]').forEach(b=>b.onclick=()=>{PT=b.dataset.pt;PQ2.n=60;$$('[data-pt]').forEach(x=>x.classList.toggle('on',x==b));ptab()});
  const vi=$('.vit');if(vi)vi.querySelectorAll('.cw[data-n]').forEach(e=>e.onclick=()=>detail(+e.dataset.n));
@@ -3048,5 +3069,44 @@ function lookDlg(){
   if('lmore' in D){S.n+=90;return draw()}
   if('save' in D){b.disabled=true;try{const x=await rpc('set_look',{p_avatar:S.avatar,p_banner:S.banner,p_shows:S.shows});LOOK={avatar:x.avatar??null,banner:x.banner??null,shows:x.shows||[]};close();toast('Profil enregistré');PRF=null;render()}catch(er){b.disabled=false;toast(/set_look|function|schema cache/.test(er.message)?SQL38:er.message)}}};
  draw();document.body.append(d)}
+/* ---------- Kyara 3.0 : une page par série (casting, raretés, ta progression), tirée de nos propres données ---------- */
+let SHW='',SQ={q:'',s:'p',n:60};
+function goSerie(s){SHW=s;view='serie';render();scrollTo(0,0)}
+function series(){const inv=ST.inv,M=albumsOf(inv),q=norm(SQ.q).trim();
+ let L=[...M.entries()].map(([s,a])=>({s,...a,p:a.o/a.t})).filter(x=>!q||norm(x.s).includes(q));
+ L.sort(SQ.s=='a'?(a,b)=>a.s.localeCompare(b.s):SQ.s=='t'?(a,b)=>b.t-a.t||a.s.localeCompare(b.s):(a,b)=>b.p-a.p||b.o-a.o||a.s.localeCompare(b.s));
+ const done=[...M.values()].filter(a=>a.o==a.t).length;
+ $('#v').innerHTML=`<div class="sec"><div class="eyebrow">${M.size} séries · ${done} complète${done>1?'s':''}</div><h1 class="kwh1">Les séries</h1><p class="mut" style="margin:6px 0 0">Chaque série a sa page : son casting, ses raretés, ce qu’il te manque.</p></div>
+ <div class="srbar"><label class="csr"><span aria-hidden="true">⌕</span><input id="srq" placeholder="Rechercher une série…" value="${esc(SQ.q)}"></label>
+  <div class="tdtabs srs">${[['p','Ma progression'],['a','A à Z'],['t','Plus de persos']].map(([k,l])=>`<button class="${SQ.s==k?'on':''}" data-ss="${k}">${l}</button>`).join('')}</div></div>
+ <div class="albs" id="srl">${L.slice(0,SQ.n).map(x=>{const pv=x.cs.slice().sort((a,b)=>rankOf(b)-rankOf(a)||a.n-b.n).slice(0,5);
+  return `<button class="alb ${x.o==x.t?'full':''}" data-se="${esc(x.s)}"><span class="apv">${pv.map(c=>inv[c.n]?`<i style="background-image:url('${imgUrl(c)}');border-color:${RC[c.r]}"></i>`:`<i class="g" style="background-image:url('${imgUrl(c)}')"></i>`).join('')}</span><b>${esc(x.s)}</b><span class="cbar"><i style="width:${x.p*100}%"></i></span><span class="ar"><span>${x.o} / ${x.t}</span><span>${x.o==x.t?'Complète ✓':Math.round(x.p*100)+' %'}</span></span></button>`}).join('')||'<p class="mut">Aucune série ne correspond.</p>'}</div>${L.length>SQ.n?`<br><button class="btn g" id="srm">Afficher plus · ${L.length-SQ.n}</button>`:''}`;
+ const sm=$('#srm');if(sm)sm.onclick=()=>{SQ.n+=60;series()};
+ const i=$('#srq');i.oninput=()=>{SQ.q=i.value;SQ.n=60;const p=i.selectionStart;series();const j=$('#srq');j.focus();j.setSelectionRange(p,p)};
+ $$('[data-ss]').forEach(b=>b.onclick=()=>{SQ.s=b.dataset.ss;series()});
+ $$('[data-se]').forEach(b=>b.onclick=()=>goSerie(b.dataset.se))}
+function serie(){const s=SHW,inv=ST.inv,cs=CARDS.filter(c=>c.show==s).sort((a,b)=>rankOf(b)-rankOf(a)||a.n-b.n);
+ if(!cs.length){view='series';return series()}
+ const o=cs.filter(c=>inv[c.n]).length,t=cs.length,pc=o/t,G={};cs.forEach(c=>(c.g||[]).forEach(g=>G[g]=(G[g]||0)+1));
+ const gs=Object.entries(G).sort((a,b)=>b[1]-a[1]).map(([g])=>g),g0=gs[0]||null,hero=cs[0],dup=cs.reduce((a,c)=>a+Math.max(0,(inv[c.n]||0)-1),0);
+ const A={};cs.forEach(c=>{if(c.act)(A[c.act]=A[c.act]||[]).push(c)});const acts=Object.entries(A).sort((a,b)=>rankOf(b[1][0])-rankOf(a[1][0])||a[0].localeCompare(b[0]));
+ const miss=cs.filter(c=>!inv[c.n]),wl=miss.filter(c=>!WISH.has(c.n));
+ $('#v').innerHTML=`<button class="lnk sback" data-back>← Toutes les séries</button>
+ <div class="seh" style="--bn:url('${imgUrl(hero)}')"><div class="seh-t"><div class="eyebrow">${gs.slice(0,3).map(fr).join(' · ')||'Série'}</div><h1>${esc(s)}</h1>
+  <p class="mut">${t} persos · ${acts.length} acteur${acts.length>1?'s':''} et actrice${acts.length>1?'s':''} · ${cs.filter(c=>c.r=='M').length} Mythique${cs.filter(c=>c.r=='M').length>1?'s':''}</p>
+  <div class="bts"><button class="cta" data-sc>Voir dans ma collection</button>${g0?`<button class="btn2" data-sb>Booster ${esc(fr(g0))}</button>`:''}${wl.length?`<button class="btn2" data-sw>♥ Les ${wl.length} manquante${wl.length>1?'s':''} en envies</button>`:''}</div></div>
+  <div class="seh-f">${cs.slice(0,3).map((c,k)=>`<div class="sef ${inv[c.n]?'':'g'}" style="--k:${k-1}">${card(c)}</div>`).join('')}</div></div>
+ <div class="ser"><div class="ser-ring"><svg viewBox="0 0 100 100"><circle r="42" cx="50" cy="50" fill="none" stroke="#ffffff14" stroke-width="7"/><circle r="42" cx="50" cy="50" fill="none" stroke="var(--yel)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${2*Math.PI*42*pc} 999"/></svg><span><b>${Math.round(pc*100)}%</b><small>${o} / ${t}</small></span></div>
+  <div class="ser-r">${[...ORD].reverse().map(r=>{const X=cs.filter(c=>c.r==r);if(!X.length)return '';const k=X.filter(c=>inv[c.n]).length;return `<div class="crr"><span class="rdot" style="background:${RC[r]}">${r}</span><b>${RN[r]}</b><span class="cbar"><i style="width:${k/X.length*100}%;background:${RC[r]}"></i></span><span class="mono">${k} / ${X.length}</span></div>`}).join('')}</div>
+  <div class="ser-n"><div><b class="mono">${miss.length}</b><small>à trouver</small></div><div><b class="mono">${dup}</b><small>doublon${dup>1?'s':''}</small></div><div><b class="mono">${miss.filter(c=>WISH.has(c.n)).length}</b><small>dans tes envies</small></div></div></div>
+ <div class="sec"><div class="eyebrow">${o} sur ${t}</div><h2>Les persos</h2></div>
+ <div class="grid" id="seg">${cs.map(c=>inv[c.n]?`<div class="cw" data-n="${c.n}">${card(c,{q:inv[c.n]})}</div>`:`<button class="miss mimg" data-ln="${c.n}" style="--c:${RC[c.r]}" aria-label="${esc(c.name)}, ${RN[c.r]}, pas encore trouvée"><span class="mi">${pic(c)}</span><span class="mr">${c.r}</span>${WISH.has(c.n)?'<i class="whr" title="Dans tes envies">♥</i>':''}<span class="mt"><b>${esc(c.name)}</b><span class="mono">#${pad(c.n)}</span><em>${RN[c.r]}</em></span></button>`).join('')}</div>
+ ${acts.length?`<div class="sec"><div class="eyebrow">Joué par</div><h2>Le casting</h2></div><div class="sca">${acts.map(([a,X])=>`<div class="sca-r"><span class="sca-p">${X.slice(0,3).map(c=>`<i class="${inv[c.n]?'':'g'}" style="background-image:url('${imgUrl(c)}');border-color:${RC[c.r]}"></i>`).join('')}</span><span class="sca-t"><b>${esc(a)}</b><small>${X.map(c=>esc(c.name)).join(', ')}</small></span></div>`).join('')}</div>`:''}`;
+ $('[data-back]').onclick=()=>{view='series';render();scrollTo(0,0)};
+ $('[data-sc]').onclick=()=>{Object.assign(F,{show:s,mode:'cards',own:'all',n:60,q:'',r:''});view='coll';render();scrollTo(0,0)};
+ const sb=$('[data-sb]');if(sb)sb.onclick=()=>packScreen(freeTot()>0?'free':'paid',g0);
+ const sw=$('[data-sw]');if(sw)sw.onclick=async()=>{const room=(CFG.wish_max||200)-WISH.size,add=wl.slice(0,Math.max(0,room)).map(c=>c.n);if(!add.length)return toast('Ta liste d’envies est pleine');sw.disabled=true;
+  try{await rpc('set_wishes',{cards:add,on_:true});add.forEach(n=>WISH.add(n));toast(add.length+' envie'+(add.length>1?'s':'')+' ajoutée'+(add.length>1?'s':''));serie()}catch(e){sw.disabled=false;toast(e.message)}};
+ $$('#seg .cw').forEach(e=>e.onclick=()=>detail(+e.dataset.n));$$('#seg [data-ln]').forEach(b=>b.onclick=()=>lockedPage(+b.dataset.ln))}
 init();
 </script></body></html>
