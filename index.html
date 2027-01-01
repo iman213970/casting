@@ -1646,6 +1646,58 @@ html.busy #app *,html.busy #app *::before,html.busy #app *::after{animation-play
 /* chargement / serveur injoignable */
 .boot{min-height:90vh;min-height:90dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
 .boot p{margin:0;color:var(--mut);max-width:34ch}.boot .btn{width:auto;padding:12px 26px}
+
+/* ===== Kyara 3.0 (relevé 2027-01-01) : collection, recyclage au nombre, « Ta journée » ===== */
+/* 1) cartes manquantes : image et nom en gris (plus de « ? ») */
+.miss.mimg{border-style:solid;border-color:#2a2731;padding:0;overflow:hidden;justify-content:flex-end;gap:0;background:#0e0d12}
+.miss.mimg .mi{position:absolute;inset:0;overflow:hidden}.miss.mimg .mi img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.42) contrast(.95);transition:filter .2s}
+.miss.mimg:hover .mi img{filter:grayscale(1) brightness(.6)}
+.miss.mimg .mt{position:relative;z-index:1;width:100%;padding:28% 8% 8%;background:linear-gradient(#0000,#0b0a0fee 55%);display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left}
+.miss.mimg .mt b{font:800 13px/1.15 Unbounded,'Zen Kaku Gothic New',sans-serif;color:#8d8896;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.miss.mimg .mt span{font:600 10px 'JetBrains Mono',monospace;color:#5d5966}.miss.mimg .mt em{font-size:11px}
+.miss.mimg .mr{position:absolute;top:7px;left:8px;z-index:1;width:20px;height:20px;border-radius:50%;background:color-mix(in srgb,var(--c) 30%,#0b0a0f);color:var(--c);font:800 10px/20px 'JetBrains Mono',monospace;text-align:center;border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.apv i.g{background-size:cover;background-position:50% 20%;filter:grayscale(1) brightness(.45);border-color:#2a2731}
+/* 2) en-tête de la collection : anneau par rareté, albums complets, tableau par rareté */
+.chd2{display:grid;grid-template-columns:1fr;gap:16px;margin:22px 0 18px;padding:18px;border-radius:20px;background:radial-gradient(120% 140% at 0 0,#ff4b2b14,#0000 55%),var(--panel);border:1px solid var(--line)}
+.chd2 .cpl{display:flex;align-items:center;gap:18px;min-width:0}
+.cpring{position:relative;flex:0 0 auto;width:112px;height:112px}.cpring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.cpring .cpv{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.cpring .cpv b{font:800 19px Unbounded,sans-serif;color:var(--yel)}.cpring .cpv small{font:700 9px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.chd2 .cpt{min-width:0;flex:1}.chd2 .eyebrow{color:var(--acc);font-size:12px;margin-bottom:4px}.chd2 h1{font-size:30px;font-weight:800;margin-bottom:10px}
+.cnums{display:flex;flex-wrap:wrap;gap:6px 22px}.cnums div{min-width:0}.cnums small{display:block;font:700 10px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.cnums b{font:800 20px Unbounded,sans-serif;white-space:nowrap}.cnums b span{font-size:.62em;color:var(--mut);font-weight:600}.cnums b.y{color:var(--yel)}
+.crt{display:grid;gap:7px;padding:12px 14px;border-radius:14px;background:#0b0b10aa;border:1px solid var(--line)}
+.crt .rr{display:grid;grid-template-columns:22px 92px 1fr auto;align-items:center;gap:10px;font-size:13px}
+.crt .rr i{width:22px;height:22px;border-radius:50%;background:var(--c);color:#14101a;font:800 10px/22px 'JetBrains Mono',monospace;text-align:center;font-style:normal}
+.crt .rr .bar{height:5px;border-radius:9px;background:#ffffff14;overflow:hidden}.crt .rr .bar u{display:block;height:100%;background:var(--c);border-radius:9px}
+.crt .rr span.mono{font-size:12px;color:var(--mut);white-space:nowrap}.crt .rr span.mono b{color:var(--fg)}
+.chd2 .seg{justify-self:start}
+@media (max-width:599px){.chd2{padding:14px}.chd2 .cpl{gap:14px}.cpring{width:88px;height:88px}.cpring .cpv b{font-size:13px}.cpring .cpv small{font-size:7px;letter-spacing:.04em}.chd2 h1{font-size:24px;margin-bottom:6px}.cnums{gap:4px 14px}.cnums b{font-size:16px}.crt .rr{grid-template-columns:20px 84px 1fr auto;gap:8px;font-size:12px}}
+@media (min-width:900px){.chd2{grid-template-columns:minmax(0,1fr) 380px;align-items:center;padding:24px 28px;margin:30px 0 20px}.chd2 h1{font-size:44px}.cpring{width:148px;height:148px}.cpring .cpv b{font-size:24px}.chd2 .seg{display:none}}
+/* 3) effacer les filtres, envies en un geste */
+.fbw{display:flex;align-items:center;gap:6px}.fbw .tbb{flex:1}
+.tbx{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--panel);border:1px solid var(--line);color:var(--mut);font-size:13px;margin:0}
+.wall.clr{border-color:#ff4b2b55;color:#ff8a73}
+/* 4) recyclage : choisir combien de cartes partent, rareté par rareté */
+.rcm-n{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 0;font-size:13px;color:#a7a2ad}
+.rcm-n button.lnk2{background:none;border:0;color:var(--yel);font:700 13px 'Zen Kaku Gothic New',sans-serif;text-decoration:underline;padding:0}
+.rcm-q{display:grid;gap:6px;margin-top:8px}
+.rcm-q .qr{display:grid;grid-template-columns:100px 1fr 72px;align-items:center;gap:10px;font-size:13px}
+.rcm-q .qr b{color:var(--c)}.rcm-q input[type=range]{width:100%;accent-color:var(--c)}
+.rcm-q input[type=number]{width:72px;height:32px;border-radius:8px;border:1px solid #ffffff22;background:#0b0a0f;color:var(--fg);padding:0 8px;font:600 13px 'JetBrains Mono',monospace;margin:0}
+/* 7) « Ta journée » : une seule barre de 5 cases, filet de couleur en haut */
+.tjh{font:700 11px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--yel);text-transform:uppercase;margin:22px 0 8px}
+.pls.tj{gap:0;border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden;padding:0}
+.pls.tj .pl{border:0;border-radius:0;background:none;height:auto;min-height:64px;padding:12px 14px;border-top:2px solid color-mix(in srgb,var(--c) 70%,transparent);position:relative;flex:0 0 auto}
+.pls.tj .pl+.pl{border-left:1px solid var(--line)}
+.pls.tj .pl.hot{background:color-mix(in srgb,var(--c) 9%,transparent)}
+.pls.tj .pl{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;row-gap:2px;align-items:center;white-space:normal}
+.pls.tj .pl .ic{grid-row:1/3;width:38px;height:38px;border-radius:50%}
+.pls.tj .pl>span:not(.ic){grid-row:1;grid-column:2;font:700 10px/1.3 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pls.tj .pl>b{grid-row:2;grid-column:2}
+.pls.tj .pl>:nth-child(n+4){grid-column:1/-1;justify-self:start;margin-top:6px}
+.pls.tj .pl b{font-size:18px}
+@media (min-width:900px){.pls.tj .pl{flex:1 1 0}}
+@media (max-width:899px){.pls.tj{overflow-x:auto}.pls.tj .pl{min-width:190px}}
 </style></head><body>
 <div id="app"><div class="boot"><span class="lseal" aria-hidden="true">C</span><p>Chargement de Casting…</p></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -1906,7 +1958,7 @@ function home(){
  $('#v').innerHTML=`<div class="hb" id="hb">${slides.map((x,i)=>`<div class="hs ${i==hbI?'on':''}" style="--hc:${x.c}"><span class="hwm">${esc(x.w)}</span><div><div class="eyebrow">${x.eb}</div><h1>${esc(x.t)}</h1><p class="mut" style="margin:0">${x.d}</p>
   <div class="bts"><button class="cta" data-hgo="${i}" ${x.ok?'':'disabled'}>${x.b1}${x.n?`<span class="cn">${x.n}</span>`:''}</button><button class="btn2" data-hsee="${i}">Voir le booster</button></div></div>
   <div class="hfan">${x.fan.map((c,k)=>`<div class="hf" style="--k:${k-1}">${card(c)}</div>`).join('')}</div></div>`).join('')}<div class="dots">${slides.map((x,i)=>`<button class="${i==hbI?'on':''}" data-hd="${i}" aria-label="Bannière ${i+1}"></button>`).join('')}</div></div>
- <div class="pls">${pill('#ff6a4d','▤',`${ST.free}/${ST.free_max}`,ST.free_next==null?'boosters gratuits · stock plein':'boosters gratuits · +1 dans <span data-nxh>'+fmt(ST.free_next)+'</span>','',ST.free>0,'gof')}
+ <div class="tjh">Ta journée</div><div class="pls tj">${pill('#ff6a4d','▤',`${ST.free}/${ST.free_max}`,ST.free_next==null?'boosters gratuits · stock plein':'boosters gratuits · +1 dans <span data-nxh>'+fmt(ST.free_next)+'</span>','',ST.free>0,'gof')}
   ${pill('#3ddc84','✓',`${q.daily_done||0}/${q.daily_total||3}`,'missions du jour','',q.claimable,'gom')}
   ${pill('#a98bff','⟳',`J${q.streak_day||0}/7`,'série de connexion','',q.streak_ready,'gom')}
   ${pill('#f7c61b','✦',gi||'✦',gi?'avant le booster doré':'prochain booster doré','',!gi,'gor')}
@@ -1943,26 +1995,30 @@ function strip(){const q=QS(),gi=goldIn();
  <div class="sc"><b style="color:${RC.M}">${Math.max(0,ST.pity_max-ST.pity)}</b><small>avant Mythique sûre</small></div></div>`}
 function recVal(){return CARDS.reduce((a,c)=>a+Math.max(0,(ST.inv[c.n]||0)-1)*REC[c.r],0)}
 /* recyclage comme Kyara : on choisit les raretés (Mythique décochée d'office), alerte avant de recycler des Légendaires ou Mythiques */
-let RSEL=['C','U','R','E','L'];
+let RSEL=['C','U','R','E','L'],RNUM=null;
 function recPanel(){$('#recm')?.remove();let conf=false;
  const st=()=>{const o={};for(const r of ORD)o[r]={count:0,value:0};for(const c of CARDS){const q=(ST.inv[c.n]||0)-1;if(q>0){o[c.r].count+=q;o[c.r].value+=q*REC[c.r]}}return o};
  const m=document.createElement('div');m.id='recm';m.className='rcm-back';
  const close=()=>{document.removeEventListener('keydown',ek);m.remove()},ek=e=>{if(e.key=='Escape')close()};document.addEventListener('keydown',ek);
  m.onclick=e=>{if(e.target==m)close()};
  const head=`<div class="rcm-head"><h2>♻ Recycler les doublons</h2><button class="rcm-x" type="button" aria-label="Fermer" data-rx>✕</button></div>`;
- const draw=()=>{const o=st(),sel=RSEL.filter(r=>o[r].count>0),n=sel.reduce((a,r)=>a+o[r].count,0),v=sel.reduce((a,r)=>a+o[r].value,0),mm=RSEL.includes('M')?o.M.count:0,l=RSEL.includes('L')?o.L.count:0,warn=mm+l>0;
+ const draw=()=>{const o=st(),k=r=>RNUM?Math.max(0,Math.min(RNUM[r]??o[r].count,o[r].count)):o[r].count,sel=RSEL.filter(r=>o[r].count>0&&k(r)>0),n=sel.reduce((a,r)=>a+k(r),0),v=sel.reduce((a,r)=>a+k(r)*REC[r],0),mm=RSEL.includes('M')?k('M'):0,l=RSEL.includes('L')?k('L'):0,warn=mm+l>0;
   m.innerHTML=`<div class="rcm-box" role="dialog" aria-modal="true" aria-label="Recycler les doublons">${head}<div class="rcm-body">
    <div class="rcm-r" role="group" aria-label="Quelles raretés recycler ? Tu gardes toujours 1 exemplaire de chaque carte.">${['C','U','R','E','L','M'].map(r=>{const on=RSEL.includes(r),c=o[r].count;
     return `<button type="button" class="rcm-c ${on?'on':''}" data-rr="${r}" style="--c:${RC[r]}" ${c?'':'disabled'} aria-pressed="${on}"><b>${on?'♻':'🔒'} ${RN[r]}</b>${c?`<small class="mono">×${c.toLocaleString('fr')} · +${o[r].value.toLocaleString('fr')} 🍿</small><small class="rcm-s">${on?'Recyclées':'Gardées'}</small>`:'<small class="mono">aucun</small>'}</button>`}).join('')}</div>
+   <div class="rcm-n"><span>${RNUM?'Tu choisis combien de doublons partent, rareté par rareté. Ceux qui ont le plus d’exemplaires partent d’abord.':'Tous les doublons des raretés cochées partent.'}</span><button type="button" class="lnk2" data-rnum>${RNUM?'Tout recycler':'Recycler seulement un nombre de cartes'}</button></div>
+   ${RNUM?`<div class="rcm-q">${RSEL.filter(r=>o[r].count>0).sort((a,b)=>ORD.indexOf(a)-ORD.indexOf(b)).map(r=>`<label class="qr" style="--c:${RC[r]}"><b>${RN[r]}</b><input type="range" min="0" max="${o[r].count}" value="${k(r)}" data-rq="${r}" aria-label="Nombre de ${RN[r]} à recycler"><input type="number" min="0" max="${o[r].count}" value="${k(r)}" data-rq="${r}" aria-label="Nombre de ${RN[r]} à recycler"></label>`).join('')}</div>`:''}
    ${warn?`<p class="rcm-warn" role="alert">⚠ Attention : tu vas recycler ${[mm?`${mm} Mythique${mm>1?'s':''}`:'',l?`${l} Légendaire${l>1?'s':''}`:''].filter(Boolean).join(' et ')} en double. Elles seront perdues contre des Popcorns (tu gardes toujours 1 exemplaire de chaque). Pour les garder, clique sur Mythique ou Légendaire pour les décocher.</p>`:''}
    <div class="rcm-a"><button class="rcm-ghost" type="button" data-rx>Annuler</button><button class="rcm-go" type="button" data-rgo ${n?'':'disabled'}>${warn&&conf?'Oui, recycler aussi ces cartes':`Recycler ${n.toLocaleString('fr')} doublon${n>1?'s':''} · +${v.toLocaleString('fr')} 🍿`}</button></div></div></div>`;
   m.querySelectorAll('[data-rx]').forEach(x=>x.onclick=close);
   m.querySelectorAll('[data-rr]').forEach(x=>x.onclick=()=>{const r=x.dataset.rr;conf=false;RSEL=RSEL.includes(r)?RSEL.filter(y=>y!=r):[...RSEL,r];draw()});
+  m.querySelector('[data-rnum]').onclick=()=>{conf=false;RNUM=RNUM?null:{};draw()};
+  m.querySelectorAll('[data-rq]').forEach(x=>{x.oninput=()=>{const r=x.dataset.rq,val=Math.max(0,Math.min(+x.max,Math.floor(+x.value||0)));RNUM[r]=val;m.querySelectorAll(`[data-rq="${r}"]`).forEach(y=>{if(y!=x)y.value=val})};x.onchange=()=>{if(m._dr)return;conf=false;m._dr=1;setTimeout(()=>{draw();m._dr=0},0)}});
   m.querySelector('[data-rgo]').onclick=async e=>{if(warn&&!conf){conf=true;draw();return}e.target.disabled=true;e.target.textContent='Recyclage…';
-   try{const x=await rpc('recycle_rarities',{rars:sel});ST=x.state;topSync();const k=x.n||n,fin=()=>{close();coll()};
+   try{const x=RNUM?await rpc('recycle_counts',{counts:Object.fromEntries(sel.map(r=>[r,k(r)]))}):await rpc('recycle_rarities',{rars:sel});ST=x.state;topSync();const k=x.n||n,fin=()=>{close();coll()};
     m.querySelector('.rcm-body').innerHTML=`<div class="rcm-done"><b class="mono">+${(x.gain||0).toLocaleString('fr')} 🍿</b><span>${k.toLocaleString('fr')} doublon${k>1?'s':''} recyclé${k>1?'s':''}. Popcorns récupérés.</span><button class="rcm-ghost" type="button" data-ok>Fermer</button></div>`;
     SFX.rar&&SFX.rar('R');m.querySelector('[data-ok]').onclick=()=>fin();m.querySelector('[data-rx]').onclick=()=>fin();m.onclick=e=>{if(e.target==m)fin()}}
-   catch(err){toast(/recycle_rarities|function/i.test(err.message)?'Lance 15_recyclage.sql dans Supabase pour recycler par rareté':err.message);draw()}}};
+   catch(err){toast(/recycle_counts/i.test(err.message)?'Lance 37_recyclage_nombre.sql dans Supabase pour choisir le nombre':/recycle_rarities|function/i.test(err.message)?'Lance 15_recyclage.sql dans Supabase pour recycler par rareté':err.message);draw()}}};
  document.body.append(m);draw()}
 async function recycleAll(){try{const x=await rpc('recycle');ST=x.state;toast('+'+x.gain+' 🍿');render()}catch(e){toast(e.message)}}
 /* ---------- paquets : pochette (genres), enveloppe (pack du jour) ---------- */
@@ -2280,7 +2336,7 @@ function reveal(d,r,kind,g,qty){
    pxBurst(x,y,{count:N,colors:cols,speed:[120,260+k*110],size:[1.5,3+k*.6],life:[.6,1.2+k*.2]});
    if(k>=3)pxBurst(x,y,{count:N/3|0,colors:cols,shape:'star',speed:[60,300],size:[3,6],life:[.9,1.8],drag:2.4});
    if(k>=4)pxBurst(x,y,{count:40,colors:cols,shape:'streak',speed:[700,1300],size:[2,4],life:[.4,.8],drag:3})};
-  const ring=(c,e)=>{const y=e.querySelector('.cring');if(!y)return;y.style.setProperty('--c',rcol(c.r));y.classList.remove('on');void y.offsetWidth;y.classList.add('on')};
+  const ring=(c,e)=>{const y=e.querySelector('.cpring');if(!y)return;y.style.setProperty('--c',rcol(c.r));y.classList.remove('on');void y.offsetWidth;y.classList.add('on')};
   const glow=c=>{const y=$('#rg2');if(!y)return;const on=c&&(c.r=='L'||c.r=='M');y.classList.toggle('on',!!on);y.classList.toggle('rbw',!!c&&c.r=='M');if(on)y.style.setProperty('--glow',RC[c.r])};
   const rays=c=>{const y=$('#ry');if(!y)return;y.style.setProperty('--c',RC[c.r]);y.classList.toggle('rbw',c.r=='M');y.classList.remove('on');void y.offsetWidth;y.classList.add('on')};
   const banner=c=>{const e=document.createElement('div');e.className='rbn'+(c.r=='M'?' m':'');e.style.setProperty('--c',RC[c.r]);e.textContent=RN[c.r].toUpperCase();d.append(e);setTimeout(()=>e.remove(),2000)};
@@ -2351,11 +2407,19 @@ function coll(){
  const inv=ST.inv,tot=CARDS.length,own=CARDS.reduce((a,c)=>a+(inv[c.n]?1:0),0),dups=Object.values(inv).reduce((a,q)=>a+Math.max(0,q-1),0),pc=own/tot*100,rv=recVal();
  const nf=(F.g?1:0)+(F.show?1:0)+(F.own!='own'?1:0)+(F.sort!='r'?1:0)+(F.r&&!wide()?1:0);
  const seg=cls=>`<div class="seg ${cls}">${[['cards','Cartes'],['albums','Albums']].map(([k,l])=>`<button class="${F.mode==k?'on':''}" data-m="${k}">${l}</button>`).join('')}</div>`;
- $('#v').innerHTML=`<div class="chd"><div><div class="eyebrow">Album · ta collection</div><h1>Ma collection</h1></div>${seg('')}
-  <div class="cst"><div><b>${own.toLocaleString('fr')}<span>/${tot.toLocaleString('fr')}</span></b><small>cartes uniques</small></div><div><b class="acc">${pc.toFixed(1).replace('.',',')} %</b><small>complétion</small><span class="cbar"><i style="width:${pc}%"></i></span></div><div><b>${dups.toLocaleString('fr')}</b><small>doublons</small></div></div></div>
+ const byR={},shw=new Map();for(const r of ORD)byR[r]={o:0,t:0};for(const c of CARDS){byR[c.r].t++;if(inv[c.n])byR[c.r].o++;const a=shw.get(c.show)||[0,0];a[0]++;if(inv[c.n])a[1]++;shw.set(c.show,a)}
+ const albF=[...shw.values()].filter(a=>a[0]==a[1]).length;
+ // anneau : un arc par rareté (longueur = part du catalogue), rempli selon ce que tu as
+ const ring=(()=>{const R=44,C=2*Math.PI*R,gap=1.6;let off=0,h='';for(const r of [...'CURELM']){const seg=byR[r].t/tot*C;if(seg<=0)continue;const L=Math.max(0,seg-gap),f=byR[r].t?L*byR[r].o/byR[r].t:0;
+   h+=`<circle r="${R}" cx="50" cy="50" fill="none" stroke="${RC[r]}" stroke-opacity=".18" stroke-width="7" stroke-dasharray="${L} ${C-L}" stroke-dashoffset="${-off}"/>`;
+   if(f>0)h+=`<circle r="${R}" cx="50" cy="50" fill="none" stroke="${RC[r]}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${f} ${C-f}" stroke-dashoffset="${-off}"/>`;off+=seg}
+  return `<div class="cpring" aria-hidden="true"><svg viewBox="0 0 100 100"><circle r="34" cx="50" cy="50" fill="none" stroke="#ffffff10" stroke-width="2"/><circle r="34" cx="50" cy="50" fill="none" stroke="var(--yel)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="${2*Math.PI*34*pc/100} 999"/>${h}</svg><div class="cpv"><b>${pc.toFixed(1).replace('.',',')} %</b><small>complétion</small></div></div>`})();
+ $('#v').innerHTML=`<div class="chd2"><div class="cpl">${ring}<div class="cpt"><div class="eyebrow">Album · ta collection</div><h1>Ma collection</h1>
+  <div class="cnums"><div><small>cartes uniques</small><b class="y">${own.toLocaleString('fr')}<span> / ${tot.toLocaleString('fr')}</span></b></div><div><small>albums complets</small><b>${albF.toLocaleString('fr')}<span> / ${shw.size.toLocaleString('fr')}</span></b></div><div><small>doublons</small><b>${dups.toLocaleString('fr')}</b></div></div></div></div>
+  <div class="crt">${[...'CURELM'].map(r=>`<div class="rr" style="--c:${RC[r]}"><i>${r}</i><span>${RN[r]}</span><span class="bar"><u style="width:${byR[r].t?byR[r].o/byR[r].t*100:0}%"></u></span><span class="mono"><b>${byR[r].o.toLocaleString('fr')}</b> / ${byR[r].t.toLocaleString('fr')}</span></div>`).join('')}</div>${seg('')}</div>
   <div class="ctb"><label class="csr"><span aria-hidden="true">⌕</span><input id="q" placeholder="Rechercher un perso ou une série…" value="${esc(F.q)}"><button class="qhelp" type="button" aria-label="Aide de la recherche">i<span class="qtip" role="tooltip"><b>Rechercher</b>Un nom de perso ou de série, même incomplet.<br><code>#123</code> pour une carte par son numéro.</span></button></label>
    <div class="rch"><button class="rall ${!F.r?'on':''}" data-r="">Toutes</button>${[...'CURELM'].map(r=>`<button class="rdot ${F.r==r?'on':''}" data-r="${r}" style="--c:${RC[r]}" title="${RN[r]}">${r}</button>`).join('')}</div>
-   <button class="tbb" id="flt">Filtres${nf?`<span class="nb2">${nf}</span>`:''}</button>
+   <span class="fbw"><button class="tbb" id="flt">Filtres${nf?`<span class="nb2">${nf}</span>`:''}</button>${nf||F.q||F.r?'<button class="tbx" id="fclr" title="Effacer les filtres" aria-label="Effacer les filtres">✕</button>':''}</span>
    <button class="tbb rcy" id="rcb" title="Recycler les doublons" aria-label="Recycler les doublons">♻${dups?`<span class="nb3">${dups>99?'99+':dups}</span>`:''}</button>${seg('tb')}
    <div class="fpop" id="fpop" hidden></div></div>
   <div class="ccount mono" id="cnt"></div><div id="gr"></div><div class="gm" id="gm"></div>`;
@@ -2364,6 +2428,7 @@ function coll(){
  $$('[data-m]').forEach(b=>b.onclick=()=>{F.mode=b.dataset.m;coll()});
  $('#rcb').onclick=()=>{if(!recVal())return toast('Aucun doublon à recycler');recPanel()};
  $('#flt').onclick=e=>{e.stopPropagation();filterPop()};
+ {const x=$('#fclr');if(x)x.onclick=()=>{Object.assign(F,{q:'',r:'',g:'',show:'',own:'own',sort:'r',n:60});coll()}}
  list()}
 function filterPop(){const P=$('#fpop');if(!P.hidden){P.hidden=true;const s=$('.fsh');if(s)s.remove();return}
  const D={...F},shows=[...new Set(CARDS.map(c=>c.show))].sort((a,b)=>a.localeCompare(b));
@@ -2374,7 +2439,7 @@ function filterPop(){const P=$('#fpop');if(!P.hidden){P.hidden=true;const s=$('.
  const draw=()=>{P.innerHTML=`<div class="fcols">
   <div><h4>Univers</h4><select class="sel" id="fg2"><option value="">Tous les genres</option>${ST.themes.map(g=>`<option value="${g}" ${D.g==g?'selected':''}>${fr(g)}</option>`).join('')}</select><select class="sel" id="fs3"><option value="">Toutes les séries</option>${shows.map(s=>`<option ${D.show==s?'selected':''}>${esc(s)}</option>`).join('')}</select></div>
   <div><h4>Cartes</h4><select class="sel" id="fo2">${[['all','Toutes'],['own','Possédées'],['miss','Manquantes'],['dup','Doublons'],['wish',`Mes envies (${WISH.size})`]].map(([k,l])=>`<option value="${k}" ${D.own==k?'selected':''}>${l}</option>`).join('')}</select></div>
-  <div><h4>Tri</h4><select class="sel" id="fs2">${[['n','Numéro'],['r','Rareté'],['a','Nom'],['s','Série']].map(([k,l])=>`<option value="${k}" ${D.sort==k?'selected':''}>${l}</option>`).join('')}</select></div>
+  <div><h4>Tri</h4><select class="sel" id="fs2">${[['n','Numéro'],['r','Rareté'],['q','Plus d’exemplaires'],['a','Nom'],['s','Série']].map(([k,l])=>`<option value="${k}" ${D.sort==k?'selected':''}>${l}</option>`).join('')}</select></div>
   ${wide()?'':`<div><h4>Rareté</h4>${opt('fr','','Toutes',D.r)}${[...'MLEURC'].map(r=>opt('fr',r,`<i class="d"></i>${RN[r]}`,D.r,`style="--c:${RC[r]}"`)).join('')}</div>`}</div>
   <div class="fbt"><button class="btn g" id="frs">Réinitialiser</button><button class="btn a" id="fap">Appliquer</button></div>`;
   $('#fg2').onchange=e=>D.g=e.target.value;$('#fs3').onchange=e=>D.show=e.target.value;
@@ -2389,15 +2454,21 @@ function list(){
  const base=L;
  if(F.mode=='albums')return albums(base);
  if(F.own=='own')L=L.filter(c=>o(c));if(F.own=='miss')L=L.filter(c=>!o(c));if(F.own=='dup')L=L.filter(c=>o(c)>1);if(F.own=='wish')L=L.filter(c=>WISH.has(c.n)&&!o(c));
- const so={r:(a,b)=>ORD.indexOf(b.r)-ORD.indexOf(a.r)||a.n-b.n,n:(a,b)=>a.n-b.n,a:(a,b)=>a.name.localeCompare(b.name),s:(a,b)=>a.show.localeCompare(b.show)||a.n-b.n}[F.sort]||((a,b)=>a.n-b.n);
+ const so={q:(a,b)=>o(b)-o(a)||ORD.indexOf(b.r)-ORD.indexOf(a.r)||a.n-b.n,r:(a,b)=>ORD.indexOf(b.r)-ORD.indexOf(a.r)||a.n-b.n,n:(a,b)=>a.n-b.n,a:(a,b)=>a.name.localeCompare(b.name),s:(a,b)=>a.show.localeCompare(b.show)||a.n-b.n}[F.sort]||((a,b)=>a.n-b.n);
  L=L.slice().sort(so);
  const ob=base.filter(o).length;
  $('#cnt').textContent=`${L.length.toLocaleString('fr')} carte${L.length>1?'s':''} · ${{all:'toutes',own:'possédées',miss:'manquantes',dup:'en double',wish:'dans tes envies'}[F.own]}`+(base.length!=CARDS.length?` · ${ob.toLocaleString('fr')} / ${base.length.toLocaleString('fr')} possédées dans cette sélection`:'');
  if(!L.length&&F.own=='own'&&!q&&!F.r&&!F.g&&!F.show){$('#gr').className='cgrid';$('#gr').innerHTML='<div class="cempty"><b>Ta collection est vide</b><p class="mut">Ouvre un booster pour obtenir tes premières cartes.</p><button class="btn y" id="cgo">Ouvrir un booster</button></div>';$('#gm').innerHTML='';$('#cgo').onclick=()=>{view='home';render()};return}
+ if(F.own=='wish'&&WISH.size){$('#cnt').insertAdjacentHTML('beforeend',` <button class="wall clr" id="wclr">Vider ma liste d’envies (${WISH.size})</button>`);
+  $('#wclr').onclick=async e=>{const b=e.currentTarget;if(b.dataset.c!='1'){b.dataset.c='1';b.textContent=`Sûr ? Retirer les ${WISH.size} envies`;return}if(await setWish([...WISH],false))list()}}
+ else if(F.own=='miss'&&!F.show){const mi=L.filter(c=>!WISH.has(c.n)).map(c=>c.n);
+  if(mi.length){const room=Math.max(0,(CFG.wish_max||200)-WISH.size),k=Math.min(room,mi.length);
+   $('#cnt').insertAdjacentHTML('beforeend',` <button class="wall" id="wadd" ${k?'':'disabled'}>${k?`♡ Ajouter ${k<mi.length?`les ${k} premières`:`les ${k}`} à mes envies`:`Liste d’envies pleine (${CFG.wish_max||200})`}</button>`);
+   if(k)$('#wadd').onclick=async()=>{if(await setWish(mi.slice(0,k),true))list()}}}
  if(F.show){const mi=base.filter(c=>!o(c)).map(c=>c.n),allw=mi.length&&mi.every(n=>WISH.has(n));
   if(mi.length){$('#cnt').insertAdjacentHTML('beforeend',` <button class="wall ${allw?'on':''}" id="wall">${allw?`♥ Retirer les ${mi.length} de mes envies`:`♡ Ajouter les ${mi.length} manquante${mi.length>1?'s':''} à mes envies`}</button>`);
    $('#wall').onclick=async()=>{if(await setWish(mi,!allw))list()}}}
- const cell=c=>o(c)?`<div class="gc">${card(c,{q:o(c)})}${o(c)>1?`<div class="val">+${(o(c)-1)*REC[c.r]} 🍿 recyclables</div>`:''}</div>`:`<button class="miss" data-ln="${c.n}" style="--c:${RC[c.r]}">${WISH.has(c.n)?'<i class="whr" title="Dans tes envies">♥</i>':''}<b>?</b><span class="mono">#${pad(c.n)}</span><em>${RN[c.r]}</em></button>`;
+ const cell=c=>o(c)?`<div class="gc">${card(c,{q:o(c)})}${o(c)>1?`<div class="val">+${(o(c)-1)*REC[c.r]} 🍿 recyclables</div>`:''}</div>`:`<button class="miss mimg" data-ln="${c.n}" style="--c:${RC[c.r]}" aria-label="${esc(c.name)}, ${RN[c.r]}, pas encore trouvée"><span class="mi">${pic(c)}</span><span class="mr">${c.r}</span>${WISH.has(c.n)?'<i class="whr" title="Dans tes envies">♥</i>':''}<span class="mt"><b>${esc(c.name)}</b><span class="mono">#${pad(c.n)}</span><em>${RN[c.r]}</em></span></button>`;
  let html='',pr='';
  L.slice(0,F.n).forEach(c=>{html+=cell(c)});
  $('#gr').className='cgrid';$('#gr').innerHTML=html||'<p class="mut" style="grid-column:1/-1">Aucune carte.</p>';
@@ -2407,7 +2478,7 @@ function list(){
  bindCards()}
 function albums(base){
  const M=new Map();base.forEach(c=>{const a=M.get(c.show)||{t:0,o:0,cs:[]};a.t++;if(ST.inv[c.n])a.o++;a.cs.push(c);M.set(c.show,a)});
- const apv=a=>{const L=a.cs.slice().sort((x,y)=>(!!ST.inv[y.n]-!!ST.inv[x.n])||ORD.indexOf(y.r)-ORD.indexOf(x.r)).slice(0,5);return `<span class="apv">${L.map(c=>ST.inv[c.n]?`<i style="background-image:url('${imgUrl(c)}');border-color:${RC[c.r]}"></i>`:'<i class="q">?</i>').join('')}</span>`};
+ const apv=a=>{const L=a.cs.slice().sort((x,y)=>(!!ST.inv[y.n]-!!ST.inv[x.n])||ORD.indexOf(y.r)-ORD.indexOf(x.r)).slice(0,5);return `<span class="apv">${L.map(c=>ST.inv[c.n]?`<i style="background-image:url('${imgUrl(c)}');border-color:${RC[c.r]}"></i>`:`<i class="g" style="background-image:url('${imgUrl(c)}')"></i>`).join('')}</span>`};
  const L=[...M.entries()].sort((a,b)=>(b[1].o/b[1].t)-(a[1].o/a[1].t)||a[0].localeCompare(b[0]));
  const full=L.filter(([,a])=>a.o==a.t).length;
  $('#cnt').textContent=`${L.length.toLocaleString('fr')} séries · ${full} complète${full>1?'s':''}`;
@@ -2537,6 +2608,12 @@ function infos(){const N=CARDS.length.toLocaleString('fr'),shows=new Set(CARDS.m
  <section class="ipan"><h2>Ton compte</h2><p>Tu peux te déconnecter depuis la page <button class="ilnk" data-iv="more">Plus</button>. Pour changer de pseudo ou supprimer ton compte, demande à l’organisatrice.</p></section></div>`;
  $$('#v [data-iv]').forEach(b=>b.onclick=()=>{view=b.dataset.iv;render();scrollTo(0,0)})}
 const NEWS=[
+ {d:'1er janvier 2027',t:'Mise à jour 1.5',l:[
+  ['a','Collection : les cartes qui te manquent montrent leur photo et leur nom en gris. Touche-en une pour l’ouvrir en grand.'],
+  ['a','Collection : un anneau de complétion par rareté, tes albums complets et un tableau de tes cartes par rareté.'],
+  ['n','Collection : tri « Plus d’exemplaires », croix pour effacer les filtres, « Ajouter à mes envies » sur les manquantes affichées, « Vider ma liste d’envies ».'],
+  ['n','Recyclage : « Recycler seulement un nombre de cartes », rareté par rareté.'],
+  ['a','Accueil : « Ta journée » tient en une seule barre.']]},
  {d:'26 décembre 2026',t:'Mise à jour 1.4.1',l:[
   ['n','Gravity Falls : 28 nouveaux persos, dont Bill Cipher en Mythique.'],
   ['n','Les Simpson : 19 nouveaux persos, dont Milhouse, Sideshow Bob, Edna Krabappel et Fat Tony.'],
