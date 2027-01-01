@@ -1698,6 +1698,43 @@ html.busy #app *,html.busy #app *::before,html.busy #app *::after{animation-play
 .pls.tj .pl b{font-size:18px}
 @media (min-width:900px){.pls.tj .pl{flex:1 1 0}}
 @media (max-width:899px){.pls.tj{overflow-x:auto}.pls.tj .pl{min-width:190px}}
+/* ---------- Kyara 3.0 : profil (photo, bannière, univers) et échanges sans mauvaise surprise ---------- */
+.avimg{background-size:cover!important;background-position:50% 22%!important;background-repeat:no-repeat!important;color:transparent!important}
+.avatar .avi{position:absolute;inset:2px;border-radius:50%;background-size:cover;background-position:50% 22%}
+.avb.avimg{display:inline-block}
+.pbn{position:relative;height:150px;border-radius:20px;overflow:hidden;margin:22px 0 -46px;border:1px solid var(--line);background:#111}
+.pbn::before{content:"";position:absolute;inset:-20px;background:var(--bn) center 25%/cover;filter:blur(18px) saturate(1.2) brightness(.55)}
+.pbn::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0b10 0,#0b0b1088 40%,#0000 70%),linear-gradient(0deg,#0b0b10cc,#0000 60%)}
+.pbn-f{position:absolute;right:18px;top:16px;bottom:16px;display:flex;gap:8px;z-index:1}
+.pbn-f span{width:78px;border-radius:10px;background-size:cover;background-position:50% 20%;box-shadow:0 8px 20px #000a;border:1px solid #ffffff2a;transform:translateY(calc(var(--i)*4px)) rotate(calc((var(--i) - 2)*2deg))}
+.pbn-t{position:absolute;left:20px;top:18px;z-index:1}.pbn-t small{display:block;font:700 10px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--yel)}.pbn-t b{font:800 18px Unbounded,sans-serif}
+.pbn+.prh{position:relative;z-index:2;padding-top:0}
+.pbn+.prh .bav{box-shadow:0 0 0 6px var(--bg)}
+@media (max-width:599px){.pbn{height:118px;margin-bottom:14px}.pbn-f span{width:52px}.pbn-f span:nth-child(n+4){display:none}.pbn-t b{font-size:15px}}
+.puv{display:grid;grid-template-columns:1fr;gap:10px}@media (min-width:600px){.puv{grid-template-columns:1fr 1fr}}@media (min-width:900px){.puv{grid-template-columns:repeat(3,1fr)}}
+.lkd{max-width:860px}.lkt{display:flex!important;margin:12px 16px 0}
+.lkbody{flex:1;min-height:0;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px}.lkbody>*{flex-shrink:0}
+.lkp{margin:0;font-size:14px}
+.lkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:12px}
+.lka{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px;border-radius:14px;border:1px solid transparent;min-width:0}
+.lka.on{border-color:var(--grn);background:#3ddc8414}
+.lka .lki,.lka .lkl{width:64px;height:64px;border-radius:50%;background-size:cover;background-position:50% 22%;border:2px solid var(--c,var(--acc))}
+.lka .lkl{display:grid;place-items:center;font:900 26px Unbounded,sans-serif;color:var(--acc);background:var(--panel)}
+.lka small{font-size:11px;color:var(--mut);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lkb,.lku{display:grid;gap:10px}.lku{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.lkr{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;padding:10px 12px;border-radius:14px;background:var(--panel);border:1px solid var(--line);min-width:0}
+.lkr b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lkr.on{border-color:var(--grn);background:#3ddc8414}
+.lkb .lkr{padding:6px;display:block}.lkb .lkr .pbn{margin:0;height:110px}.lkb .lkr>b{display:block;padding:10px}
+.lko{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.lko li{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:#3ddc8414;border:1px solid #3ddc8444}
+.lko li b{font:800 13px 'JetBrains Mono',monospace;color:var(--grn);width:18px}.lko li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lko li button{width:30px;height:30px;border-radius:8px;background:var(--panel);border:1px solid var(--line)}.lko li button[disabled]{opacity:.35}
+.lkw .tdfoot{justify-content:flex-end}
+/* échanges : ce qui colle, avant de proposer */
+.pp.last{background:#ff4b2b1f;color:#ff8a73;border:1px solid #ff4b2b55}.pp.got{background:#3ddc841f;color:var(--grn);border:1px solid #3ddc8455}
+.tdsum .bal{display:inline-block;margin-right:8px;padding:2px 8px;border-radius:99px;font-weight:700}.tdsum .bal.ok{background:#3ddc841f;color:var(--grn)}.tdsum .bal.ko{background:#f7c61b1f;color:var(--yel)}
+.trs .tc{position:relative}.trs .tc .tw{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);z-index:6;font:700 9px 'Zen Kaku Gothic New',sans-serif;white-space:nowrap;padding:1px 6px;border-radius:99px}
+.trs .row{row-gap:16px}
 </style></head><body>
 <div id="app"><div class="boot"><span class="lseal" aria-hidden="true">C</span><p>Chargement de Casting…</p></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -1861,6 +1898,7 @@ let WISH=new Set();
 let FREEC=0;
 let ME=null;
 async function refresh(){const {data:{session}}=await sb.auth.getSession();ST=session?await rpc('my_state'):null;ME=session?session.user.id:null;
+ if(ST)loadLook().then(()=>{const a=$('#av');if(a&&LOOK.avatar&&BYN[LOOK.avatar]&&!a.querySelector('.avi'))a.insertAdjacentHTML('afterbegin',`<i class="avi" ${avBg(LOOK.avatar)}></i>`)});
  if(ST)Promise.all([loadFriends(),loadTradeCount()]).then(()=>{const a=$('#av');if(a){a.querySelector('.bdg')?.remove();if(alertN())a.insertAdjacentHTML('beforeend',`<span class="bdg">${alertN()}</span>`)}});
  if(ST)rpc('my_free_coffret').then(n=>{const was=FREEC;FREEC=+n||0;if(FREEC!=was&&$('#bside'))drawSide()}).catch(()=>{});
  if(ST)await rpc('my_wishes').then(a=>{WISH=new Set(a||[])}).catch(()=>{})}
@@ -1898,7 +1936,7 @@ function render(){
  const dn=(k,l,b)=>`<button class="${view==k||(k=='home'&&view=='boost')?'on':''}" data-v="${k}">${l}${b?`<span class="bdg">${b}</span>`:''}</button>`;
  $('#app').innerHTML=`<div class="top"><div class="wrap"><button class="logo" id="lg" aria-label="Casting, accueil"><span class="lseal" aria-hidden="true">C</span><span class="lword">CASTING</span></button><div class="dnav">${dn('home','Boosters',nb)}${dn('coll','Collection')}${dn('mkt','Marché')}${dn('jouer','Jouer')}${dn('more','Plus')}</div><div class="sp"></div>
  <div class="wal" title="Boosters gratuits et Popcorns">${walHtml()}</div>
- <button class="rnd mbtn ${view=='miss'?'on':''}" id="msb" aria-label="Missions">🎯<span class="ml">Missions</span>${qc?`<span class="bdg">${qc}</span>`:''}</button><button class="avatar" id="av" aria-label="Ton compte">${esc(ST.name[0].toUpperCase())}${alertN()?`<span class="bdg">${alertN()}</span>`:''}</button></div></div>
+ <button class="rnd mbtn ${view=='miss'?'on':''}" id="msb" aria-label="Missions">🎯<span class="ml">Missions</span>${qc?`<span class="bdg">${qc}</span>`:''}</button><button class="avatar" id="av" aria-label="Ton compte">${LOOK.avatar&&BYN[LOOK.avatar]?`<i class="avi" ${avBg(LOOK.avatar)}></i>`:''}${esc(ST.name[0].toUpperCase())}${alertN()?`<span class="bdg">${alertN()}</span>`:''}</button></div></div>
  <div class="wrap" id="v"></div>
  <footer class="sfoot"><div class="wrap"><div class="sf-l"><div class="sf-b"><span class="lseal" aria-hidden="true">C</span><b>CASTING</b></div><p>Jeu de cartes de séries entre nous. Projet fan non officiel.</p><p class="sf-tm">This product uses the TMDB API but is not endorsed or certified by TMDB.</p></div>
  <div class="sf-r"><div><h4>Le jeu</h4>${[['raretes','Raretés'],['regles','Règles'],['wiki','Wiki']].map(([v,l])=>`<button data-iv="${v}">${l}</button>`).join('')}</div><div><h4>Infos</h4>${[['infos','Infos'],['nouv','Nouveautés'],['avis','Avis et bugs']].map(([v,l])=>`<button data-iv="${v}">${l}</button>`).join('')}</div></div></div></footer>
@@ -1917,7 +1955,7 @@ function render(){
  $('#msb').onclick=()=>{view='miss';render();scrollTo(0,0)};$('#ob').onclick=()=>openSheet(freeTot()>0?'free':ST.daily_ready?'daily':'paid');$('#av').onclick=e=>{e.stopPropagation();const o=$('#avdrop');if(o){o.remove();return}$('#pdrop')?.remove();
   const r=$('#av').getBoundingClientRect(),dd=document.createElement('div');dd.id='avdrop';dd.className='pdrop avd';dd.style.right=Math.round(innerWidth-r.right)+'px';dd.style.top=Math.round(r.bottom+8)+'px';
   const nC=Object.keys(ST.inv).length;
-  dd.innerHTML=`<div class="avh"><span class="avb">${esc(ST.name[0].toUpperCase())}</span><b>${esc(ST.name)}</b></div>
+  dd.innerHTML=`<div class="avh">${avSpan('avb',ST.name,LOOK.avatar)}<b>${esc(ST.name)}</b></div>
    <div class="avs"><div><b class="mono">${ST.popcorns.toLocaleString('fr')}</b><small>Popcorns</small></div><div><b class="mono">${nC.toLocaleString('fr')}</b><small>Cartes</small></div><div><b class="mono">${ST.pity}/${ST.pity_max}</b><small>Pitié M</small></div></div>
    <button class="pd-it" data-me><span class="pd-k">☺</span><span class="pd-t"><b>Mon profil</b><small>Ta vitrine et tes chiffres</small></span></button>
    <button class="pd-it" data-pv="amis"><span class="pd-k">友</span><span class="pd-t"><b>Amis</b><small>${frIn()?frIn()+' demande'+(frIn()>1?'s':'')+' en attente':'Leurs collections, leurs doubles'}</small></span>${frIn()?`<span class="pdb">${frIn()}</span>`:''}</button>
@@ -2613,7 +2651,9 @@ const NEWS=[
   ['a','Collection : un anneau de complétion par rareté, tes albums complets et un tableau de tes cartes par rareté.'],
   ['n','Collection : tri « Plus d’exemplaires », croix pour effacer les filtres, « Ajouter à mes envies » sur les manquantes affichées, « Vider ma liste d’envies ».'],
   ['n','Recyclage : « Recycler seulement un nombre de cartes », rareté par rareté.'],
-  ['a','Accueil : « Ta journée » tient en une seule barre.']]},
+  ['a','Accueil : « Ta journée » tient en une seule barre.'],
+  ['n','Profil : « Personnaliser ». Choisis ta photo parmi les persos de tes cartes, la bannière d’un album que tu as complété, et jusqu’à 6 univers à montrer, dans ton ordre.'],
+  ['n','Échanges : chaque carte dit si c’est ton seul exemplaire, s’il te manque, si tu l’as déjà ou s’il lui manque, et la fenêtre dit si les raretés se valent.']]},
  {d:'26 décembre 2026',t:'Mise à jour 1.4.1',l:[
   ['n','Gravity Falls : 28 nouveaux persos, dont Bill Cipher en Mythique.'],
   ['n','Les Simpson : 19 nouveaux persos, dont Milhouse, Sideshow Bob, Edna Krabappel et Fat Tony.'],
@@ -2756,8 +2796,8 @@ const sqlErr=e=>/function|schema cache|does not exist/.test(e.message)?SQL16:e.m
 async function loadFriends(){try{FRD=await rpc('my_friends')}catch(e){FRD=null}return FRD}
 const frIn=()=>FRD&&FRD.incoming?FRD.incoming.length:0;
 function goProfile(id){PUID=id;PRF=null;PT='coll';PQ2={q:'',r:'',own:'all',n:60};PSIDE='cherche';view='prof';render();scrollTo(0,0)}
-const pav=n=>`<span class="pav">${esc((n||'?')[0].toUpperCase())}</span>`;
-function plRow(p,btns){return `<div class="plr">${pav(p.name)}<div class="pnm" data-pg="${p.id}"><b>${esc(p.name)}</b><small>${(+p.uniq||0).toLocaleString('fr')} cartes · ${(+p.renown||0).toLocaleString('fr')} de renommée</small></div><div class="pbt">${btns||''}</div></div>`}
+const pav=(n,a)=>avSpan('pav',n,a);
+function plRow(p,btns){return `<div class="plr">${pav(p.name,p.avatar)}<div class="pnm" data-pg="${p.id}"><b>${esc(p.name)}</b><small>${(+p.uniq||0).toLocaleString('fr')} cartes · ${(+p.renown||0).toLocaleString('fr')} de renommée</small></div><div class="pbt">${btns||''}</div></div>`}
 function bindRows(root,redraw){
  root.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>goProfile(b.dataset.pg));
  const act=async(fn,args,msg)=>{try{FRD=await rpc(fn,args);if(msg)toast(msg);redraw()}catch(e){toast(sqlErr(e))}};
@@ -2796,15 +2836,19 @@ async function prof(){
   try{PRF=await rpc('player_profile',{uid:id})}catch(e){$('#v').innerHTML=`<div class="plock"><b>Profil indisponible</b>${esc(sqlErr(e))}</div>`;return}
   if(view!='prof'||PUID!=id)return}
  const P=PRF,me=P.rel=='moi',inv=P.inv||{},hw=new Set(P.wishes||[]),since=P.since?new Date(P.since).toLocaleDateString('fr',{month:'long',year:'numeric'}):'';
- const relB=me?'<button class="sbtn" data-pv="coll">Ma collection</button>':P.rel=='ami'?`<button class="sbtn a" data-trade2>Proposer un échange</button><button class="sbtn ok" disabled>Ami ✓</button><button class="sbtn" data-frm="${P.id}" data-l="Retirer ?">Retirer</button>`:P.rel=='envoyee'?'<button class="sbtn" disabled>Demande envoyée</button>':P.rel=='recue'?`<button class="sbtn a" data-fok="${P.id}">Accepter</button>`:`<button class="sbtn a" data-fadd="${P.id}">Ajouter en ami</button>`;
+ const relB=me?'<button class="sbtn a" data-look>Personnaliser</button><button class="sbtn" data-pv="coll">Ma collection</button>':P.rel=='ami'?`<button class="sbtn a" data-trade2>Proposer un échange</button><button class="sbtn ok" disabled>Ami ✓</button><button class="sbtn" data-frm="${P.id}" data-l="Retirer ?">Retirer</button>`:P.rel=='envoyee'?'<button class="sbtn" disabled>Demande envoyée</button>':P.rel=='recue'?`<button class="sbtn a" data-fok="${P.id}">Accepter</button>`:`<button class="sbtn a" data-fadd="${P.id}">Ajouter en ami</button>`;
  const top=(P.top||[]).map(n=>BYN[n]).filter(Boolean);
  const TABS=me?[]:P.see?[['coll','Collection'],['envies',`Envies (${hw.size})`],['ech','Échanges']]:[];
- $('#v').innerHTML=`<div class="prh"><span class="bav">${esc(P.name[0].toUpperCase())}</span><div class="pid"><div class="eyebrow">${me?'Ton profil':'Profil'}</div><h1>${esc(P.name)}</h1>${since?`<small>Joue depuis ${since}</small>`:''}</div><div class="pact">${relB}</div></div>
+ const uinv=me?ST.inv:P.see?inv:null;
+ $('#v').innerHTML=`${P.banner?bannerHtml(P.banner):''}<div class="prh">${avSpan('bav',P.name,P.avatar)}<div class="pid"><div class="eyebrow">${me?'Ton profil':'Profil'}</div><h1>${esc(P.name)}</h1>${since?`<small>Joue depuis ${since}</small>`:''}</div><div class="pact">${relB}</div></div>
  <div class="pst"><div><b>${(+P.renown).toLocaleString('fr')}</b><small>Renommée</small></div><div><b>${(+P.uniq).toLocaleString('fr')}<span class="mut" style="font-size:.6em">/${CARDS.length.toLocaleString('fr')}</span></b><small>cartes uniques</small></div><div><b>${(+P.boosters).toLocaleString('fr')}</b><small>boosters ouverts</small></div><div><b>${(+P.friends).toLocaleString('fr')}</b><small>ami${P.friends>1?'s':''}</small></div></div>
  <div class="prr">${[...'MLERUC'].map(r=>`<span title="${RN[r]}"><i style="--c:${RC[r]}">${r}</i>${(P.by_r||{})[r]||0}</span>`).join('')}</div>
  ${top.length?`<div class="sec"><div class="eyebrow">Vitrine</div><h2>${me?'Tes':'Ses'} plus belles cartes</h2></div><div class="vit">${top.map(c=>card(c)).join('')}</div>`:''}
+ ${uinv?univHtml(P,uinv,me):''}
  ${TABS.length?`<div class="ptabs">${TABS.map(([k,l])=>`<button class="${PT==k?'on':''}" data-pt="${k}">${l}</button>`).join('')}</div><div id="ptv"></div>`:me?'':`<div class="plock"><b>Collection privée</b>Deviens ami avec ${esc(P.name)} pour voir sa collection, ses envies et ses doubles.</div>`}`;
  bindRows($('#v'),()=>{PRF=null;prof()});
+ {const lk=$('[data-look]');if(lk)lk.onclick=()=>lookDlg()}
+ $$('[data-uv]').forEach(b=>b.onclick=()=>{const s=b.dataset.uv;if(me){Object.assign(F,{show:s,mode:'cards',own:'all',n:60,q:'',r:''});view='coll';render();scrollTo(0,0)}else{PT='coll';PQ2={q:s,r:'',own:'all',n:60};$$('[data-pt]').forEach(x=>x.classList.toggle('on',x.dataset.pt=='coll'));ptab();$('.ptabs')?.scrollIntoView({behavior:'smooth'})}});
  $$('#v [data-pv]').forEach(b=>b.onclick=()=>{view=b.dataset.pv;render();scrollTo(0,0)});
  $$('[data-pt]').forEach(b=>b.onclick=()=>{PT=b.dataset.pt;PQ2.n=60;$$('[data-pt]').forEach(x=>x.classList.toggle('on',x==b));ptab()});
  const vi=$('.vit');if(vi)vi.querySelectorAll('.cw[data-n]').forEach(e=>e.onclick=()=>detail(+e.dataset.n));
@@ -2868,8 +2912,8 @@ function tradeDlg(P,pre){
   return L.sort((a,b)=>pri(a)-pri(b)||ORD.indexOf(b.r)-ORD.indexOf(a.r)||a.n-b.n)};
  const cnt=(k,n)=>S[k].filter(x=>x==n).length;
  const cell=(k,c)=>{const used=cnt(k,c.n),have=k=='give'?mine(c.n):his(c.n),pl=[];
-  if(k=='give'){pl.push(`<span class="pp ${mine(c.n)>1?'dup':'has'}">Tu l’as ×${mine(c.n)}</span>`);if(hw.has(c.n))pl.push('<span class="pp wsh">♥ Ses envies</span>');else if(!his(c.n))pl.push('<span class="pp no">Il ne l’a pas</span>')}
-  else{pl.push(`<span class="pp ${his(c.n)>1?'dup':'has'}">Il l’a ×${his(c.n)}</span>`);if(WISH.has(c.n))pl.push('<span class="pp wsh">♥ Tes envies</span>');else if(!mine(c.n))pl.push('<span class="pp no">Tu ne l’as pas</span>')}
+  if(k=='give'){pl.push(mine(c.n)>1?`<span class="pp dup">Tu l’as ×${mine(c.n)}</span>`:'<span class="pp last">Seul exemplaire</span>');pl.push(hw.has(c.n)?'<span class="pp wsh">♥ Ses envies</span>':his(c.n)?'<span class="pp no">Il l’a déjà</span>':'<span class="pp got">Il lui manque</span>')}
+  else{pl.push(his(c.n)>1?`<span class="pp dup">Il l’a ×${his(c.n)}</span>`:'<span class="pp last">Son seul exemplaire</span>');pl.push(WISH.has(c.n)&&!mine(c.n)?'<span class="pp wsh">♥ Tes envies</span>':mine(c.n)?`<span class="pp no">Tu l’as déjà${mine(c.n)>1?' ×'+mine(c.n):''}</span>`:'<span class="pp got">Il te manque</span>')}
   return `<div class="${used?'on':''}" data-pk="${k}:${c.n}" title="${used?`Choisie ×${used}`:''}">${card(c,{q:have})}<div class="pps">${pl.join('')}</div></div>`};
  const FK=k=>S[k=='give'?'g':'w'];
  const gridHtml=k=>{const F=FK(k),L=pool(k);return (L.slice(0,F.n).map(c=>cell(k,c)).join('')||`<p class="mut" style="grid-column:1/-1">Aucune carte avec ce filtre.</p>`)+(L.length>F.n?`<button class="btn g" style="grid-column:1/-1" data-more="${k}">Afficher plus · ${L.length-F.n}</button>`:'')};
@@ -2878,6 +2922,8 @@ function tradeDlg(P,pre){
   <div class="tdf"><label class="csr"><span aria-hidden="true">⌕</span><input data-q="${k}" placeholder="Rechercher…" value="${esc(F.q)}"></label><select class="sel" data-f="${k}">${Object.entries(FF).map(([v,l])=>`<option value="${v}" ${F.f==v?'selected':''}>${l}</option>`).join('')}</select>
   <div class="rch"><button class="rall ${!F.r?'on':''}" data-rr="${k}:">Toutes</button>${[...'CURELM'].map(r=>`<button class="rdot ${F.r==r?'on':''}" data-rr="${k}:${r}" style="--c:${RC[r]}">${r}</button>`).join('')}</div></div>
   <div class="tdgrid" data-g="${k}">${gridHtml(k)}</div></div>`};
+ const RVAL={C:1,U:2,R:5,E:15,L:50,M:200},sv=L=>L.reduce((a,n)=>a+(RVAL[BYN[n]?.r]||0),0);
+ const bal=()=>{const a=sv(S.give),b=sv(S.want);if(!a||!b)return '';const r=a/b;return r>=.75&&r<=1.34?'<span class="bal ok">Rareté équivalente ✓</span>':`<span class="bal ko">${r>1?'Tu donnes plus rare':'Tu demandes plus rare'}</span>`};
  const sum=()=>{const g=S.give.length,w=S.want.length,p=+S.pop||0;return `Tu donnes ${g} carte${g>1?'s':''}${S.popDir=='give'&&p?` + ${p} 🍿`:''} · tu demandes ${w} carte${w>1?'s':''}${S.popDir=='want'&&p?` + ${p} 🍿`:''} · l’offre reste 48 h`};
  const Q=s=>d.querySelector(s);
  d.innerHTML=`<div class="tdlg"><div class="tdh"><h2>Échange avec ${esc(P.name)}<small>Choisis ce que tu donnes et ce que tu demandes, ${MX} cartes max de chaque côté.</small></h2><button class="tdx" data-x aria-label="Fermer">✕</button></div>
@@ -2888,7 +2934,7 @@ function tradeDlg(P,pre){
  /* chaque clic ne met à jour que ce qui change (avant : toute la fenêtre, ~120 cartes) */
  const mark=(k,n)=>{const e=Q(`[data-pk="${k}:${n}"]`);if(!e)return;const u=cnt(k,n);e.classList.toggle('on',!!u);e.title=u?`Choisie ×${u}`:''};
  const heads=()=>{for(const k of ['give','want']){Q(`[data-cn="${k}"]`).textContent=`${S[k].length}/${MX}`;Q(`[data-col="${k}"]`).hidden=S.side!=k;const b=Q(`[data-sd="${k}"]`);b.classList.toggle('on',S.side==k);b.textContent=`${k=='give'?'Tu donnes':'Tu demandes'} · ${S[k].length}`}
-  Q('[data-send]').disabled=!(S.give.length+S.want.length);Q('.tdsum').textContent=sum()};
+  Q('[data-send]').disabled=!(S.give.length+S.want.length);Q('.tdsum').innerHTML=bal()+esc(sum())};
  const drawTray=k=>{Q(`[data-tr="${k}"]`).innerHTML=tray(k);heads()};
  const drawGrid=k=>{Q(`[data-g="${k}"]`).innerHTML=gridHtml(k)};
  d.onclick=async e=>{if(e.target==d)return close();const b=e.target.closest('[data-x],[data-sd],[data-rm],[data-pk],[data-rr],[data-more],[data-send]');if(!b)return;const D=b.dataset;
@@ -2913,14 +2959,14 @@ function tradeDlg(P,pre){
  Q('[data-msg]').oninput=e=>S.msg=e.target.value;
  drawTray('give');drawTray('want');
  document.body.append(d)}
-function trCards(L){return L.length?L.map(n=>BYN[n]).filter(Boolean).map(c=>`<div class="tc" data-tn="${c.n}">${card(c)}</div>`).join(''):''}
+function trCards(L,giving){return L.length?L.map(n=>BYN[n]).filter(Boolean).map(c=>{const q=ST.inv[c.n]||0,w=giving?(q==1?'<span class="tw pp last">Seul ex.</span>':q==0?'<span class="tw pp last">Plus là</span>':''):(q?'<span class="tw pp no">Déjà ×'+q+'</span>':WISH.has(c.n)?'<span class="tw pp wsh">♥ Envie</span>':'<span class="tw pp got">Te manque</span>');return `<div class="tc" data-tn="${c.n}">${card(c)}${w}</div>`}).join(''):''}
 function trBlock(t,me){const out=t.from==me,other=out?t.to_name:t.from_name;
  const mineGive=out?t.give:t.want,mineGet=out?t.want:t.give,popOut=out?t.give_pop:t.want_pop,popIn=out?t.want_pop:t.give_pop;
  const left=t.status=='open'?Math.max(0,(new Date(t.expires)-Date.now())/36e5):0;
  const ST2={open:'En cours',accepted:'Accepté',declined:'Refusé',cancelled:'Annulé',expired:'Expiré',failed:'Impossible'};
- const side=(h,cs,p)=>`<div class="trs"><h4>${h}</h4><div class="row">${trCards(cs)}${p?`<span class="tp">${p} 🍿</span>`:''}${!cs.length&&!p?'<span class="tn">Rien</span>':''}</div></div>`;
+ const side=(h,cs,p,gv)=>`<div class="trs"><h4>${h}</h4><div class="row">${trCards(cs,gv)}${p?`<span class="tp">${p} 🍿</span>`:''}${!cs.length&&!p?'<span class="tn">Rien</span>':''}</div></div>`;
  return `<div class="trd ${t.status=='open'&&t.ok===false?'bad':''}"><div class="trh">${pav(other)}<div><b>${out?'Ton offre à ':'Offre de '}${esc(other)}</b><br><small>${new Date(t.at).toLocaleDateString('fr',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}${t.status=='open'?` · encore ${left<1?Math.ceil(left*60)+' min':Math.floor(left)+' h'}`:''}</small></div><span class="tst ${t.status}">${ST2[t.status]||t.status}</span></div>
- <div class="trsides">${side('Tu donnes',mineGive,popOut)}${side('Tu reçois',mineGet,popIn)}</div>${t.msg?`<p class="tmsg">« ${esc(t.msg)} »</p>`:''}
+ <div class="trsides">${side('Tu donnes',mineGive,popOut,t.status=='open')}${side('Tu reçois',mineGet,popIn,false)}</div>${t.msg?`<p class="tmsg">« ${esc(t.msg)} »</p>`:''}
  ${t.status=='open'?`<div class="tbt">${!out?`<button class="sbtn a" data-tacc="${t.id}" ${t.ok===false?'disabled':''}>Accepter</button><button class="sbtn" data-tdec="${t.id}">Refuser</button>`:`<button class="sbtn" data-tcan="${t.id}">Annuler l’offre</button>`}<button class="sbtn" data-pg="${out?t.to:t.from}">Profil de ${esc(other)}</button>${t.ok===false?'<span class="warn">Une carte ou des Popcorns ne sont plus là.</span>':''}</div>`:''}</div>`}
 async function trades(){
  $('#v').innerHTML=`<div class="amw"><div class="amh"><div class="eyebrow">Entre amis</div><h1>Échanges</h1><p class="mut" style="margin:6px 0 0">Une offre reste 48 h. Pour en faire une, va sur le profil d’un ami, onglet Échanges.</p></div><div class="ilinks" style="margin:6px 0 0"><button class="sbtn" data-pv="amis">Mes amis</button></div><div id="trl"><p class="mut">Chargement…</p></div></div>`;
@@ -2936,5 +2982,52 @@ async function trades(){
  el.querySelectorAll('[data-tacc]').forEach(b=>b.onclick=()=>act(b,'answer_trade',{tid:+b.dataset.tacc,accept:true},'Échange fait ! Les cartes sont dans ta collection'));
  el.querySelectorAll('[data-tdec]').forEach(b=>b.onclick=()=>act(b,'answer_trade',{tid:+b.dataset.tdec,accept:false},'Offre refusée'));
  el.querySelectorAll('[data-tcan]').forEach(b=>b.onclick=()=>act(b,'cancel_trade',{tid:+b.dataset.tcan},'Offre annulée'))}
+/* ---------- Kyara 3.0 : un profil qui te ressemble (photo, bannière d'album, univers) ---------- */
+let LOOK={avatar:null,banner:null,shows:[]};
+const SQL38='Profil : lance d’abord 38_profil_perso.sql dans Supabase';
+async function loadLook(){try{const x=await rpc('my_look');if(x)LOOK={avatar:x.avatar??null,banner:x.banner??null,shows:x.shows||[]}}catch(e){}}
+const avBg=n=>`style="background-image:url('${imgUrl(BYN[n])}')"`;
+function avSpan(cls,name,n){return n&&BYN[n]?`<span class="${cls} avimg" ${avBg(n)} role="img" aria-label="${esc(name||'')}"></span>`:`<span class="${cls}">${esc((name||'?')[0].toUpperCase())}</span>`}
+function albumsOf(inv){const M=new Map();for(const c of CARDS){const a=M.get(c.show)||{t:0,o:0,cs:[]};a.t++;if(inv[c.n])a.o++;a.cs.push(c);M.set(c.show,a)}return M}
+const doneAlbums=inv=>[...albumsOf(inv).entries()].filter(([,a])=>a.o==a.t).map(([s])=>s).sort((a,b)=>a.localeCompare(b));
+function bannerHtml(show){const cs=CARDS.filter(c=>c.show==show).sort((a,b)=>ORD.indexOf(b.r)-ORD.indexOf(a.r)||a.n-b.n);if(!cs.length)return '';
+ return `<div class="pbn" style="--bn:url('${imgUrl(cs[0])}')"><div class="pbn-f">${cs.slice(0,5).map((c,i)=>`<span style="--i:${i};background-image:url('${imgUrl(c)}')"></span>`).join('')}</div><div class="pbn-t"><small>Album complet</small><b>${esc(show)}</b></div></div>`}
+function univHtml(P,inv,me){const M=albumsOf(inv);let L=(P.shows||[]).filter(s=>M.has(s));const auto=!L.length;
+ if(auto)L=[...M.entries()].filter(([,a])=>a.o).sort((a,b)=>b[1].o-a[1].o||(b[1].o/b[1].t)-(a[1].o/a[1].t)).slice(0,4).map(([s])=>s);
+ if(!L.length)return '';
+ return `<div class="sec"><div class="eyebrow">${auto?'Ses séries les plus fournies':'Univers choisis'}</div><h2>${me?'Tes':'Ses'} univers</h2></div><div class="puv">${L.map(s=>{const a=M.get(s),pv=a.cs.slice().sort((x,y)=>(!!inv[y.n]-!!inv[x.n])||ORD.indexOf(y.r)-ORD.indexOf(x.r)).slice(0,5);
+  return `<button class="alb ${a.o==a.t?'full':''}" data-uv="${esc(s)}"><span class="apv">${pv.map(c=>inv[c.n]?`<i style="background-image:url('${imgUrl(c)}');border-color:${RC[c.r]}"></i>`:`<i class="g" style="background-image:url('${imgUrl(c)}')"></i>`).join('')}</span><b>${esc(s)}</b><span class="cbar"><i style="width:${a.o/a.t*100}%"></i></span><span class="ar"><span>${a.o} / ${a.t}</span><span>${a.o==a.t?'Complète ✓':Math.round(a.o/a.t*100)+' %'}</span></span></button>`}).join('')}</div>`}
+function lookDlg(){
+ const S={tab:'photo',avatar:LOOK.avatar,banner:LOOK.banner,shows:[...(LOOK.shows||[])],q:'',n:90};
+ const inv=ST.inv,done=doneAlbums(inv),M=albumsOf(inv),mine=[...M.entries()].filter(([,a])=>a.o).sort((a,b)=>b[1].o-a[1].o).map(([s])=>s);
+ const d=document.createElement('div');d.className='tdw lkw';
+ const close=()=>{document.removeEventListener('keydown',ek);d.remove()},ek=e=>{if(e.key=='Escape')close()};document.addEventListener('keydown',ek);d._close=close;
+ const body=()=>{const q=norm(S.q).trim();
+  if(S.tab=='photo'){const L=CARDS.filter(c=>inv[c.n]&&(!q||c._s.includes(q))).sort((a,b)=>ORD.indexOf(b.r)-ORD.indexOf(a.r)||a.n-b.n);
+   return `<p class="mut lkp">Chaque carte que tu as débloque la photo de son perso.</p><label class="csr"><span aria-hidden="true">⌕</span><input data-lq placeholder="Rechercher une carte…" value="${esc(S.q)}"></label>
+   <div class="lkg"><button class="lka ${S.avatar?'':'on'}" data-av=""><span class="lkl">${esc(ST.name[0].toUpperCase())}</span><small>Ma lettre</small></button>${L.slice(0,S.n).map(c=>`<button class="lka ${S.avatar==c.n?'on':''}" data-av="${c.n}" title="${esc(c.name)}"><span class="lki" style="background-image:url('${imgUrl(c)}');--c:${RC[c.r]}"></span><small>${esc(c.name)}</small></button>`).join('')}</div>${L.length>S.n?`<button class="btn g" data-lmore>Afficher plus · ${L.length-S.n}</button>`:''}`}
+  if(S.tab=='banner')return `<p class="mut lkp">Termine un album pour gagner sa bannière. ${done.length?`Tu en as ${done.length}.`:'Tu n’en as pas encore : complète une série dans ta Collection.'}</p>
+   <div class="lkb"><button class="lkr ${S.banner?'':'on'}" data-bn=""><b>Aucune bannière</b></button>${done.map(s=>`<button class="lkr ${S.banner==s?'on':''}" data-bn="${esc(s)}">${bannerHtml(s)}</button>`).join('')}</div>`;
+  const L=mine.filter(s=>!q||norm(s).includes(q));
+  return `<p class="mut lkp">Choisis jusqu’à 6 séries montrées sur ton profil, dans l’ordre que tu veux. Sans choix, tes séries les plus fournies s’affichent.</p>
+   ${S.shows.length?`<ol class="lko">${S.shows.map((s,i)=>`<li><b>${i+1}</b><span>${esc(s)}</span><button data-up="${i}" ${i?'':'disabled'} aria-label="Monter">↑</button><button data-dn="${i}" ${i<S.shows.length-1?'':'disabled'} aria-label="Descendre">↓</button><button data-rm="${i}" aria-label="Retirer">✕</button></li>`).join('')}</ol>`:''}
+   <label class="csr"><span aria-hidden="true">⌕</span><input data-lq placeholder="Rechercher une série…" value="${esc(S.q)}"></label>
+   <div class="lku">${L.slice(0,S.n).map(s=>{const a=M.get(s),on=S.shows.includes(s);return `<button class="lkr ${on?'on':''}" data-sh="${esc(s)}"><b>${esc(s)}</b><small class="mono">${a.o} / ${a.t}</small></button>`}).join('')}</div>`};
+ const draw=()=>{d.innerHTML=`<div class="tdlg lkd"><div class="tdh"><h2>Personnaliser mon profil<small>Ta photo, ta bannière et tes univers, vus par tes amis.</small></h2><button class="tdx" data-x aria-label="Fermer">✕</button></div>
+  <div class="tdtabs lkt">${[['photo','Photo'],['banner','Bannière'],['shows','Univers']].map(([k,l])=>`<button class="${S.tab==k?'on':''}" data-t="${k}">${l}</button>`).join('')}</div>
+  <div class="lkbody">${body()}</div><div class="tdfoot"><button class="btn g" data-x style="width:auto;padding:12px 20px">Annuler</button><button class="cta" data-save>Enregistrer</button></div></div>`;
+  const i=d.querySelector('[data-lq]');if(i){i.oninput=()=>{S.q=i.value;S.n=90;const p=i.selectionStart;draw();const j=d.querySelector('[data-lq]');j.focus();j.setSelectionRange(p,p)}}};
+ d.onclick=async e=>{if(e.target==d)return close();const b=e.target.closest('button');if(!b||!d.contains(b))return;const D=b.dataset;
+  if('x' in D)return close();
+  if(D.t){S.tab=D.t;S.q='';S.n=90;return draw()}
+  if(D.av!=null){S.avatar=D.av?+D.av:null;return draw()}
+  if(D.bn!=null){S.banner=D.bn||null;return draw()}
+  if(D.sh){const s=D.sh;if(S.shows.includes(s))S.shows=S.shows.filter(x=>x!=s);else{if(S.shows.length>=6)return toast('6 univers au plus');S.shows.push(s)}return draw()}
+  if(D.up){const i=+D.up;[S.shows[i-1],S.shows[i]]=[S.shows[i],S.shows[i-1]];return draw()}
+  if(D.dn){const i=+D.dn;[S.shows[i+1],S.shows[i]]=[S.shows[i],S.shows[i+1]];return draw()}
+  if(D.rm){S.shows.splice(+D.rm,1);return draw()}
+  if('lmore' in D){S.n+=90;return draw()}
+  if('save' in D){b.disabled=true;try{const x=await rpc('set_look',{p_avatar:S.avatar,p_banner:S.banner,p_shows:S.shows});LOOK={avatar:x.avatar??null,banner:x.banner??null,shows:x.shows||[]};close();toast('Profil enregistré');PRF=null;render()}catch(er){b.disabled=false;toast(/set_look|function|schema cache/.test(er.message)?SQL38:er.message)}}};
+ draw();document.body.append(d)}
 init();
 </script></body></html>
