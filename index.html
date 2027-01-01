@@ -2064,7 +2064,7 @@ function recPanel(){$('#recm')?.remove();let conf=false;
  document.body.append(m);draw()}
 async function recycleAll(){try{const x=await rpc('recycle');ST=x.state;toast('+'+x.gain+' 🍿');render()}catch(e){toast(e.message)}}
 /* ---------- paquets : pochette (genres), enveloppe (pack du jour) ---------- */
-function packArt(kind,g,bn){if(bn){const c=bn.color;return `<div class="pkw pochette" style="--c1:${c};--c2:${shade(c,.32)}"><div class="foil2"></div><i class="tx tx1"></i><i class="edge"></i><i class="cr t"></i><i class="cr b"></i><div class="pt">CASTING · LIMITÉ</div><div class="md">★</div><div class="pn">${esc(bn.title)}</div><div class="ps">Vedettes 1 chance sur ${Math.round(1/bn.chance)}</div><div class="pc">5 cartes</div></div>`}
+function packArt(kind,g,bn){if(bn){const c=bn.color;return `<div class="pkw pochette" style="--c1:${c};--c2:${shade(c,.32)}"><div class="foil2"></div><i class="tx tx1"></i><i class="edge"></i><i class="cr t"></i><i class="cr b"></i><div class="pt">LIMITÉ</div><div class="md">★</div><div class="pn">${esc(bn.title)}</div><div class="ps">Vedettes 1 chance sur ${Math.round(1/bn.chance)}</div><div class="pc">5 cartes</div></div>`}
  const c=gcol(g),sym=g?GICO[g]||'🎬':'🍿',nm=g?fr(g):'Mix';
  if(kind=='daily'){const d=new Date(),mo=d.toLocaleDateString('fr-FR',{month:'short'}).replace('.','').toUpperCase();
   return `<div class="pkw omm" style="--c1:${c};--c2:${shade(c,.42)}"><i class="om-bag"></i><i class="om-sh"></i><i class="om-band"></i><i class="om-mouth"></i>
